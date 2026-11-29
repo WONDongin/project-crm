@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.Map;
 
@@ -33,8 +34,9 @@ public class AuthController {
         cookie.setPath("/");
         cookie.setHttpOnly(true);
         cookie.setMaxAge(60 * 60);
-        // cookie.setSecure(true); // HTTPS 환경에서만 추후 운영때 활성화
         response.addCookie(cookie);
+        cookie.setSecure(cookieSecure);
+        cookie.setAttribute("SameSite", "Lax");
 
         return loginResponse;
     }
@@ -46,6 +48,8 @@ public class AuthController {
         cookie.setPath("/");
         cookie.setHttpOnly(true);
         cookie.setMaxAge(0);
+        cookie.setSecure(cookieSecure);
+        cookie.setAttribute("SameSite", "Lax");
 
         response.addCookie(cookie);
     }
@@ -70,4 +74,7 @@ public class AuthController {
                 "role", role
         );
     }
+
+    @Value("${app.cookie.secure:false}")
+    private boolean cookieSecure;
 }
