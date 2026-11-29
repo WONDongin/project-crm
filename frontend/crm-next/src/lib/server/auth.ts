@@ -6,7 +6,10 @@ export async function getCurrentUser() {
 
   if (!token) return null;
 
-  const res = await fetch("http://localhost:8080/auth/me", {
+  const backendUrl =
+    process.env.BACKEND_API_URL || "http://localhost:8080";
+
+  const res = await fetch(`${backendUrl}/auth/me`, {
     headers: {
       Cookie: `accessToken=${token.value}`,
     },
