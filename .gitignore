@@ -103,3 +103,10 @@ frontend/.idea
 # 상담 첨부파일 실제 저장소
 /uploads/
 /backend/uploads/
+
+############################
+# Docker
+############################
+application-*.yml
+!application.yml
+!application-prod.yml
