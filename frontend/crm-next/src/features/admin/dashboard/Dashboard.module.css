@@ -36,9 +36,8 @@ a.primary:hover { background:#1454bc; text-decoration:none; }
 .track>span { display:block; height:100%; background:var(--crm-blue); }
 .tableScroll { overflow-x:auto; }
 .panel table { border-collapse:collapse; width:100%; font-size:13px; }
-.panel th { color:var(--crm-muted); font-weight:500; text-align:left; }
-.panel th,.panel td { padding:14px 10px; border-bottom:1px solid #edf0f3; }
-.panel th:first-child,.panel td:first-child { padding-left:0; }
+.panel th { color:var(--crm-muted); font-weight:500; }
+.panel th,.panel td { padding:14px 10px; border-bottom:1px solid #edf0f3; text-align:center; vertical-align:middle; }
 .panel td { white-space:nowrap; }
 .panel td strong { font-weight:700; }
 .panel td span { display:block; color:var(--crm-muted); font-size:12px; margin-top:5px; }

@@ -25,7 +25,7 @@
 .recentHeader a { white-space: nowrap; font-size: 14px; }
 .scroll { overflow-x: auto; }
 .recent table { width: 100%; min-width: 750px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
-.recent td, .recent th { padding: 15px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.recent td, .recent th { padding: 15px 12px; border-bottom: 1px solid #e5e7eb; text-align: center; vertical-align: middle; }
 .recent th { font-weight: 500; color: #4b5563; white-space: nowrap; }
 .recent th:first-child, .recent td:first-child { position: sticky; left: 0; background: white; z-index: 1; min-width: 100px; }
 .empty { color: #4b5563; padding: 20px 0; }
