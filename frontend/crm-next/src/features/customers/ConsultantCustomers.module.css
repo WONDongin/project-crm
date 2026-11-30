@@ -12,8 +12,6 @@
 .filters label { display: grid; gap: 7px; font-size: 14px; flex: 1 1 130px; }
 .filters label.keyword { flex: 2 1 220px; }
 .page input, .page select { background: white; color: #111827; border: 1px solid #9ca3af; border-radius: 6px; min-height: 44px; --crm-control-padding-y: 8px; padding-inline: 10px; font: inherit; min-width: 0; width: 100%; }
-.scope { margin: 0; flex: 1 1 130px; font-size: 14px; line-height: 1.6; color: #4b5563; }
-.scope strong { color: #111827; font-weight: 500; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .actions p { max-width: 240px; margin: 0 0 8px; }
 .notice { border: 1px solid #d1d5db; padding: 14px; margin: 16px 0; border-radius: 6px; }
@@ -47,7 +45,6 @@
 .page button.primary:hover:not(:disabled) { background: #1454bc; }
 .page button:disabled { color: #596579; opacity: .65; }
 .summary { display: flex; gap: 8px; align-items: center; margin: 20px 0 12px; color: var(--crm-ink); font-weight: 600; }
-.scope { flex: none; margin-left: auto; color: var(--crm-muted); font-weight: 400; }
 .table { min-width: 1030px; font-size: 15px; }
 .table th { font-size: 14px; font-weight: 600; }
 .table th, .table td { padding: 16px 12px; border-color: #edf0f3; white-space: nowrap; }
@@ -60,6 +57,6 @@
 .table button { min-height: 40px; --crm-control-padding-y: 8px; padding-inline: 14px; }
 .table .actions { flex-wrap: nowrap; gap: 16px; justify-content: center; }
 .notice { background: #f2f6fc; border: 0; color: var(--crm-ink); }
-@media (max-width: 640px) { .page { padding: 0; } .header { align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; } .header h1 { font-size: 26px; } .header p { font-size: 14px; } .panel { padding: 18px 16px; border-radius: 12px; } .filters fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 20px; } .filters label.keyword, .filters .actions { grid-column: 1 / -1; } .filters label { font-size: 13px; } .filters .actions button { flex: 1; } .summary { flex-wrap: wrap; font-size: 13px; margin: 18px 0 8px; } .scope { width: 100%; margin: 0; font-size: 12px; } }
+@media (max-width: 640px) { .page { padding: 0; } .header { align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; } .header h1 { font-size: 26px; } .header p { font-size: 14px; } .panel { padding: 18px 16px; border-radius: 12px; } .filters fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 20px; } .filters label.keyword, .filters .actions { grid-column: 1 / -1; } .filters label { font-size: 13px; } .filters .actions button { flex: 1; } .summary { flex-wrap: wrap; font-size: 13px; margin: 18px 0 8px; } }
 
 .table th, .table td:not(:has(button, input, select, a)) { padding-block: calc(16px + var(--crm-text-offset)) calc(16px - var(--crm-text-offset)); }

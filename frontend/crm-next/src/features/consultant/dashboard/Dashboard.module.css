@@ -20,7 +20,6 @@
 .recent { background: white; border-radius: 10px; padding: 24px; }
 .recentHeader h2 { margin: 0 0 8px; font-size: 20px; }
 .recentHeader p { font-size: 14px; }
-.recentHeader a { white-space: nowrap; font-size: 14px; }
 .scroll { overflow-x: auto; }
 .recent table { width: 100%; min-width: 750px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .recent td, .recent th { padding: 15px 12px; border-bottom: 1px solid #e5e7eb; text-align: center; vertical-align: middle; }
