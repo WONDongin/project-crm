@@ -1,3 +1,4 @@
+// 담당 고객 상세 및 상담 이력 통합 테스트
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.activity.ActivityLog;
@@ -32,6 +33,7 @@ class ConsultantCustomerDetailIntegrationTest {
     private User other;
     private Customer customer;
 
+    // 통합 테스트 데이터 준비
     @BeforeEach
     void setUp() {
         owner = user("owner@example.com");
@@ -43,6 +45,7 @@ class ConsultantCustomerDetailIntegrationTest {
                 .counselor(owner).build());
     }
 
+    // 담당 고객 및 접수 원본 조회와 데이터 보존 검증
     @Test
     void returnsAssignedCustomerAndOriginalApplicationWithoutChangingEither() {
         ActivityLog application = log(customer, "SYSTEM", "RECEIVED", "자바 과정 문의\n주말 상담 희망", "PM");
@@ -67,11 +70,13 @@ class ConsultantCustomerDetailIntegrationTest {
                 .isEqualTo("자바 과정 문의\n주말 상담 희망");
     }
 
+    // 다른 상담사 담당 고객 조회 거부 검증
     @Test
     void rejectsAnotherConsultantsCustomer() {
         assertForbidden(customer.getCustomerId(), other.getUserId());
     }
 
+    // 미배정 고객 조회 거부 검증
     @Test
     void rejectsUnassignedCustomer() {
         customer.setCounselor(null);
@@ -80,11 +85,13 @@ class ConsultantCustomerDetailIntegrationTest {
         assertForbidden(customer.getCustomerId(), owner.getUserId());
     }
 
+    // 누락 고객 조회 거부 및 정보 비노출 검증
     @Test
     void rejectsMissingCustomerWithoutDisclosingExistence() {
         assertForbidden(Long.MAX_VALUE, owner.getUserId());
     }
 
+    // 재배정 후 현재 담당자 기준 조회 검증
     @Test
     void appliesCurrentAssignmentAfterReassignment() {
         customer.setCounselor(other);
@@ -95,6 +102,7 @@ class ConsultantCustomerDetailIntegrationTest {
                 .isEqualTo(customer.getCustomerId());
     }
 
+    // 접수 원본이 없는 고객 응답 검증
     @Test
     void returnsNullApplicationWhenThereIsNoSystemReceipt() {
         log(customer, "CONSULTANT", "RECEIVED", "상담사가 남긴 기록", null);
@@ -103,6 +111,7 @@ class ConsultantCustomerDetailIntegrationTest {
         assertThat(detailService.getDetail(customer.getCustomerId(), owner.getUserId()).application()).isNull();
     }
 
+    // 최신 접수 기록 정렬 및 조회 검증
     @Test
     void choosesLatestReceiptByDateThenIdAndIgnoresOtherRecords() {
         ActivityLog old = log(customer, "SYSTEM", "RECEIVED", "이전 신청", "AM");
@@ -126,6 +135,7 @@ class ConsultantCustomerDetailIntegrationTest {
         assertThat(application.receivedAt()).isEqualTo(receivedAt);
     }
 
+    // 이력 페이징 정렬 및 데이터 보존 검증
     @Test
     void historyPagesAllRecordsByDateThenIdAndKeepsOriginalData() {
         LocalDateTime date = LocalDateTime.of(2026, 11, 2, 12, 0);
@@ -174,6 +184,7 @@ class ConsultantCustomerDetailIntegrationTest {
         assertThat(entityManager.find(ActivityLog.class, ids.get(0)).getContent()).isEqualTo("기록 10");
     }
 
+    // 빈 이력 및 유효하지 않은 페이지 검증
     @Test
     void emptyHistoryAndInvalidPage() {
         var page = detailService.getHistory(customer.getCustomerId(), owner.getUserId(), 0);
@@ -185,6 +196,7 @@ class ConsultantCustomerDetailIntegrationTest {
                         exception -> assertThat(exception.getStatusCode().value()).isEqualTo(400));
     }
 
+    // 현재 담당자 권한 및 이전 상담사 기록 조회 검증
     @Test
     void historyChecksCurrentOwnerAndIncludesPreviousCounselorsRecords() {
         ActivityLog previous = log(customer, "CONSULTANT", "COMPLETED", "이전 상담사 기록", null);
@@ -205,6 +217,7 @@ class ConsultantCustomerDetailIntegrationTest {
     }
 
 
+    // 상담 기록 작성자 기준 수정 가능 여부 검증
     @Test
     void historyEditableRequiresCurrentAuthorsConsultantRecord() {
         var mine = log(customer, "CONSULTANT", "COMPLETED", "내 기록", null);
@@ -221,30 +234,36 @@ class ConsultantCustomerDetailIntegrationTest {
                 .noneMatch(e -> e.editable());
     }
 
+    // 영속성 컨텍스트 반영 및 초기화
     private void emFlushAndClear() { entityManager.flush(); entityManager.clear(); }
 
+    // 상담 이력 조회 거부 확인
     private void assertHistoryForbidden(Long customerId, Long counselorId) {
         assertThatThrownBy(() -> detailService.getHistory(customerId, counselorId, 0))
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         exception -> assertThat(exception.getStatusCode().value()).isEqualTo(403));
     }
 
+    // 테스트 사용자 생성
     private User user(String email) {
         return entityManager.persistAndFlush(User.builder().email(email).password("test-hash")
                 .name(email).roles("ROLE_CONSULTANT").specialty("BACKEND").status("ACTIVE").build());
     }
 
+    // 테스트 상담 기록 생성
     private ActivityLog log(Customer target, String createdBy, String result, String content, String time) {
         return entityManager.persistAndFlush(ActivityLog.builder().customer(target).createdBy(createdBy)
                 .activityResult(result).content(content).preferredTime(time).build());
     }
 
+    // 접수 기록 시각 설정
     private void setReceivedAt(ActivityLog log, LocalDateTime time) {
         entityManager.getEntityManager().createNativeQuery(
                         "update activity_logs set created_at = :time where activity_id = :id")
                 .setParameter("time", time).setParameter("id", log.getActivityId()).executeUpdate();
     }
 
+    // 고객 상세 조회 거부 확인
     private void assertForbidden(Long customerId, Long counselorId) {
         assertThatThrownBy(() -> detailService.getDetail(customerId, counselorId))
                 .isInstanceOfSatisfying(ResponseStatusException.class,

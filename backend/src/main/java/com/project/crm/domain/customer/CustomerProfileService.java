@@ -1,3 +1,4 @@
+// 상담 고객 기본 정보 수정 서비스
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.code.CodeRepository;
@@ -16,6 +17,7 @@ public class CustomerProfileService {
     private final UserRepository users;
     private final CodeRepository codes;
 
+    // 전화번호 입력 형식 정규화
     public static String normalizePhone(String value) {
         if (value == null || !value.matches("[0-9() .+-]{9,20}")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "연락처 형식을 확인해 주세요.");
@@ -27,6 +29,7 @@ public class CustomerProfileService {
         return digits;
     }
 
+    // 담당 고객 정보 검증 후 수정
     @Transactional
     public void update(Long customerId, String email, UpdateCustomerProfileRequestDto request) {
         var user = users.findByEmailForWork(email).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));

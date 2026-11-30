@@ -1,3 +1,4 @@
+// 관리자 사용자 및 고객 관리 API 연동
 // 관리자 전용 API 호출모음 (getAdminDashboardSummary(), updateUser(), resetPassword())
 import api from "./axios";
 
@@ -29,9 +30,14 @@ export const assignCustomerCounselor = async (customerId, counselorId) => {
 
   return response.data;
 };
+// 사용자 계정 생성 요청
 export const createAdminUser = async (draft) => (await api.post('/admin/users', draft)).data;
+// 사용자 계정 수정 요청
 export const updateAdminUser = async (id, draft) => (await api.patch(`/admin/users/${id}`, draft)).data;
+// 사용자 비밀번호 초기화 요청
 export const resetAdminUserPassword = async (id, password) => (await api.post(`/admin/users/${id}/password`, { password })).data;
+// 고객 담당 상담사 배정 해제 요청
 export const unassignCustomerCounselor = async (id) => (await api.delete(`/admin/customers/${id}/counselor`)).data;
 
+// 관리자 대시보드 조회 요청
 export const getAdminDashboard = async (signal) => (await api.get("/admin/dashboard", { signal })).data;

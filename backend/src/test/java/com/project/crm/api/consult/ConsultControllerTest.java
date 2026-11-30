@@ -1,3 +1,4 @@
+// 상담 신청 API 검증 테스트
 package com.project.crm.api.consult;
 
 import com.project.crm.config.security.*;
@@ -27,11 +28,13 @@ class ConsultControllerTest {
          "interestCourse":"JAVA","consultType":"PHONE","preferredTime":"PM",
          "leadSource":"WEB","content":"상담 신청"}
         """;
+    // 동시 중복 신청 시 충돌 응답 검증
     @Test void concurrentUniqueConflictReturns409InsteadOf500() throws Exception {
         doThrow(new DataIntegrityViolationException("duplicate customer")).when(service).applyConsult(any());
         mvc.perform(post("/consult/apply").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isConflict());
     }
+    // 이름 길이 초과 신청의 사전 거부 검증
     @Test void oversizedNameIsRejectedBeforeCallingService() throws Exception {
         mvc.perform(post("/consult/apply").contentType(MediaType.APPLICATION_JSON)
                 .content(body.replace("신청자","가".repeat(51))))

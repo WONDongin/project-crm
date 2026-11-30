@@ -1,3 +1,4 @@
+// 담당 고객 상담 이력 관리 화면
 "use client";
 
 import { useEffect, useState } from "react";
@@ -15,9 +16,11 @@ type HistoryState =
   | { status: "ready"; data: ActivityLogPage }
   | { status: "error"; canRetry: boolean };
 
+// 상담 일시 표시 형식 변환
 const dateTime = (value: string | null) =>
   value ? value.slice(0, 16).replace("T", " ") : "-";
 
+// 고객 상담 이력 화면 렌더링
 export default function CustomerHistory({ customerId, onRestricted, onCreated }: {
   customerId: string;
   onRestricted: () => void;
@@ -30,6 +33,7 @@ export default function CustomerHistory({ customerId, onRestricted, onCreated }:
 
   useEffect(() => {
     const controller = new AbortController();
+    // 고객 상담 이력 페이징 조회
     async function loadHistory() {
       try {
         const response = await getConsCustomerHistory(customerId, page, controller.signal);
@@ -49,9 +53,11 @@ export default function CustomerHistory({ customerId, onRestricted, onCreated }:
     return () => controller.abort();
   }, [customerId, page, attempt, onRestricted]);
 
+  // 공통 코드 표시명 조회
   const codeName = (group: string, value: string | null) =>
     value ? getCodeName(codes, group, value) : "-";
   const data = state.status === "ready" ? state.data : null;
+  // 상담 이력 페이지 이동
   const movePage = (next: number) => {
     setState({ status: "loading" });
     setPage(next);

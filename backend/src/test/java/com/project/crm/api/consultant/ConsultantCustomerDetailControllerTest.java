@@ -1,3 +1,4 @@
+// 상담사 고객 상세 및 이력 API 테스트
 package com.project.crm.api.consultant;
 
 import com.project.crm.config.security.JwtUtil;
@@ -44,6 +45,7 @@ class ConsultantCustomerDetailControllerTest {
 
 
 
+    // 고객 목록 검색 필터 및 인증 주체 검증
     @Test
     void pagedListBindsFiltersAndUsesAuthenticatedIdentity() throws Exception {
         given(browse.search("owner@example.com", false, "010", "ACTIVE", "JAVA", null, false, 1, 10))
@@ -60,6 +62,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // 고객 정보 수정 인증 및 입력값 검증
     @Test void profileUsesLoginAndValidatesRequest() throws Exception {
         var request = new com.project.crm.domain.customer.dto.UpdateCustomerProfileRequestDto("새 이름", "010-9876-5432", "JAVA");
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch("/consultant/customers/10/profile")
@@ -77,6 +80,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isUnauthorized());
     }
 
+    // 상담 기록 수정 작성자 및 권한 검증
     @Test
     void updateUsesAuthenticatedAuthorAndValidatesInputAndRoles() throws Exception {
         var request = new com.project.crm.domain.activity.dto.CreateActivityLogRequestDto(
@@ -99,6 +103,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    // 수정 권한 거부 응답 검증
     @Test
     void propagatesUpdatePermissionDenial() throws Exception {
         org.mockito.Mockito.doThrow(new ResponseStatusException(HttpStatus.FORBIDDEN))
@@ -112,6 +117,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    // 상담 기록 생성 인증 및 입력값 검증
     @Test
     void createsUsingLoginAndRejectsInvalidInputAndRoles() throws Exception {
         var request = new com.project.crm.domain.activity.dto.CreateActivityLogRequestDto(
@@ -139,6 +145,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    // 로그인 상담사 기준 조회 검증
     @Test
     void derivesCounselorFromLoginAndIgnoresForgedCounselorParameter() throws Exception {
         given(userRepository.findByEmail("owner@example.com"))
@@ -159,6 +166,7 @@ class ConsultantCustomerDetailControllerTest {
         verify(detailService).getDetail(10L, 7L);
     }
 
+    // 비회원 및 관리자 조회 거부 검증
     @Test
     void blocksAnonymousAndAdminBeforeReadingCustomerData() throws Exception {
         mockMvc.perform(get("/consultant/customers/10")).andExpect(status().isUnauthorized());
@@ -168,6 +176,7 @@ class ConsultantCustomerDetailControllerTest {
         verifyNoInteractions(detailService, userRepository);
     }
 
+    // 담당 고객 조회 권한 거부 검증
     @Test
     void propagatesOwnershipDenial() throws Exception {
         given(userRepository.findByEmail("owner@example.com"))
@@ -179,6 +188,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    // 삭제된 사용자 요청 거부 검증
     @Test
     void rejectsLoginWhoseUserNoLongerExists() throws Exception {
         given(userRepository.findByEmail("owner@example.com")).willReturn(Optional.empty());
@@ -188,6 +198,7 @@ class ConsultantCustomerDetailControllerTest {
         verifyNoInteractions(detailService);
     }
 
+    // 인증 상담사 기준 이력 페이지 응답 검증
     @Test
     void historyUsesAuthenticatedCounselorAndReturnsPageMetadata() throws Exception {
         given(userRepository.findByEmail("owner@example.com"))
@@ -207,6 +218,7 @@ class ConsultantCustomerDetailControllerTest {
         verify(detailService).getHistory(10L, 7L, 1);
     }
 
+    // 이력 기본 페이지 및 잘못된 페이지 검증
     @Test
     void historyDefaultsToFirstPageAndRejectsMalformedPage() throws Exception {
         given(userRepository.findByEmail("owner@example.com"))
@@ -226,6 +238,7 @@ class ConsultantCustomerDetailControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // 이력 조회 권한 제한 검증
     @Test
     void historyBlocksAnonymousAdminMissingUserAndWrongOwner() throws Exception {
         mockMvc.perform(get("/consultant/customers/10/activities")).andExpect(status().isUnauthorized());
@@ -243,6 +256,7 @@ class ConsultantCustomerDetailControllerTest {
                         .with(authentication(login("ROLE_CONSULTANT")))).andExpect(status().isForbidden());
     }
 
+    // 로그인 테스트 준비
     private UsernamePasswordAuthenticationToken login(String role) {
         return new UsernamePasswordAuthenticationToken("owner@example.com", null,
                 List.of(new SimpleGrantedAuthority(role)));

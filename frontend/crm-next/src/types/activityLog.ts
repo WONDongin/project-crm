@@ -1,3 +1,4 @@
+// 상담 기록 및 상담 이력 타입 정의
 export interface ActivityLogEntry {
   activityId: number;
   createdBy: string;

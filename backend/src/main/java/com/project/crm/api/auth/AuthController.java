@@ -1,3 +1,4 @@
+// 로그인 및 로그아웃 인증 API
 package com.project.crm.api.auth;
 // 로그인/회원가입/비밀번호 초기화 증 라우팅
 
@@ -54,6 +55,7 @@ public class AuthController {
         response.addCookie(cookie);
     }
 
+    // 로그인 사용자 정보 조회
     @GetMapping("/me")
     public Map<String, Object> me(Authentication authentication) {
         if (authentication == null) throw new org.springframework.web.server.ResponseStatusException(

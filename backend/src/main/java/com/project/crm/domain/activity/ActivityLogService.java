@@ -1,3 +1,4 @@
+// 상담 신청 접수 기록 저장 서비스
 package com.project.crm.domain.activity;
 // 상담 기록 비즈니스 로직
 

@@ -1,3 +1,4 @@
+// 담당 고객 상세 정보 타입 정의
 import type { ConsCustomer } from "./conscustomer";
 
 export interface CustomerDetail extends Omit<ConsCustomer, "counselorId"> {

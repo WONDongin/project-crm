@@ -1,3 +1,4 @@
+// 담당 상담사의 상담 기록 등록 및 수정 서비스
 package com.project.crm.domain.activity;
 
 import com.project.crm.domain.activity.dto.CreateActivityLogRequestDto;
@@ -20,6 +21,7 @@ public class ConsultantActivityLogService {
     private final ActivityLogRepository activityLogRepository;
     private final CodeRepository codeRepository;
 
+    // 담당 고객 상담 기록 등록
     @Transactional
     public Long create(Long customerId, String email, CreateActivityLogRequestDto request) {
         var author = userRepository.findByEmailForWork(email)
@@ -43,6 +45,7 @@ public class ConsultantActivityLogService {
         }
         return log.getActivityId();
     }
+    // 본인 작성 상담 기록 수정
     @Transactional
     public void update(Long customerId, Long activityId, String email, CreateActivityLogRequestDto request) {
         var author = userRepository.findByEmailForWork(email)
@@ -67,6 +70,7 @@ public class ConsultantActivityLogService {
         // 내용 수정은 새로운 상담이 아니므로 작성자, 생성일과 최근 상담일을 유지한다.
     }
 
+    // 상담 기록 공통 코드 검증
     private void validateCodes(CreateActivityLogRequestDto request) {
         if ("RECEIVED".equals(request.activityResult())
                 || !codeRepository.existsByCodeGroupAndCodeValAndUseYn("CONSULT_TYPE", request.consultType(), "Y")

@@ -1,3 +1,4 @@
+// 상담사 담당 고객 및 상담 기록 관리 API
 package com.project.crm.api.consultant;
 
 import lombok.RequiredArgsConstructor;
@@ -45,6 +46,7 @@ public class ConsultantCustomerController {
     private final ConsultantCustomerDetailService customerDetailService;
     private final UserRepository userRepository;
 
+    // 상담 기록 등록
     @PostMapping("/{customerId}/activities")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<Long> createActivity(
@@ -56,6 +58,7 @@ public class ConsultantCustomerController {
                 "상담 기록이 등록되었습니다.");
     }
 
+    // 상담 기록 수정
     @PatchMapping("/{customerId}/activities/{activityId}")
     public ApiResponse<Void> updateActivity(
             @PathVariable Long customerId,
@@ -67,6 +70,7 @@ public class ConsultantCustomerController {
         return ApiResponse.success(null, "상담 기록이 수정되었습니다.");
     }
 
+    // 고객 기본 정보 수정
     @PatchMapping("/{customerId}/profile")
     public ApiResponse<Void> updateProfile(@PathVariable Long customerId,
             @Valid @RequestBody com.project.crm.domain.customer.dto.UpdateCustomerProfileRequestDto request,

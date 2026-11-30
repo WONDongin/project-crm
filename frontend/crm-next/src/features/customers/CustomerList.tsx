@@ -1,3 +1,4 @@
+// 관리자 및 상담사 공통 고객 목록 화면
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -14,10 +15,12 @@ import consultantStyles from "./ConsultantCustomers.module.css";
 type Counselor = { userId: number; name: string; email: string };
 type Draft = { status?: string; customerTag?: string; counselorId?: string };
 const empty: CustomerPage = { content: [], number: 0, size: 10, totalElements: 0, totalPages: 0 };
+// API 오류 안내 메시지 추출
 function errorMessage(cause: unknown) {
   if (isAxiosError<{ message?: string; detail?: string }>(cause)) return cause.response?.data?.message || cause.response?.data?.detail || "요청을 처리하지 못했습니다. 다시 시도해 주세요.";
   return "요청을 처리하지 못했습니다. 다시 시도해 주세요.";
 }
+// 역할별 고객 목록 렌더링
 export default function CustomerList({ admin, initialStatus = "", initialCounselor = "" }: { admin: boolean; initialStatus?: string; initialCounselor?: string }) {
   const styles = admin ? adminStyles : consultantStyles;
   const initial: Query = { keyword: "", status: initialStatus, interestCourse: "", counselor: initialCounselor, page: 0 };
@@ -34,7 +37,9 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
   const [releaseId, setReleaseId] = useState<number | null>(null);
   const [notice, setNotice] = useState<{ error: boolean; text: string } | null>(null);
   const { codes, hydrated } = useCodeStore();
+  // 공통 코드 표시명 조회
   const name = (group: string, value: string | null) => value ? getCodeName(codes, group, value) || value : "-";
+  // 공통 코드 선택 항목 조회
   const options = (group: string) => (codes[group] || []) as { code: string; name: string }[];
 
   useEffect(() => {
@@ -58,6 +63,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
     return () => controller.abort();
   }, [admin, query, reload]);
 
+  // 고객 검색 조건 변경
   function changeQuery(next: Query, resetFilters = false) {
     if (running.current) return;
     if (Object.keys(drafts).length && !window.confirm("저장하지 않은 변경사항이 사라집니다. 계속할까요?")) return;
@@ -66,7 +72,9 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
     // 같은 조건으로도 다시 검색할 수 있도록 갱신한다.
     setReload(value => value + 1);
   }
+  // 고객 검색 실행
   function search(event: FormEvent<HTMLFormElement>) { event.preventDefault(); changeQuery({ ...filters, keyword: filters.keyword.trim(), page: 0 }); }
+  // 고객별 수정값 변경
   function field(row: CustomerEntry, key: keyof Draft, value: string) {
     const original = key === "counselorId" ? String(row.counselorId ?? "") : key === "customerTag" ? row.customerTag || "" : row.status;
     setDrafts(previous => {
@@ -76,6 +84,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
       return next;
     });
   }
+  // 고객 정보 및 배정 변경 저장
   async function save(row: CustomerEntry, release = false) {
     if (running.current) return;
     const draft = drafts[row.customerId];

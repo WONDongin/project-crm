@@ -1,3 +1,4 @@
+// 공통 코드 표시명 변환 유틸리티
 // src/utils/codeUtil.js
 
 export const getCodeName = (codes, group, value) => {

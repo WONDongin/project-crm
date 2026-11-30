@@ -1,3 +1,4 @@
+// 상담 기록 첨부파일 관리 컴포넌트
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -7,6 +8,7 @@ import styles from "./CustomerDetail.module.css";
 
 type Attachment = { fileId: number; originalName: string; sizeBytes: number; contentType: string; uploadedAt: string };
 const accept = ".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.docx,.xlsx,.pptx";
+// 상담 기록 첨부파일 관리 화면 렌더링
 export default function ActivityAttachments({ customerId, activityId, editable, onRestricted }: {
   customerId: string; activityId: number; editable: boolean; onRestricted: () => void;
 }) {
@@ -39,6 +41,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
     return () => controller.abort();
   }, [open, attempt, customerId, activityId, onRestricted]);
 
+  // 첨부파일 작업 및 결과 처리
   async function action(operation: () => Promise<void>) {
     if (running.current) return;
     running.current = true; setBusy(true); setError(""); setMessage("");

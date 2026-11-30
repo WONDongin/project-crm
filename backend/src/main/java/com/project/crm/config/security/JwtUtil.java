@@ -1,3 +1,4 @@
+// JWT 생성 및 검증 유틸리티
 package com.project.crm.config.security;
 
 import io.jsonwebtoken.*;
@@ -20,6 +21,7 @@ public class JwtUtil {
 
     private Key key;
 
+    // JWT 서명 키 초기화
     @PostConstruct
     public void init() {
         this.key = Keys.hmacShaKeyFor(secret.getBytes());
@@ -63,6 +65,7 @@ public class JwtUtil {
         return getClaims(token).get("role", String.class);
     }
 
+    // 토큰 클레임 조회
     private Claims getClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
@@ -71,11 +74,13 @@ public class JwtUtil {
                 .getBody();
     }
 
+    // 토큰 사용자 ID 조회
     public Long getUserId(String token) {
         Number value = getClaims(token).get("uid", Number.class);
         return value == null ? null : value.longValue();
     }
 
+    // 토큰 인증 버전 조회
     public Long getAuthVersion(String token) {
         Number value = getClaims(token).get("ver", Number.class);
         return value == null ? null : value.longValue();

@@ -1,3 +1,4 @@
+// 공통 코드 조회 API 연동
 // src/lib/api/common.api.js
 import api from "./axios";
 

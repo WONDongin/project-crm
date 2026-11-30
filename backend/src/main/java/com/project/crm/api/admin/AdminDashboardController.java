@@ -1,3 +1,4 @@
+// 관리자 대시보드 조회 API
 package com.project.crm.api.admin;
 
 import com.project.crm.common.response.ApiResponse;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminDashboardController {
     private final AdminDashboardService dashboard;
 
+    // 관리자 고객 및 상담 현황 조회
     @GetMapping
     public ApiResponse<AdminDashboardService.Dashboard> get(Authentication authentication) {
         return ApiResponse.success(dashboard.get(authentication.getName()));

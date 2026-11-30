@@ -1,3 +1,4 @@
+// CRM 프로젝트 소개 및 서비스 체험 페이지
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -36,6 +37,7 @@ const steps = [
 const WAIT_LIMIT = 150_000;
 const RETRY_INTERVAL = 2_000;
 
+// 대시보드 미리보기 렌더링
 function DashboardPreview() {
   return (
     <div className={styles.preview} aria-label="관리자 대시보드 예시">
@@ -98,6 +100,7 @@ function DashboardPreview() {
   );
 }
 
+// 프로젝트 소개 및 체험 화면 렌더링
 export default function Home() {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -107,12 +110,14 @@ export default function Home() {
 
   useEffect(() => () => request.current?.abort(), []);
 
+  // 서버 연결 대기 취소
   function cancel() {
     request.current?.abort();
     request.current = null;
     dialog.current?.close();
   }
 
+  // 서버 연결 확인 및 체험 페이지 이동
   async function connect(href: string) {
     if (request.current) return;
     const controller = new AbortController();

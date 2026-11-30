@@ -1,3 +1,4 @@
+// 담당 고객 기본 정보 수정 폼
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
@@ -7,6 +8,7 @@ import type { CustomerDetail } from "@/types/customerDetail";
 import useCodeStore from "@/stores/codeStore";
 import styles from "./CustomerDetail.module.css";
 
+// 고객 정보 수정 폼 렌더링
 export default function CustomerProfileForm({ customer, onSaved, onRestricted }: {
   customer: CustomerDetail; onSaved: () => void; onRestricted: () => void;
 }) {
@@ -19,6 +21,7 @@ export default function CustomerProfileForm({ customer, onSaved, onRestricted }:
   const busy = useRef(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  // 고객 정보 수정 요청
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy.current) return;
     if (!draft.name.trim() || !/^[0-9]{9,11}$/.test(draft.phone.replace(/[^0-9]/g, ""))) {

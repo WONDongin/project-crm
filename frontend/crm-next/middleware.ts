@@ -1,6 +1,8 @@
+// 페이지 접근 시 로그인 및 역할 확인 미들웨어
 // 권한 체크 (ADMIN / CONSULTANT 보호 라우팅)
 import { NextRequest, NextResponse } from "next/server";
 
+// 요청 경로 및 인증 정보에 따른 페이지 접근 처리
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 

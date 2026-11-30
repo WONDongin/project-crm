@@ -1,3 +1,4 @@
+// 담당 고객 상세 및 신청 정보 응답 DTO
 package com.project.crm.domain.customer.dto;
 
 import java.time.LocalDate;

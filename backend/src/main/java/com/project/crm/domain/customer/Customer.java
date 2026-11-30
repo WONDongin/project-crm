@@ -1,3 +1,4 @@
+// 상담 고객 정보 엔티티
 package com.project.crm.domain.customer;
 // 고객 엔티티
 

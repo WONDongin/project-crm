@@ -1,3 +1,4 @@
+// 사용자 계정 생성 및 수정 팝업
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -8,6 +9,7 @@ import useCodeStore from "@/stores/codeStore";
 import type { Account, AccountDraft, Change } from "./types";
 import styles from "./Users.module.css";
 
+// 계정 관리 팝업 렌더링
 export default function UserEditModal({ mode, user, currentUserId, onClose, onSaved }: {
   mode: "create" | "edit" | "password"; user?: Account; currentUserId: number;
   onClose: () => void; onSaved: (message: string) => void;
@@ -31,7 +33,9 @@ export default function UserEditModal({ mode, user, currentUserId, onClose, onSa
     dialog?.showModal();
     dialog?.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus();
   }, []);
+  // 계정 입력값 변경
   function field(key: keyof AccountDraft, value: string) { setDraft(previous => ({ ...previous, [key]: value })); setAcknowledged(false); }
+  // 계정 관리 폼 제출
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy.current) return;
     if (mode !== "edit" && (password.length < 8 || password.length > 20 || password !== confirm)) { setError("비밀번호는 8~20자로 입력하고 확인 값도 같게 입력해 주세요."); return; }
@@ -55,6 +59,7 @@ export default function UserEditModal({ mode, user, currentUserId, onClose, onSa
       setError(data?.message || (status === 403 ? "현재 계정에 관리자 변경 권한이 없습니다." : status === 404 ? "사용자를 찾을 수 없습니다. 목록을 다시 확인해 주세요." : "처리 결과를 확인할 수 없습니다. 목록을 확인한 뒤 다시 시도해 주세요."));
     } finally { busy.current = false; setSaving(false); }
   }
+  // 공통 코드 선택 항목 조회
   const options = (group: string) => (codes[group] || []) as { code: string; name: string }[];
   return <dialog ref={element} className={styles.dialog} aria-labelledby="account-dialog-title" onCancel={event => { if (busy.current) event.preventDefault(); else onClose(); }}>
     <form onSubmit={submit}>

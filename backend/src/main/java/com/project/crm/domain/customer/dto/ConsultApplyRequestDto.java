@@ -1,3 +1,4 @@
+// 비회원 상담 신청 요청 DTO
 package com.project.crm.domain.customer.dto;
 
 import jakarta.validation.constraints.Email;

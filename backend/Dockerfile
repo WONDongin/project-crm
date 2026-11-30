@@ -1,3 +1,4 @@
+# 백엔드 Gradle 빌드 및 실행 컨테이너 구성
 FROM eclipse-temurin:17-jdk AS build
 
 WORKDIR /app

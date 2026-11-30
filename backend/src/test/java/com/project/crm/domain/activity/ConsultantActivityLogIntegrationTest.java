@@ -1,3 +1,4 @@
+// 상담 기록 등록 및 수정 통합 테스트
 package com.project.crm.domain.activity;
 
 import com.project.crm.domain.activity.dto.CreateActivityLogRequestDto;
@@ -28,6 +29,7 @@ class ConsultantActivityLogIntegrationTest {
     Customer customer;
     CreateActivityLogRequestDto request = new CreateActivityLogRequestDto("PHONE", "COMPLETED", " 상담 내용 ", " 다음 주 연락 ");
 
+    // 통합 테스트 데이터 준비
     @BeforeEach void setup() {
         owner = user("owner@example.com"); other = user("other@example.com");
         customer = em.persistAndFlush(Customer.builder().name("김고객").phone("010-1234-5678")
@@ -35,6 +37,7 @@ class ConsultantActivityLogIntegrationTest {
         code("CONSULT_TYPE", "PHONE", "Y"); code("ACTIVITY_RESULT", "COMPLETED", "Y");
         code("ACTIVITY_RESULT", "RECEIVED", "Y"); code("CONSULT_TYPE", "INACTIVE", "N");
     }
+    // 상담 기록 등록 및 기존 접수 기록 보존 검증
     @Test void savesAuthorAndAllFieldsAndUpdatesLastDateWithoutChangingReceipt() {
         var receipt = em.persistAndFlush(ActivityLog.builder().customer(customer).createdBy("SYSTEM")
                 .activityResult("RECEIVED").content("신청 원본").build());
@@ -51,6 +54,7 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(em.find(Customer.class, customer.getCustomerId()).getLastActivityAt()).isEqualTo(saved.getCreatedAt());
         assertThat(em.find(ActivityLog.class, receipt.getActivityId()).getContent()).isEqualTo("신청 원본");
     }
+    // 다른 담당자 및 미배정 고객 접근 거부 검증
     @Test void deniesAnotherOwnerMissingAndUnassignedCustomers() {
         denied(customer.getCustomerId(), other.getEmail(), 403);
         denied(Long.MAX_VALUE, owner.getEmail(), 403);
@@ -58,6 +62,7 @@ class ConsultantActivityLogIntegrationTest {
         denied(customer.getCustomerId(), owner.getEmail(), 403);
         assertThat(logs.count()).isZero();
     }
+    // 재배정 후 권한 및 기존 작성자 보존 검증
     @Test void rechecksAssignmentAndKeepsPreviousAuthor() {
         Long first = service.create(customer.getCustomerId(), owner.getEmail(), request);
         customer.setCounselor(other); em.flush(); em.clear();
@@ -67,6 +72,7 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(em.find(ActivityLog.class, first).getCounselor().getUserId()).isEqualTo(owner.getUserId());
         assertThat(em.find(ActivityLog.class, second).getCounselor().getUserId()).isEqualTo(other.getUserId());
     }
+    // 비활성 및 유효하지 않은 코드 저장 거부 검증
     @Test void rejectsReservedUnknownAndDisabledCodesWithoutWrites() {
         for (var invalid : java.util.List.of(
                 new CreateActivityLogRequestDto("PHONE", "RECEIVED", "내용", null),
@@ -78,6 +84,7 @@ class ConsultantActivityLogIntegrationTest {
         }
         assertThat(logs.count()).isZero(); assertThat(customer.getLastActivityAt()).isNull();
     }
+    // 작성자 계정 상태 및 권한 검증
     @Test void blocksDeletedInactiveOrNonConsultantAuthor() {
         denied(customer.getCustomerId(), "missing@example.com", 401);
         owner.setStatus("INACTIVE"); em.flush(); denied(customer.getCustomerId(), owner.getEmail(), 403);
@@ -86,6 +93,7 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(logs.count()).isZero();
     }
 
+    // 본인 기록 수정 및 기존 작성 정보 보존 검증
     @Test void updatesOwnRecordAndPreservesAuthorCreationDateAndLastActivity() {
         Long id = service.create(customer.getCustomerId(), owner.getEmail(), request);
         em.flush(); em.clear();
@@ -107,6 +115,7 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(em.find(Customer.class, customer.getCustomerId()).getLastActivityAt()).isEqualTo(lastActivityAt);
     }
 
+    // 시스템 접수 원본 수정 거부 검증
     @Test void rejectsSystemOriginalEvenWhenAssignedToCurrentCounselor() {
         var receipt = em.persistAndFlush(ActivityLog.builder().customer(customer).counselor(owner)
                 .createdBy("SYSTEM").activityResult("RECEIVED").content("신청 원본").build());
@@ -114,6 +123,7 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(receipt.getContent()).isEqualTo("신청 원본");
     }
 
+    // 재배정 시 이전 상담사와 신규 상담사 수정 권한 검증
     @Test void reassignmentBlocksOldOwnerAndNewOwnerCannotEditPreviousAuthorsRecord() {
         Long id = service.create(customer.getCustomerId(), owner.getEmail(), request);
         customer.setCounselor(other); em.flush(); em.clear();
@@ -122,6 +132,7 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(em.find(ActivityLog.class, id).getContent()).isEqualTo("상담 내용");
     }
 
+    // 고객 불일치 및 누락 기록 수정 거부 검증
     @Test void rejectsMismatchedCustomerAndMissingRecord() {
         Long id = service.create(customer.getCustomerId(), owner.getEmail(), request);
         var another = em.persistAndFlush(Customer.builder().name("다른 고객").phone("010-9999-9999")
@@ -132,6 +143,7 @@ class ConsultantActivityLogIntegrationTest {
         updateDenied(customer.getCustomerId(), id, owner.getEmail(), 403);
     }
 
+    // 비활성 사용자 및 유효하지 않은 코드 수정 거부 검증
     @Test void rejectsInactiveAuthorAndInvalidCodesBeforeMutatingRecord() {
         Long id = service.create(customer.getCustomerId(), owner.getEmail(), request);
         updateDenied(customer.getCustomerId(), id, "missing@example.com", 401);
@@ -150,19 +162,23 @@ class ConsultantActivityLogIntegrationTest {
         assertThat(em.find(ActivityLog.class, id).getContent()).isEqualTo("상담 내용");
     }
 
+    // 상담 기록 수정 거부 확인
     private void updateDenied(Long customerId, Long activityId, String email, int status) {
         assertThatThrownBy(() -> service.update(customerId, activityId, email, request))
                 .isInstanceOfSatisfying(ResponseStatusException.class, e -> assertThat(e.getStatusCode().value()).isEqualTo(status));
     }
 
+    // 상담 기록 등록 거부 확인
     private void denied(Long id, String email, int status) {
         assertThatThrownBy(() -> service.create(id, email, request)).isInstanceOfSatisfying(
                 ResponseStatusException.class, e -> assertThat(e.getStatusCode().value()).isEqualTo(status));
     }
+    // 테스트 사용자 생성
     private User user(String email) {
         return em.persistAndFlush(User.builder().email(email).password("hash").name(email)
                 .roles("ROLE_CONSULTANT").specialty("BACKEND").status("ACTIVE").build());
     }
+    // 테스트 공통 코드 생성
     private void code(String group, String value, String active) {
         Code c = new Code(); c.setCodeGroup(group); c.setCodeVal(value); c.setCodeNm(value); c.setDepth(0); c.setUseYn(active); c.setCreatedAt(java.time.LocalDateTime.now().withNano(0)); em.persistAndFlush(c);
     }

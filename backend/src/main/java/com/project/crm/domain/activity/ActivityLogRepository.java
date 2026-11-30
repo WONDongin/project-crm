@@ -1,3 +1,4 @@
+// 상담 기록 데이터 접근 리포지토리
 package com.project.crm.domain.activity;
 // JPA Repository 인터페이스
 
@@ -11,9 +12,11 @@ import java.util.Optional;
 
 // 상담 기록 저장/조회
 public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> {
+    // 작성자별 기간 내 상담 기록 수 조회
     long countByCreatedByAndCreatedAtGreaterThanEqualAndCreatedAtLessThan(
             String createdBy, java.time.LocalDateTime start, java.time.LocalDateTime end);
 
+    // 첨부파일 그룹 사용 여부 확인
     boolean existsByFileUploadNo(Long fileUploadNo);
 
     // 상담사 단건 연관만 함께 조회하여 서버 페이징을 유지
@@ -23,6 +26,7 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
             Pageable pageable
     );
 
+    // 고객 및 상담 기록 ID로 조회
     Optional<ActivityLog> findByActivityIdAndCustomer_CustomerId(Long activityId, Long customerId);
 
     // 일반 상담 기록을 제외하고 가장 최근 신청 접수 원본 한 건만 조회

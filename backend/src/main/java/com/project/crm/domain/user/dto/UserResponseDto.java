@@ -1,3 +1,4 @@
+// 사용자 조회 응답 DTO
 package com.project.crm.domain.user.dto;
 
 import com.project.crm.domain.user.User;
@@ -19,8 +20,10 @@ public class UserResponseDto {
     private String memo;
     private long assignedCustomerCount;
 
+    // 사용자 정보 응답 변환
     public static UserResponseDto from(User user) { return from(user, 0); }
 
+    // 담당 고객 수를 포함한 사용자 응답 변환
     public static UserResponseDto from(User user, long assignedCustomerCount) {
         return new UserResponseDto(
                 user.getUserId(),

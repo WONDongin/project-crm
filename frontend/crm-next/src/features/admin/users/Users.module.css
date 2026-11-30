@@ -1,3 +1,4 @@
+/* 관리자 사용자 관리 화면 스타일 */
 /* A안 사용자 목록과 계정 관리 다이얼로그 */
 .page { color: var(--crm-ink); min-width: 0; }
 .header, .dialogHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 28px; }

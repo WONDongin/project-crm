@@ -1,3 +1,4 @@
+// 관리자 사용자 목록 및 검색 화면
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -25,6 +26,7 @@ const emptyPage: AccountPage = {
   accountManagementReadOnly: true,
 };
 
+// 사용자 관리 화면 렌더링
 export default function AdminUserList({
   currentUserId,
 }: {
