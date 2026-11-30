@@ -310,20 +310,40 @@
 .account {
   flex: 1;
   min-width: 0;
+  margin: 0;
   border-radius: 10px;
-  padding: 13px;
-  font-size: 12px;
-  color: #4c5b73;
+  padding: 9px 13px;
+  font-size: clamp(12px, 1vw, 14px);
+  color: #33425e;
   background: #edf1f8;
-  overflow-wrap: anywhere;
 }
-.account span {
-  display: inline-block;
-  width: 27px;
-  font-weight: 700;
+.accountRow {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
 }
-.account strong {
+.accountRow + .accountRow {
+  border-top: 1px solid #dfe5ee;
+}
+.accountRow dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+}
+.accountRow svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.accountRow dd {
+  margin: 0;
   color: #0755ff;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 .action {
   display: inline-flex;

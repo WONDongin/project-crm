@@ -135,149 +135,152 @@ export default function ConsultApplyPage() {
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          {/* 기본 정보 */}
-          <h2 className={styles.sectionTitle}>기본 정보</h2>
-          <div className={styles.inputGroup}>
-            <label htmlFor="name">이름 *</label>
+          <section className={styles.basicSection} aria-labelledby="basic-info">
+            <h2 id="basic-info" className={styles.sectionTitle}>기본 정보</h2>
+            <div className={styles.inputGroup}>
+              <label htmlFor="name">이름 *</label>
 
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              className={styles.input}
-              placeholder="이름을 입력하세요."
-            />
-          </div>
-          <div className={styles.inputGroup}>
-            <label htmlFor="birthDate">생년월일 *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                className={styles.input}
+                placeholder="이름을 입력하세요."
+              />
+            </div>
+            <div className={styles.inputGroup}>
+              <label htmlFor="birthDate">생년월일 *</label>
 
-            <input
-              type="date"
-              id="birthDate"
-              name="birthDate"
-              value={form.birthDate}
-              onChange={handleChange}
-              className={styles.input}
-            />
-          </div>
-          <div className={styles.inputGroup}>
-            <label htmlFor="phone">연락처 *</label>
+              <input
+                type="date"
+                id="birthDate"
+                name="birthDate"
+                value={form.birthDate}
+                onChange={handleChange}
+                className={styles.input}
+              />
+            </div>
+            <div className={styles.inputGroup}>
+              <label htmlFor="phone">연락처 *</label>
 
-            <input
-              type="text"
-              id="phone"
-              name="phone"
-              value={form.phone}
-              onChange={handleChange}
-              className={styles.input}
-              placeholder="010-0000-0000"
-            />
-          </div>
-          <div className={styles.inputGroup}>
-            <label htmlFor="email">이메일</label>
+              <input
+                type="text"
+                id="phone"
+                name="phone"
+                value={form.phone}
+                onChange={handleChange}
+                className={styles.input}
+                placeholder="010-0000-0000"
+              />
+            </div>
+            <div className={styles.inputGroup}>
+              <label htmlFor="email">이메일</label>
 
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className={styles.input}
-              placeholder="example@email.com"
-            />
-          </div>
-          {/* 상담 정보 */}
-          <h2 className={styles.sectionTitle}>상담 정보</h2>
-          <div className={styles.inputGroup}>
-            <label htmlFor="interestCourse">관심 과정 *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                className={styles.input}
+                placeholder="example@email.com"
+              />
+            </div>
+          </section>
+          <section className={styles.consultSection} aria-labelledby="consult-info">
+            <h2 id="consult-info" className={styles.sectionTitle}>상담 정보</h2>
+            <div className={styles.inputGroup}>
+              <label htmlFor="interestCourse">관심 과정 *</label>
 
-            <select
-              id="interestCourse"
-              name="interestCourse"
-              value={form.interestCourse}
-              onChange={handleChange}
-              className={styles.select}
-            >
-              <option value="">과정을 선택하세요.</option>
+              <select
+                id="interestCourse"
+                name="interestCourse"
+                value={form.interestCourse}
+                onChange={handleChange}
+                className={styles.select}
+              >
+                <option value="">과정을 선택하세요.</option>
 
-              {codes.INTEREST_COURSE?.map((course: CommonCode) => (
-                <option key={course.code} value={course.code}>
-                  {course.name}
-                </option>
+                {codes.INTEREST_COURSE?.map((course: CommonCode) => (
+                  <option key={course.code} value={course.code}>
+                    {course.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={styles.inputGroup}>
+              <label htmlFor="consultType">상담 유형 *</label>
+
+              <select
+                id="consultType"
+                name="consultType"
+                value={form.consultType}
+                onChange={handleChange}
+                className={styles.select}
+                aria-required="true"
+              >
+                <option value="">상담 유형을 선택하세요.</option>
+
+                {codes.CONSULT_TYPE?.map((type: CommonCode) => (
+                  <option key={type.code} value={type.code}>
+                    {type.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={`${styles.inputGroup} ${styles.full}`}>
+              <label htmlFor="content">상담 희망 내용 *</label>
+
+              <textarea
+                id="content"
+                name="content"
+                value={form.content}
+                onChange={handleChange}
+                rows={5}
+                className={styles.textarea}
+                placeholder="상담 내용을 입력하세요."
+              />
+            </div>
+            <div className={`${styles.inputGroup} ${styles.full}`}>
+              <label htmlFor="preferredTime">상담 희망 시간대 *</label>
+
+              <select
+                id="preferredTime"
+                name="preferredTime"
+                value={form.preferredTime}
+                onChange={handleChange}
+                className={styles.select}
+              >
+                <option value="">선택하세요.</option>
+
+                {codes.CONSULT_TIME?.map((time: CommonCode) => (
+                  <option key={time.code} value={time.code}>
+                    {time.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
+          <section className={styles.sourceSection} aria-labelledby="lead-source">
+            <h2 id="lead-source" className={styles.sectionTitle}>유입 경로</h2>
+            <div className={styles.radioGroup} role="group" aria-label="유입 경로">
+              {codes.LEAD_SOURCE?.map((source: CommonCode) => (
+                <label key={source.code} className={styles.radioItem}>
+                  <input
+                    type="radio"
+                    name="leadSource"
+                    value={source.code}
+                    checked={form.leadSource === source.code}
+                    onChange={handleChange}
+                  />
+
+                  {source.name}
+                </label>
               ))}
-            </select>
-          </div>
-          <div className={styles.inputGroup}>
-            <label htmlFor="consultType">상담 유형 *</label>
-
-            <select
-              id="consultType"
-              name="consultType"
-              value={form.consultType}
-              onChange={handleChange}
-              className={styles.select}
-              aria-required="true"
-            >
-              <option value="">상담 유형을 선택하세요.</option>
-
-              {codes.CONSULT_TYPE?.map((type: CommonCode) => (
-                <option key={type.code} value={type.code}>
-                  {type.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className={`${styles.inputGroup} ${styles.full}`}>
-            <label htmlFor="content">상담 희망 내용 *</label>
-
-            <textarea
-              id="content"
-              name="content"
-              value={form.content}
-              onChange={handleChange}
-              rows={5}
-              className={styles.textarea}
-              placeholder="상담 내용을 입력하세요."
-            />
-          </div>
-          <div className={`${styles.inputGroup} ${styles.full}`}>
-            <label htmlFor="preferredTime">상담 희망 시간대 *</label>
-
-            <select
-              id="preferredTime"
-              name="preferredTime"
-              value={form.preferredTime}
-              onChange={handleChange}
-              className={styles.select}
-            >
-              <option value="">선택하세요.</option>
-
-              {codes.CONSULT_TIME?.map((time: CommonCode) => (
-                <option key={time.code} value={time.code}>
-                  {time.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          {/* 유입 경로 */}
-          <h2 className={styles.sectionTitle}>유입 경로</h2>
-          <div className={styles.radioGroup} role="group" aria-label="유입 경로">
-            {codes.LEAD_SOURCE?.map((source: CommonCode) => (
-              <label key={source.code} className={styles.radioItem}>
-                <input
-                  type="radio"
-                  name="leadSource"
-                  value={source.code}
-                  checked={form.leadSource === source.code}
-                  onChange={handleChange}
-                />
-
-                {source.name}
-              </label>
-            ))}
-          </div>
+            </div>
+          </section>
           {errorMessage && (
             <div className={styles.errorBox} role="alert">{errorMessage}</div>
           )}

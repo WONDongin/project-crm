@@ -1,22 +1,55 @@
 .publicRoot { position: relative; min-height: 100dvh; }
-.applyPage { max-width: 960px; margin: auto; padding: 84px 24px 64px; }
+.applyPage { max-width: 1360px; margin: auto; padding: 72px 24px 48px; }
 .applyCard { width: 100%; background: #fff; border-radius: 16px; padding: 40px 48px; }
-.logoBox { margin-bottom: 32px; }
-.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 700; letter-spacing: -1px; color: var(--crm-ink); text-decoration: none; margin-bottom: 28px; }
+.logoBox { margin-bottom: 30px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 700; letter-spacing: -1px; color: var(--crm-ink); text-decoration: none; margin-bottom: 16px; }
 .brand span { color: var(--crm-blue); margin-left: 3px; }
 .title { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.035em; color: var(--crm-ink); }
 .desc { margin: 12px 0 0; color: var(--crm-muted); font-size: 15px; line-height: 1.8; }
-/* 두 개의 입력 열과 24px 간격으로 신청 정보를 정렬한다. */
-.form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.sectionTitle { grid-column: 1 / -1; margin: 16px 0 0; padding-top: 28px; border-top: 1px solid var(--crm-line); font-size: 20px; font-weight: 700; color: var(--crm-ink); }
-.sectionTitle:first-child { padding-top: 0; border: 0; margin-top: 0; }
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "basic consult"
+    "source consult";
+  align-items: start;
+  gap: 28px 36px;
+}
+.basicSection,
+.consultSection,
+.sourceSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+}
+.basicSection { grid-area: basic; }
+.consultSection {
+  grid-area: consult;
+  align-self: stretch;
+  padding-left: 36px;
+  border-left: 1px solid var(--crm-line);
+}
+.sourceSection {
+  grid-area: source;
+  padding-top: 24px;
+  border-top: 1px solid var(--crm-line);
+}
+.sectionTitle {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--crm-ink);
+}
 .inputGroup { display: flex; flex-direction: column; min-width: 0; gap: 8px; }
 .inputGroup label { font-size: 14px; font-weight: 500; color: var(--crm-ink); }
 .input, .select, .textarea { width: 100%; min-width: 0; min-height: 48px; padding: 12px; border: 1px solid #c7cdd4; border-radius: 8px; background: #fff; color: var(--crm-ink); font: inherit; font-size: 15px; }
 .input::placeholder, .textarea::placeholder { color: #697586; }
 .input:hover, .select:hover, .textarea:hover { border-color: #9ca6b3; }
 .input:focus, .select:focus, .textarea:focus { border-color: var(--crm-action); }
-.textarea { resize: vertical; min-height: 140px; }
+.textarea { resize: vertical; min-height: 132px; }
 .full { grid-column: 1 / -1; }
 .radioGroup { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; }
 .radioItem { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; background: #f2f4f6; border-radius: 8px; cursor: pointer; font-size: 14px; }
@@ -25,7 +58,7 @@
 .errorBox, .successBox { grid-column: 1 / -1; padding: 16px; border-radius: 8px; font-size: 14px; line-height: 1.7; }
 .errorBox { background: #fff1f0; color: #b42318; }
 .successBox { background: #edf4ff; color: var(--crm-action); }
-.applyButton { grid-column: 1 / -1; width: 100%; min-height: 52px; margin-top: 8px; border: 0; border-radius: 8px; background: var(--crm-action); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+.applyButton { grid-column: 1 / -1; justify-self: end; width: min(100%, 260px); min-height: 52px; margin-top: 0; border: 0; border-radius: 8px; background: var(--crm-action); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
 .applyButton:hover { background: #1454bc; }
 .applyButton:disabled { opacity: .6; cursor: default; }
 .container { min-height: 100dvh; display: grid; place-items: center; padding: 32px 20px; }
@@ -35,4 +68,31 @@
 .completeDescription { margin: 0 0 32px; line-height: 1.8; color: var(--crm-muted); }
 .completeButton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 8px; background: var(--crm-action); color: #fff; text-decoration: none; font-size: 14px; }
 .completeButton:hover { background: #1454bc; }
-@media (max-width: 640px) { .applyPage { padding: 76px 16px 40px; } .applyCard { padding: 28px 20px; border-radius: 12px; } .brand { font-size: 23px; margin-bottom: 24px; } .title { font-size: 28px; } .desc { font-size: 14px; } .form { grid-template-columns: minmax(0,1fr); gap: 20px; } .sectionTitle { margin-top: 8px; padding-top: 24px; font-size: 19px; } .radioGroup { gap: 8px; } .completeCard { padding: 36px 20px; } .completeTitle { font-size: 23px; } }
+@media (max-width: 960px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "basic" "consult" "source";
+    gap: 28px;
+  }
+  .consultSection, .sourceSection {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--crm-line);
+  }
+  .applyButton { width: 100%; }
+}
+@media (max-width: 640px) {
+  .applyPage { padding: 76px 16px 40px; }
+  .applyCard { padding: 28px 20px; border-radius: 12px; }
+  .brand { font-size: 23px; margin-bottom: 16px; }
+  .title { font-size: 28px; }
+  .desc { font-size: 14px; }
+  .basicSection, .consultSection, .sourceSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .sectionTitle { font-size: 19px; }
+  .radioGroup { gap: 8px; }
+  .completeCard { padding: 36px 20px; }
+  .completeTitle { font-size: 23px; }
+}
