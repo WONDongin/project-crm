@@ -9,6 +9,7 @@ import { getCodeName } from "@/utils/codeUtil";
 import UserEditModal from "./UserEditModal";
 import type { Account, AccountPage, AccountQuery } from "./types";
 import styles from "./Users.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 const initialQuery: AccountQuery = {
   keyword: "",
@@ -137,7 +138,7 @@ export default function AdminUserList({
           <p>관리자·상담사 계정과 담당 고객을 관리합니다.</p>
         </div>
 
-        <div className={styles.actions}>
+        <div className={theme.headerActions}>
           <button
             type="button"
             disabled={loading}
@@ -148,7 +149,7 @@ export default function AdminUserList({
 
           <button
             type="button"
-            className={styles.primary}
+            className={theme.primaryAction}
             disabled={
               accountManagementReadOnly ||
               !hydrated ||
@@ -413,7 +414,7 @@ export default function AdminUserList({
 
             {data.totalPages > 0 && (
               <nav
-                className={styles.pagination}
+                className={theme.pagination}
                 aria-label="사용자 목록 페이지"
               >
                 <button

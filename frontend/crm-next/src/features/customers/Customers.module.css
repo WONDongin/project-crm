@@ -26,8 +26,7 @@
 .table strong { font-weight: 600; }
 .table select { min-width: 120px; text-align: center; }
 .table .empty { text-align: center; color: #4b5563; padding: 32px; position: static; }
-.pagination { display: flex; gap: 18px; align-items: center; justify-content: flex-end; margin-top: 20px; }
-@media (max-width: 600px) { .page { padding: 18px; } .header { flex-wrap: wrap; } .header h1 { font-size: 23px; } .filters label, .filters label.keyword { flex-basis: 100%; } .pagination { justify-content: space-between; } }
+@media (max-width: 600px) { .page { padding: 18px; } .header { flex-wrap: wrap; } .header h1 { font-size: 23px; } .filters label, .filters label.keyword { flex-basis: 100%; } }
 
 /* A안: 넓은 작업 영역과 검색·목록 통합 패널 */
 .page { background: transparent; padding: 0; color: var(--crm-ink); }
@@ -60,10 +59,8 @@
 .table select { min-height: 40px; }
 .table button { min-height: 40px; padding: 8px 14px; }
 .table .actions { flex-wrap: nowrap; gap: 16px; justify-content: center; }
-.pagination { margin-top: 24px; font-variant-numeric: tabular-nums; }
-.pagination span { background: #edf4ff; color: var(--crm-action); padding: 10px 16px; border-radius: 8px; font-weight: 600; }
 .notice { background: #f2f6fc; border: 0; color: var(--crm-ink); }
-@media (max-width: 640px) { .page { padding: 0; } .header { align-items: flex-start; gap: 12px; margin-bottom: 20px; } .header h1 { font-size: 26px; } .header p { font-size: 14px; } .header > a { font-size: 14px; } .panel { padding: 18px 16px; border-radius: 12px; } .filters fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 20px; } .filters label.keyword, .filters .actions { grid-column: 1 / -1; } .filters label { font-size: 13px; } .filters .actions button { flex: 1; } .summary { flex-wrap: wrap; font-size: 13px; margin: 18px 0 8px; } .scope { width: 100%; margin: 0; font-size: 12px; } .pagination { gap: 12px; } }
+@media (max-width: 640px) { .page { padding: 0; } .header { align-items: flex-start; gap: 12px; margin-bottom: 20px; } .header h1 { font-size: 26px; } .header p { font-size: 14px; } .panel { padding: 18px 16px; border-radius: 12px; } .filters fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 20px; } .filters label.keyword, .filters .actions { grid-column: 1 / -1; } .filters label { font-size: 13px; } .filters .actions button { flex: 1; } .summary { flex-wrap: wrap; font-size: 13px; margin: 18px 0 8px; } .scope { width: 100%; margin: 0; font-size: 12px; } }
 
 /* Administrator lists retain room for assignment actions. */
 .table { min-width: 1120px; }

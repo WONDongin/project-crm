@@ -11,6 +11,7 @@ import { getCodeName } from "@/utils/codeUtil";
 import type { CustomerEntry, CustomerPage, Query } from "./types";
 import adminStyles from "./Customers.module.css";
 import consultantStyles from "./ConsultantCustomers.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 type Counselor = { userId: number; name: string; email: string };
 type Draft = { status?: string; customerTag?: string; counselorId?: string };
@@ -108,7 +109,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
   }
   return <section className={styles.page} aria-busy={loading}>
     <header className={styles.header}><div><h1>고객 관리</h1><p>{admin ? "전체 고객을 조회하고 담당 상담사를 배정합니다." : "본인 담당 고객을 검색하고 상태와 상담 기록을 관리합니다."}</p></div>
-      {!admin && <Link href="/consultant/dashboard">대시보드로</Link>}</header>
+      {!admin && <div className={theme.headerActions}><Link className={theme.primaryAction} href="/consultant/dashboard">대시보드로</Link></div>}</header>
     <div className={styles.panel}><form className={styles.filters} aria-label="고객 검색 조건" onSubmit={search}>
       <fieldset disabled={busy !== null || loading}>
         <label className={styles.keyword}>이름·연락처<input aria-label="이름·연락처 검색" placeholder="고객명 또는 연락처" maxLength={100} value={filters.keyword} onChange={event => setFilters({ ...filters, keyword: event.target.value })} /></label>
@@ -140,7 +141,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
               {admin && row.counselorId !== null && (releaseId === row.customerId ? <div role="group" aria-label={`${row.name} 배정 해제 확인`}><p>고객 상태와 기록은 유지하고 배정을 해제할까요?</p><button type="button" disabled={busy !== null} onClick={() => void save(row,true)}>해제 확인</button><button type="button" disabled={busy !== null} onClick={() => setReleaseId(null)}>취소</button></div>
                 : <button type="button" disabled={busy !== null} aria-label={`${row.name} 배정 해제`} onClick={() => setReleaseId(row.customerId)}>배정 해제</button>)}</div></td>
           </tr>)}</tbody></table></div>
-        {data.totalPages > 0 && <nav className={styles.pagination} aria-label="고객 목록 페이지"><button type="button" disabled={data.number === 0 || busy !== null} onClick={() => changeQuery({ ...query, page: query.page - 1 })}>이전</button><span aria-live="polite">{data.number + 1} / {data.totalPages}</span><button type="button" disabled={data.number + 1 >= data.totalPages || busy !== null} onClick={() => changeQuery({ ...query, page: query.page + 1 })}>다음</button></nav>}
+        {data.totalPages > 0 && <nav className={theme.pagination} aria-label="고객 목록 페이지"><button type="button" disabled={data.number === 0 || busy !== null} onClick={() => changeQuery({ ...query, page: query.page - 1 })}>이전</button><span aria-live="polite">{data.number + 1} / {data.totalPages}</span><button type="button" disabled={data.number + 1 >= data.totalPages || busy !== null} onClick={() => changeQuery({ ...query, page: query.page + 1 })}>다음</button></nav>}
       </>}
   </div></section>;
 }

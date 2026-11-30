@@ -9,6 +9,7 @@ import useCodeStore from "@/stores/codeStore";
 import { getCodeName } from "@/utils/codeUtil";
 import type { CustomerEntry } from "@/features/customers/types";
 import styles from "./Dashboard.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 type Dashboard = { totalCustomers: number; statusCounts: { code: string; name: string; count: number }[]; recentCustomers: CustomerEntry[] };
 // 상담사 대시보드 렌더링
@@ -32,7 +33,7 @@ export default function ConsultantDashboard() {
   // 공통 코드 표시명 조회
   const name = (group: string, value: string) => getCodeName(codes, group, value) || value;
   return <div className={styles.dashboard} aria-busy={loading}>
-    <header className={styles.header}><div><h1>상담사 대시보드</h1><p>본인 담당 고객의 상태와 최근 상담을 확인합니다.</p></div><div className={styles.actions}><button type="button" disabled={loading} onClick={refresh}>새로고침</button><Link className={styles.primary} href="/consultant/customers">고객 목록 이동</Link></div></header>
+    <header className={styles.header}><div><h1>상담사 대시보드</h1><p>본인 담당 고객의 상태와 최근 상담을 확인합니다.</p></div><div className={theme.headerActions}><button type="button" disabled={loading} onClick={refresh}>새로고침</button><Link className={theme.primaryAction} href="/consultant/customers">고객 목록 이동</Link></div></header>
     {loading ? <p role="status">담당 고객 현황을 불러오는 중입니다.</p> : error ? <div role="alert"><p>대시보드를 불러오지 못했습니다. 다시 시도해 주세요.</p><button type="button" onClick={refresh}>다시 조회</button></div> : data && <>
       <section className={styles.overview} aria-labelledby="assigned-summary"><div className={styles.total}><h2 id="assigned-summary">전체 담당 고객</h2><strong>{data.totalCustomers}<small>명</small></strong></div>
         <div className={styles.statuses}>{data.statusCounts.map(status => <Link key={status.code} className={styles.statusCell} href={`/consultant/customers?status=${encodeURIComponent(status.code)}`} aria-label={`${status.name} 고객 ${status.count}명 보기`}><span>{status.name}</span><strong>{status.count}<small>명</small></strong></Link>)}</div>

@@ -10,6 +10,7 @@ import type { ActivityLogPage } from "@/types/activityLog";
 import ActivityAttachments from "./ActivityAttachments";
 import CreateActivityForm from "./CreateActivityForm";
 import styles from "./CustomerDetail.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 type HistoryState =
   | { status: "loading" }
@@ -126,9 +127,9 @@ export default function CustomerHistory({ customerId, onRestricted, onCreated }:
               })}
             </ol>
           )}
-          {data.totalElements > 0 && <nav className={styles.historyPagination} aria-label="상담 기록 페이지">
+          {data.totalElements > 0 && <nav className={theme.pagination} aria-label="상담 기록 페이지">
             <button type="button" disabled={page === 0} onClick={() => movePage(page - 1)}>이전</button>
-            <span aria-live="polite">{data.number + 1} / {data.totalPages} 페이지</span>
+            <span aria-live="polite">{data.number + 1} / {data.totalPages}</span>
             <button type="button" disabled={page + 1 >= data.totalPages} onClick={() => movePage(page + 1)}>다음</button>
           </nav>}
           {page > 0 && data.content.length === 0 && <button type="button" className={styles.retryButton}

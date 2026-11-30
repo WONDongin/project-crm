@@ -7,6 +7,7 @@ import { getAdminDashboard } from "@/lib/api/admin.api";
 import useCodeStore from "@/stores/codeStore";
 import { getCodeName } from "@/utils/codeUtil";
 import styles from "./Dashboard.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 // 관리자 대시보드 렌더링
 export default function AdminDashboard() {
@@ -40,7 +41,7 @@ export default function AdminDashboard() {
     ["오늘 상담", data?.todayConsultations, "건", "신청 접수 제외 · 등록일 기준", null],
   ];
   return <div className={styles.dashboard} aria-busy={loading}>
-    <header className={styles.header}><div><h1>관리자 대시보드</h1><p>고객 현황을 확인하고 담당 상담사를 배정하세요.</p></div><div className={styles.actions}><span aria-live="polite">{loading ? "조회 중" : updatedAt && `${updatedAt} 업데이트`}</span><button type="button" onClick={refresh} disabled={loading}>새로고침</button><Link className={styles.primary} href="/admin/customers?counselor=unassigned">담당자 배정하기</Link></div></header>
+    <header className={styles.header}><div><h1>관리자 대시보드</h1><p>고객 현황을 확인하고 담당 상담사를 배정하세요.</p></div><div className={theme.headerActions}><span aria-live="polite">{loading ? "조회 중" : updatedAt && `${updatedAt} 업데이트`}</span><button type="button" onClick={refresh} disabled={loading}>새로고침</button><Link className={theme.primaryAction} href="/admin/customers?counselor=unassigned">담당자 배정하기</Link></div></header>
     {error && <div className={styles.notice} role="alert"><p>{error}{data && " 이전 조회 결과를 표시하고 있습니다."}</p><button type="button" onClick={refresh} disabled={loading}>다시 조회</button></div>}
     <section className={styles.metrics} aria-label="운영 요약">{metrics.map(([label, value, unit, description, href]) => <div className={styles.metric} key={label}><h2>{label}</h2><div className={styles.value}>{value == null ? loading ? <span className={styles.skeleton} aria-label="불러오는 중" /> : <span className={styles.missing} aria-label="조회 불가">—</span> : <>{value.toLocaleString("ko-KR")}<small>{unit}</small></>}</div><p>{description}</p>{href && <Link href={href}>목록 보기 →</Link>}</div>)}</section>
     <div className={styles.columns}>

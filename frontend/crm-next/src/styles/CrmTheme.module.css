@@ -6,3 +6,105 @@
 .theme *, .theme *::before, .theme *::after { box-sizing: border-box; }
 .theme button, .theme input, .theme select { font: inherit; }
 .theme :focus-visible { outline: 3px solid var(--crm-action); outline-offset: 3px; }
+
+/* 관리자·상담사 페이지 헤더와 목록 페이지 이동 */
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.headerActions > span {
+  color: var(--crm-muted);
+  font-size: 12px;
+}
+
+.theme .headerActions > :is(button, a),
+.theme .pagination > :is(button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9edf2;
+  color: var(--crm-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.theme .headerActions > :is(button, a),
+.theme .pagination > button {
+  cursor: pointer;
+}
+
+.theme .headerActions > :is(button, a):hover:not(:disabled),
+.theme .pagination > button:hover:not(:disabled) {
+  background: #dfe4eb;
+  text-decoration: none;
+}
+
+.theme .headerActions > .primaryAction {
+  background: var(--crm-action);
+  color: #fff;
+}
+
+.theme .headerActions > .primaryAction:hover:not(:disabled) {
+  background: #1454bc;
+}
+
+.theme .headerActions > button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme .pagination > :is(button, span) {
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme .pagination > span {
+  background: #edf4ff;
+  color: var(--crm-action);
+}
+
+.theme .pagination > button:disabled {
+  background: #f2f4f6;
+  color: #929ba8;
+  opacity: 1;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerActions > span {
+    flex-basis: 100%;
+    text-align: right;
+  }
+
+  .pagination {
+    justify-content: center;
+    gap: 8px;
+  }
+}
