@@ -6,7 +6,7 @@
 .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin: 0 0 20px; padding: 24px 28px; border: 1px solid var(--detail-line); border-radius: 16px; background: #fff; }
 .header h1 { margin: 0; font-size: 27px; font-weight: 500; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .header p { margin: 4px 0 0; color: var(--detail-muted); font-size: 13px; }
-.status { padding: 6px 12px; border-radius: 8px; background: #e8f1ff; color: var(--crm-action); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.status { padding: calc(6px + var(--crm-text-offset)) 12px calc(6px - var(--crm-text-offset)); border-radius: 8px; background: #e8f1ff; color: var(--crm-action); font-size: 14px; font-weight: 500; white-space: nowrap; }
 .sections { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: stretch; }
 .section { min-width: 0; padding: 24px; background: var(--detail-surface); border: 1px solid var(--detail-line); border-radius: 16px; }
 .section h2 { margin: 0 0 18px; font-size: 19px; font-weight: 500; letter-spacing: -.02em; }
@@ -18,7 +18,7 @@
 .content { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.75; }
 .empty, .message { margin: 16px 0 0; padding: 20px; border-radius: 10px; background: var(--detail-subtle); }
 .message p { margin: 0; }
-.detail button { font: inherit; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 8px; background: #f2f4f6; color: var(--detail-ink); cursor: pointer; }
+.detail button { font: inherit; min-height: 44px; --crm-control-padding-y: 10px; padding-inline: 16px; border: 0; border-radius: 8px; background: #f2f4f6; color: var(--detail-ink); cursor: pointer; }
 .detail button:hover:not(:disabled) { background: #e5e8eb; }
 .detail .retryButton { margin-top: 16px; color: white; background: var(--crm-action); font-weight: 500; }
 .detail .retryButton:hover:not(:disabled) { background: #1454bc; }
@@ -39,7 +39,7 @@
 .formFields { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 .formFields label { display: grid; gap: 8px; min-width: 0; font-size: 14px; }
 .formFields label span { color: var(--detail-muted); font-size: 13px; }
-.formFields input, .formFields select, .formFields textarea { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid #c7cdd4; border-radius: 8px; background: white; color: var(--detail-ink); font: inherit; }
+.formFields input, .formFields select, .formFields textarea { width: 100%; min-width: 0; min-height: 46px; --crm-control-padding-y: 10px; padding-inline: 12px; border: 1px solid #c7cdd4; border-radius: 8px; background: white; color: var(--detail-ink); font: inherit; }
 .formFields textarea { resize: vertical; }
 .fullField, .formActions { grid-column: 1 / -1; }
 .formActions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -52,7 +52,7 @@
 .fileName small { color: var(--detail-muted); }
 .uploadLabel { display: grid; gap: 8px; min-width: 0; flex: 1; font-size: 13px; }
 .uploadLabel input { width: 100%; min-width: 0; min-height: 44px; font-size: 14px; }
-.uploadLabel input::file-selector-button { border: 0; border-radius: 8px; background: #edf4ff; color: var(--crm-action); padding: 10px 14px; margin-right: 12px; cursor: pointer; font: inherit; }
+.uploadLabel input::file-selector-button { border: 0; border-radius: 8px; background: #edf4ff; color: var(--crm-action); padding: calc(10px + var(--crm-text-offset)) 14px calc(10px - var(--crm-text-offset)); margin-right: 12px; cursor: pointer; font: inherit; }
 
 .identity { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .identity > div { min-width: 0; }
@@ -79,7 +79,7 @@
 .entryTitle { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
 .entryTitle time { color: var(--detail-ink); font-size: 15px; font-variant-numeric: tabular-nums; }
 .updated { color: var(--detail-muted); font-size: 12px; }
-.recordBadge, .receiptBadge, .resultBadge { display: inline-block; margin: 0; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+.recordBadge, .receiptBadge, .resultBadge { display: inline-block; margin: 0; padding: calc(5px + var(--crm-text-offset)) 10px calc(5px - var(--crm-text-offset)); border-radius: 6px; font-size: 12px; font-weight: 500; }
 .recordBadge { background: #edf4ff; color: var(--crm-action); }
 .receiptBadge { background: #e8f5f0; color: #08775a; }
 .resultBadge { background: #fff; color: var(--crm-action); border: 1px solid #d8e6fb; }
@@ -91,7 +91,7 @@
 .recordActions { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid #edf0f3; }
 .recordActions > .composer { margin: 0; }
 .recordActions > .composer:has(form), .recordActions > .composer:has([role="status"]), .recordActions > .attachments:has(.attachmentPanel) { flex: 1 0 100%; min-width: 0; }
-.detail .editButton, .detail .attachmentButton { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: #f2f4f6; font-size: 13px; min-height: 40px; padding: 8px 14px; }
+.detail .editButton, .detail .attachmentButton { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: #f2f4f6; font-size: 13px; min-height: 40px; --crm-control-padding-y: 8px; padding-inline: 14px; }
 .detail .editButton { color: var(--crm-action); background: #edf4ff; }
 .attachmentButton svg { width: 16px; height: 16px; }
 .attachmentPanel { margin-top: 10px; padding: 16px; border: 1px solid var(--detail-line); background: #f8fafc; border-radius: 10px; }

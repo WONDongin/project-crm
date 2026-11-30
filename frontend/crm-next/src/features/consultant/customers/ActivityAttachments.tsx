@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
 import { getConsAttachments, uploadConsAttachment, downloadConsAttachment, deleteConsAttachment } from "@/lib/api/consultant.api";
 import styles from "./CustomerDetail.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 type Attachment = { fileId: number; originalName: string; sizeBytes: number; contentType: string; uploadedAt: string };
 const accept = ".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.docx,.xlsx,.pptx";
@@ -63,7 +64,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
   }
   return <div className={styles.attachments}>
     <button type="button" className={styles.attachmentButton} aria-expanded={open}
-      onClick={() => setOpen(!open)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9"/></svg>첨부파일 {open ? "접기" : "보기"} <span aria-hidden="true">{open ? "⌃" : "⌄"}</span></button>
+      onClick={() => setOpen(!open)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9"/></svg><span className={theme.controlText}>첨부파일 {open ? "접기" : "보기"}</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={open ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} /></svg></button>
     {open && <div className={styles.attachmentPanel} aria-busy={busy}>
       <p className={styles.contentTitle}>PNG·JPG·GIF·WEBP·PDF·TXT·DOCX·XLSX·PPTX · 파일당 10MB · 기록당 최대 10개</p>
       {(error || loadError) && <div role="alert"><p>{error || loadError}</p><button type="button" disabled={busy}

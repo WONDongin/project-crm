@@ -2,9 +2,66 @@
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFLight.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFMedium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFBold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
-.theme { --crm-blue: #3182f6; --crm-action: #1b64da; --crm-ink: #191f28; --crm-muted: #596579; --crm-ground: #f2f4f6; --crm-line: #e5e8eb; font-family: "Gmarket Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--crm-ink); background: var(--crm-ground); color-scheme: light; font-size: 15px; line-height: 1.5; }
+.theme { --crm-text-offset: .12em; --crm-blue: #3182f6; --crm-action: #1b64da; --crm-ink: #191f28; --crm-muted: #596579; --crm-ground: #f2f4f6; --crm-line: #e5e8eb; font-family: "Gmarket Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--crm-ink); background: var(--crm-ground); color-scheme: light; font-size: 15px; line-height: 1.5; }
 .theme *, .theme *::before, .theme *::after { box-sizing: border-box; }
-.theme button, .theme input, .theme select { font: inherit; }
+:where(.theme) :where(button, input, select, textarea) { font: inherit; }
+
+/* Gmarket Sans의 글자 기준선을 보정하고 입력창·버튼 높이를 유지한다. */
+:where(.theme) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+:where(.theme) :is(button, select, input:where(:not([type="radio"], [type="checkbox"], [type="file"], [type="hidden"], [type="range"], [type="color"]))) {
+  padding-block: calc(var(--crm-control-padding-y, 2px) + var(--crm-text-offset))
+    max(0px, calc(var(--crm-control-padding-y, 2px) - var(--crm-text-offset)));
+}
+
+:where(.theme) textarea {
+  padding-block: var(--crm-control-padding-y, 10px);
+}
+
+:where(.theme) button:has(.controlText) {
+  padding-block: var(--crm-control-padding-y, 2px);
+}
+
+.controlText {
+  display: inline-block;
+  transform: translateY(var(--crm-text-offset));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: var(--crm-ink);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  display: block;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brandAccent { color: var(--crm-blue); }
+.brandLight { color: #fff; }
+.brandLight .brandAccent { color: #d8eaff; }
+
+@media (max-width: 640px) {
+  .brand { font-size: 19px; }
+  .brand img { width: 28px; height: 28px; }
+}
 .theme :focus-visible { outline: 3px solid var(--crm-action); outline-offset: 3px; }
 
 /* 관리자·상담사 페이지 헤더와 목록 페이지 이동 */
@@ -28,7 +85,9 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 10px 16px;
+  --crm-control-padding-y: 10px;
+  padding-block: calc(10px + var(--crm-text-offset)) calc(10px - var(--crm-text-offset));
+  padding-inline: 16px;
   border: 0;
   border-radius: 8px;
   background: #e9edf2;
@@ -78,7 +137,8 @@
 
 .theme .pagination > button {
   min-width: 40px;
-  padding: 8px 10px;
+  padding-block: calc(8px + var(--crm-text-offset)) calc(8px - var(--crm-text-offset));
+  padding-inline: 10px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -149,7 +209,7 @@
   width: .95em;
   height: .95em;
   margin-inline-end: .45em;
-  vertical-align: -.12em;
+  vertical-align: -.04em;
   background-color: var(--crm-action);
   mask: var(--heading-icon) center / contain no-repeat;
 }

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import LogoutButton from "@/components/auth/LogoutButton";
 import { getCurrentUser } from "@/lib/server/auth";
 import CodeInitializer from "@/components/common/CodeInitializer";
-import Link from "next/link";
+import CrmBrand from "@/components/common/CrmBrand";
 import ConsultantNav from "@/components/consultant/ConsultantNav";
 import theme from "@/styles/CrmTheme.module.css";
 import styles from "./ConsultantLayout.module.css";
@@ -32,7 +32,7 @@ export default async function layout({
       <a className={styles.skipLink} href="#main-content">본문으로 이동</a>
       <header className={styles.topbar}>
         <div className={styles.topbarInner}>
-          <Link href="/consultant/dashboard" className={styles.brand} aria-label="DIHS CRM 메인">DIHS<span>CRM</span></Link>
+          <CrmBrand href="/consultant/dashboard" label="DIHS CRM 상담사 메인" />
           <span className={styles.product}>교육 상담 관리</span>
           <ConsultantNav />
           <div className={styles.account}><span>{user.name} · 상담사</span><LogoutButton /></div>

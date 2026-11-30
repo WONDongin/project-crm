@@ -7,6 +7,7 @@ import { createConsCustomerActivity, updateConsCustomerActivity } from "@/lib/ap
 import type { ActivityLogEntry } from "@/types/activityLog";
 import useCodeStore from "@/stores/codeStore";
 import styles from "./CustomerDetail.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 type CodeOption = { code: string; name: string };
 
@@ -53,7 +54,7 @@ export default function CreateActivityForm({ customerId, onCreated, onRestricted
     {message && <p role="status">{message}</p>}
     {!open ? <button className={record ? styles.editButton : styles.retryButton} type="button" onClick={() => {
       setDraft(initial); setOpen(true); setMessage("");
-    }}>{record ? "수정" : <><span aria-hidden="true">＋</span> 상담 추가</>}</button> : <form onSubmit={submit} aria-label={record ? "상담 기록 수정" : "상담 기록 등록"}>
+    }}>{record ? "수정" : <><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg><span className={theme.controlText}>상담 추가</span></>}</button> : <form onSubmit={submit} aria-label={record ? "상담 기록 수정" : "상담 기록 등록"}>
       <h3>{record ? "상담 기록 수정" : "상담 기록 등록"}</h3>
       <fieldset disabled={saving} className={styles.formFields}>
         <label>상담 유형<select aria-label="상담 유형" autoFocus required value={draft.consultType}

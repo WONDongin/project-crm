@@ -2,7 +2,8 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import CrmBrand from "@/components/common/CrmBrand";
+import theme from "@/styles/CrmTheme.module.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { applyConsult } from "@/lib/api/consult.api";
@@ -146,13 +147,10 @@ export default function ConsultApplyPage() {
   return (
     <div className={styles.applyPage}>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="DIHS CRM 홈">
-          <Image src="/crm-icon.png" alt="" width={32} height={32} />
-          <span>DIHS CRM</span>
-        </Link>
+        <CrmBrand href="/" />
         <Link href="/" className={styles.homeLink}>
           <Icon name="home" />
-          홈으로
+          <span className={theme.controlText}>홈으로</span>
         </Link>
       </header>
 
@@ -187,7 +185,7 @@ export default function ConsultApplyPage() {
           ) : (
             <form onSubmit={handleSubmit} className={styles.form} aria-label="상담 신청 양식">
               <section className={styles.basicSection} aria-labelledby="basic-info">
-                <h2 id="basic-info" className={styles.sectionTitle}><Icon name="person" /> 기본 정보</h2>
+                <h2 id="basic-info" className={styles.sectionTitle}><Icon name="person" /> <span className={theme.controlText}>기본 정보</span></h2>
                 <div className={styles.inputGroup}>
                   <label htmlFor="name">이름 *</label>
 
@@ -253,13 +251,13 @@ export default function ConsultApplyPage() {
                         onChange={handleChange}
                       />
 
-                      {source.name}
+                      <span className={theme.controlText}>{source.name}</span>
                     </label>
                   ))}
                 </div>
               </section>
               <section className={styles.consultSection} aria-labelledby="consult-info">
-                <h2 id="consult-info" className={styles.sectionTitle}><Icon name="chat" /> 상담 정보</h2>
+                <h2 id="consult-info" className={styles.sectionTitle}><Icon name="chat" /> <span className={theme.controlText}>상담 정보</span></h2>
                 <div className={styles.inputGroup}>
                   <label htmlFor="interestCourse">관심 과정 *</label>
 
@@ -337,7 +335,7 @@ export default function ConsultApplyPage() {
               )}
               <div className={styles.formActions}>
                 <button type="submit" className={styles.applyButton}>
-                  상담 신청 <Icon name="arrow" />
+                  <span className={theme.controlText}>상담 신청</span> <Icon name="arrow" />
                 </button>
               </div>
             </form>

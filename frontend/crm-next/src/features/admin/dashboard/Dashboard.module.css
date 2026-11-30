@@ -5,7 +5,7 @@
 .header h1 { margin:0 0 6px; font-size:30px; letter-spacing:-.035em; }
 .header p,.sectionHeader p { margin:0; color:var(--crm-muted); line-height:1.7; }
 .sectionHeader>span,.footnote { color:var(--crm-muted); font-size:12px; }
-.dashboard button { min-height:44px; padding:11px 16px; border:0; border-radius:8px; background:#e9edf2; color:var(--crm-ink); font:inherit; cursor:pointer; }
+.dashboard button { min-height:44px; --crm-control-padding-y: 11px; padding-inline: 16px; border:0; border-radius:8px; background:#e9edf2; color:var(--crm-ink); font:inherit; cursor:pointer; }
 .dashboard button:disabled { opacity:.55; cursor:default; }
 .dashboard a { color:var(--crm-action); text-decoration:none; }
 .dashboard a:hover { text-decoration:underline; }
@@ -44,3 +44,5 @@
 .footnote { margin:18px 0 0; }
 @media(max-width:1100px) { .header { flex-wrap:wrap; } .metric { padding:0 20px; } .columns { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:640px) { .header h1 { font-size:24px; } .header p { font-size:14px; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); padding:8px; } .metric { padding:18px 12px; border:0; } .metric h2 { margin-bottom:8px; } .metric p { min-height:36px; } .value { font-size:28px; } .panel { padding:20px 16px; } .sectionHeader { flex-wrap:wrap; gap:8px; } .sectionHeader h2 { font-size:18px; } .notice { flex-wrap:wrap; } .panel table { min-width:470px; } }
+
+.panel th, .panel td:not(:has(button, input, select, a)) { padding-block: calc(14px + var(--crm-text-offset)) calc(14px - var(--crm-text-offset)); }

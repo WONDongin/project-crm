@@ -78,7 +78,7 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
   return (
     <div className={styles.detail}>
       <Link href="/consultant/customers" className={styles.backLink}>
-        <span aria-hidden="true">←</span> 고객 목록으로
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12H5m6-6-6 6 6 6" /></svg> <span className={theme.controlText}>고객 목록으로</span>
       </Link>
       <header className={styles.header}>
         <div className={styles.identity}>
@@ -96,7 +96,7 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
             <p>고객 기본 정보와 상담 신청·이력</p>
           </div>
         </div>
-        {customer && <a className={styles.historyLink} href="#consultation-history">상담 기록 보기 <span aria-hidden="true">↓</span></a>}
+        {customer && <a className={styles.historyLink} href="#consultation-history"><span className={theme.controlText}>상담 기록 보기</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v15m-6-6 6 6 6-6" /></svg></a>}
       </header>
 
       {!validId ? (

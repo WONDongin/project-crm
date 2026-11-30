@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/server/auth";
 
 import CodeInitializer from "@/components/common/CodeInitializer";
 import styles from "./AdminLayout.module.css";
-import Link from "next/link";
+import CrmBrand from "@/components/common/CrmBrand";
 import AdminNav from "@/components/admin/AdminNav";
 import theme from "@/styles/CrmTheme.module.css";
 
@@ -29,7 +29,7 @@ export default async function layout({
       <a className={styles.skipLink} href="#main-content">본문으로 이동</a>
       <header className={styles.topbar}>
         <div className={styles.topbarInner}>
-          <Link href="/admin/dashboard" className={styles.brand} aria-label="DIHS CRM 관리자 메인">DIHS<span>CRM</span></Link>
+          <CrmBrand href="/admin/dashboard" label="DIHS CRM 관리자 메인" />
           <span className={styles.product}>관리자</span>
           <AdminNav />
           <div className={styles.account}><span>{user.name} · 관리자</span><LogoutButton /></div>
