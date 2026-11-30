@@ -1,5 +1,5 @@
-.publicRoot { min-height: 100dvh; }
-.applyPage { max-width: 960px; margin: auto; padding: 48px 24px 64px; }
+.publicRoot { position: relative; min-height: 100dvh; }
+.applyPage { max-width: 960px; margin: auto; padding: 84px 24px 64px; }
 .applyCard { width: 100%; background: #fff; border-radius: 16px; padding: 40px 48px; }
 .logoBox { margin-bottom: 32px; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 700; letter-spacing: -1px; color: var(--crm-ink); text-decoration: none; margin-bottom: 28px; }
@@ -35,4 +35,4 @@
 .completeDescription { margin: 0 0 32px; line-height: 1.8; color: var(--crm-muted); }
 .completeButton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 8px; background: var(--crm-action); color: #fff; text-decoration: none; font-size: 14px; }
 .completeButton:hover { background: #1454bc; }
-@media (max-width: 640px) { .applyPage { padding: 24px 16px 40px; } .applyCard { padding: 28px 20px; border-radius: 12px; } .brand { font-size: 23px; margin-bottom: 24px; } .title { font-size: 28px; } .desc { font-size: 14px; } .form { grid-template-columns: minmax(0,1fr); gap: 20px; } .sectionTitle { margin-top: 8px; padding-top: 24px; font-size: 19px; } .radioGroup { gap: 8px; } .completeCard { padding: 36px 20px; } .completeTitle { font-size: 23px; } }
+@media (max-width: 640px) { .applyPage { padding: 76px 16px 40px; } .applyCard { padding: 28px 20px; border-radius: 12px; } .brand { font-size: 23px; margin-bottom: 24px; } .title { font-size: 28px; } .desc { font-size: 14px; } .form { grid-template-columns: minmax(0,1fr); gap: 20px; } .sectionTitle { margin-top: 8px; padding-top: 24px; font-size: 19px; } .radioGroup { gap: 8px; } .completeCard { padding: 36px 20px; } .completeTitle { font-size: 23px; } }

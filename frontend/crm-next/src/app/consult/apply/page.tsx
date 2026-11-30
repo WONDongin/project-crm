@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BackToHomeLink from "@/components/common/BackToHomeLink";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { applyConsult } from "@/lib/api/consult.api";
@@ -113,11 +114,17 @@ export default function ConsultApplyPage() {
   };
 
   if (!hydrated) {
-    return <div className={styles.applyPage} role="status">상담 신청 정보를 불러오는 중입니다.</div>;
+    return (
+      <div className={styles.applyPage}>
+        <BackToHomeLink />
+        <p role="status">상담 신청 정보를 불러오는 중입니다.</p>
+      </div>
+    );
   }
 
   return (
     <main className={styles.applyPage}>
+      <BackToHomeLink />
       <div className={styles.applyCard}>
         <div className={styles.logoBox}>
           <Link href="/" className={styles.brand} aria-label="DIHS CRM 홈">DIHS<span>CRM</span></Link>
