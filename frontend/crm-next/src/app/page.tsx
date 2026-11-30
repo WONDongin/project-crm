@@ -21,6 +21,7 @@ const steps = [
     label: "관리자로 로그인",
     href: "/login",
     email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL,
+    password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD,
   },
   {
     title: "상담사 체험",
@@ -28,6 +29,7 @@ const steps = [
     label: "상담사로 로그인",
     href: "/login",
     email: process.env.NEXT_PUBLIC_DEMO_CONSULTANT_EMAIL,
+    password: process.env.NEXT_PUBLIC_DEMO_CONSULTANT_PASSWORD,
   },
 ];
 
@@ -200,17 +202,28 @@ export default function Home() {
                     <p>{step.description}</p>
                     <div className={styles.actions}>
                       {index > 0 && (
-                        <div className={styles.account}>
-                          {step.email ? (
-                            <>
-                              <span>ID</span> <strong>{step.email}</strong>
-                              <br />
-                              <span>PW</span> 체험용 비밀번호 입력
-                            </>
-                          ) : (
-                            <>체험 계정으로 로그인</>
-                          )}
-                        </div>
+                        <dl className={styles.account}>
+                          <div className={styles.accountRow}>
+                            <dt>
+                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5 20v-2a7 7 0 0 1 14 0v2Z" />
+                              </svg>
+                              ID
+                            </dt>
+                            <dd>{step.email || "체험 계정 설정 필요"}</dd>
+                          </div>
+                          <div className={styles.accountRow}>
+                            <dt>
+                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                                <rect x="5" y="10" width="14" height="11" rx="2" />
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+                              </svg>
+                              PW
+                            </dt>
+                            <dd>{step.password || "비밀번호 설정 필요"}</dd>
+                          </div>
+                        </dl>
                       )}
                       <button
                         type="button"
