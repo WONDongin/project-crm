@@ -1,0 +1,22 @@
+.link {
+  position: absolute;
+  top: 20px;
+  right: clamp(16px, 3vw, 48px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--crm-line);
+  border-radius: 8px;
+  background: white;
+  color: var(--crm-muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover {
+  border-color: var(--crm-action);
+  color: var(--crm-action);
+}

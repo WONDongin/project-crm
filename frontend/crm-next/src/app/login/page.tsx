@@ -11,6 +11,7 @@ import { login } from "@/lib/api/auth.api";
 import { ROLES } from "@/constants/roles";
 
 import Link from "next/link";
+import BackToHomeLink from "@/components/common/BackToHomeLink";
 import theme from "@/styles/CrmTheme.module.css";
 
 import styles from "./LoginPage.module.css";
@@ -100,6 +101,7 @@ export default function LoginPage() {
 
   return (
     <main className={`${theme.theme} ${styles.loginPage}`}>
+      <BackToHomeLink />
       <section className={styles.intro} aria-label="DIHS CRM 소개">
         <Link href="/" className={styles.brand} aria-label="DIHS CRM 홈">DIHS<span>CRM</span></Link>
         <div className={styles.introContent}>
