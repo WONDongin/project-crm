@@ -36,7 +36,7 @@ export default async function layout({
         </div>
       </header>
 
-      <main id="main-content" className={styles.main}>{children}</main>
+      <main id="main-content" className={`${styles.main} ${theme.workspace}`}>{children}</main>
     </div>
   );
 }

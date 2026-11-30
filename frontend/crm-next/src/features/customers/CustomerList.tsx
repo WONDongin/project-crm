@@ -12,6 +12,7 @@ import type { CustomerEntry, CustomerPage, Query } from "./types";
 import adminStyles from "./Customers.module.css";
 import consultantStyles from "./ConsultantCustomers.module.css";
 import theme from "@/styles/CrmTheme.module.css";
+import Pagination from "@/components/common/Pagination";
 
 type Counselor = { userId: number; name: string; email: string };
 type Draft = { status?: string; customerTag?: string; counselorId?: string };
@@ -112,12 +113,12 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
       {!admin && <div className={theme.headerActions}><Link className={theme.primaryAction} href="/consultant/dashboard">대시보드로</Link></div>}</header>
     <div className={styles.panel}><form className={styles.filters} aria-label="고객 검색 조건" onSubmit={search}>
       <fieldset disabled={busy !== null || loading}>
-        <label className={styles.keyword}>이름·연락처<input aria-label="이름·연락처 검색" placeholder="고객명 또는 연락처" maxLength={100} value={filters.keyword} onChange={event => setFilters({ ...filters, keyword: event.target.value })} /></label>
-        <label>상태<select aria-label="상태 필터" value={filters.status} onChange={event => setFilters({ ...filters, status: event.target.value })}><option value="">전체 상태</option>
+        <label className={styles.keyword}><span className={theme.filterTitle}>이름·연락처</span><input aria-label="이름·연락처 검색" placeholder="고객명 또는 연락처" maxLength={100} value={filters.keyword} onChange={event => setFilters({ ...filters, keyword: event.target.value })} /></label>
+        <label><span className={theme.filterTitle}>상태</span><select aria-label="상태 필터" value={filters.status} onChange={event => setFilters({ ...filters, status: event.target.value })}><option value="">전체 상태</option>
           {filters.status && !options("CUSTOMER_STATUS").some(code => code.code === filters.status) && <option value={filters.status}>{filters.status}</option>}
           {options("CUSTOMER_STATUS").map(code => <option key={code.code} value={code.code}>{code.name}</option>)}</select></label>
-        <label>관심 과정<select aria-label="관심 과정 필터" value={filters.interestCourse} onChange={event => setFilters({ ...filters, interestCourse: event.target.value })}><option value="">전체 과정</option>{options("INTEREST_COURSE").map(code => <option key={code.code} value={code.code}>{code.name}</option>)}</select></label>
-        {admin ? <label>담당자<select aria-label="담당자 필터" value={filters.counselor} onChange={event => setFilters({ ...filters, counselor: event.target.value })}><option value="">전체 담당자</option><option value="unassigned">미배정</option>{counselors.map(staff => <option key={staff.userId} value={staff.userId}>{staff.name} ({staff.email})</option>)}</select></label>
+        <label><span className={theme.filterTitle}>관심 과정</span><select aria-label="관심 과정 필터" value={filters.interestCourse} onChange={event => setFilters({ ...filters, interestCourse: event.target.value })}><option value="">전체 과정</option>{options("INTEREST_COURSE").map(code => <option key={code.code} value={code.code}>{code.name}</option>)}</select></label>
+        {admin ? <label><span className={theme.filterTitle}>담당자</span><select aria-label="담당자 필터" value={filters.counselor} onChange={event => setFilters({ ...filters, counselor: event.target.value })}><option value="">전체 담당자</option><option value="unassigned">미배정</option>{counselors.map(staff => <option key={staff.userId} value={staff.userId}>{staff.name} ({staff.email})</option>)}</select></label>
           : null}
         <div className={styles.actions}><button className={styles.primary} type="submit">검색</button><button type="button" onClick={() => changeQuery({ ...initial, status: "", counselor: "" }, true)}>초기화</button></div>
       </fieldset>
@@ -141,7 +142,8 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
               {admin && row.counselorId !== null && (releaseId === row.customerId ? <div role="group" aria-label={`${row.name} 배정 해제 확인`}><p>고객 상태와 기록은 유지하고 배정을 해제할까요?</p><button type="button" disabled={busy !== null} onClick={() => void save(row,true)}>해제 확인</button><button type="button" disabled={busy !== null} onClick={() => setReleaseId(null)}>취소</button></div>
                 : <button type="button" disabled={busy !== null} aria-label={`${row.name} 배정 해제`} onClick={() => setReleaseId(row.customerId)}>배정 해제</button>)}</div></td>
           </tr>)}</tbody></table></div>
-        {data.totalPages > 0 && <nav className={theme.pagination} aria-label="고객 목록 페이지"><button type="button" disabled={data.number === 0 || busy !== null} onClick={() => changeQuery({ ...query, page: query.page - 1 })}>이전</button><span aria-live="polite">{data.number + 1} / {data.totalPages}</span><button type="button" disabled={data.number + 1 >= data.totalPages || busy !== null} onClick={() => changeQuery({ ...query, page: query.page + 1 })}>다음</button></nav>}
+        <Pagination page={data.number} totalPages={data.totalPages} label="고객 목록 페이지"
+          disabled={busy !== null} onPageChange={(page) => changeQuery({ ...query, page })} />
       </>}
   </div></section>;
 }

@@ -10,6 +10,7 @@ import UserEditModal from "./UserEditModal";
 import type { Account, AccountPage, AccountQuery } from "./types";
 import styles from "./Users.module.css";
 import theme from "@/styles/CrmTheme.module.css";
+import Pagination from "@/components/common/Pagination";
 
 const initialQuery: AccountQuery = {
   keyword: "",
@@ -183,7 +184,7 @@ export default function AdminUserList({
             </legend>
 
             <label className={styles.keyword}>
-              이름·이메일
+              <span className={theme.filterTitle}>이름·이메일</span>
 
               <input
                 aria-label="이름·이메일 검색"
@@ -200,7 +201,7 @@ export default function AdminUserList({
             </label>
 
             <label>
-              역할
+              <span className={theme.filterTitle}>역할</span>
 
               <select
                 aria-label="역할 필터"
@@ -224,7 +225,7 @@ export default function AdminUserList({
             </label>
 
             <label>
-              상태
+              <span className={theme.filterTitle}>상태</span>
 
               <select
                 aria-label="상태 필터"
@@ -412,42 +413,12 @@ export default function AdminUserList({
               </table>
             </div>
 
-            {data.totalPages > 0 && (
-              <nav
-                className={theme.pagination}
-                aria-label="사용자 목록 페이지"
-              >
-                <button
-                  type="button"
-                  disabled={data.number === 0}
-                  onClick={() =>
-                    changeQuery({
-                      ...query,
-                      page: data.number - 1,
-                    })
-                  }
-                >
-                  이전
-                </button>
-
-                <span aria-live="polite">
-                  {data.number + 1} / {data.totalPages}
-                </span>
-
-                <button
-                  type="button"
-                  disabled={data.number + 1 >= data.totalPages}
-                  onClick={() =>
-                    changeQuery({
-                      ...query,
-                      page: data.number + 1,
-                    })
-                  }
-                >
-                  다음
-                </button>
-              </nav>
-            )}
+            <Pagination
+              page={data.number}
+              totalPages={data.totalPages}
+              label="사용자 목록 페이지"
+              onPageChange={(page) => changeQuery({ ...query, page })}
+            />
           </>
         )}
       </div>
