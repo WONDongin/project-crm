@@ -3,6 +3,11 @@
 교육 상담 신청부터 담당자 배정, 상담 이력과 수강 전환 상태까지 관리하는 웹 애플리케이션입니다.  
 **고객 정보와 상담 이력을 분리하고, 관리자·상담사의 역할 및 담당 고객 기준으로 접근을 제어했습니다.**
 
+[🚀 DIHS CRM 서비스 체험하기](https://dihs-crm.vercel.app/)
+
+- 비회원 상담 신청, 관리자·상담사 체험 계정으로 주요 기능을 확인할 수 있습니다.
+- 체험 환경에는 가상 데이터를 사용해 주세요. 무료 서버 절전 모드 해제 시 최초 연결에 시간이 소요될 수 있습니다.
+
 <br>
 
 ### 📌 서비스 구조
@@ -89,6 +94,21 @@ JWT를 HttpOnly Cookie로 전달하고, 요청마다 계정 활성 상태·역�
 | Test · CI | JUnit 5, MockMvc, Mockito, GitHub Actions |
 
 <Br>
+
+### 📌 배포 환경
+
+| 구분 | 배포 구성 |
+| --- | --- |
+| Frontend | Vercel · Next.js |
+| Backend | Render · Docker · Spring Boot |
+| Database | Neon · PostgreSQL |
+| CI/CD | GitHub Actions · Vercel 브랜치별 자동 배포 |
+
+- Next.js API 프록시를 통해 Render 백엔드와 연결하고, 고객 및 상담 데이터는 Neon PostgreSQL에 저장합니다.
+- `feature/*`·`dev`는 Preview 배포, `main`은 Production 배포로 운영합니다.
+- 백엔드의 local/prod 설정을 분리하고, DB 연결 정보와 JWT 서명 키 등 운영 설정은 환경변수로 관리합니다.
+
+<br>
 
 ### 📌 테스트 및 CI
 
