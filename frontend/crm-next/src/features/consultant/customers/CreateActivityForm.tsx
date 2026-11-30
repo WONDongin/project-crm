@@ -49,11 +49,11 @@ export default function CreateActivityForm({ customerId, onCreated, onRestricted
     } finally { busy.current = false; setSaving(false); }
   }
 
-  return <div className={styles.composer}>
+  return <div className={record ? styles.composer : `${styles.composer} ${styles.addComposer}`}>
     {message && <p role="status">{message}</p>}
-    {!open ? <button className={styles.retryButton} type="button" onClick={() => {
+    {!open ? <button className={record ? styles.editButton : styles.retryButton} type="button" onClick={() => {
       setDraft(initial); setOpen(true); setMessage("");
-    }}>{record ? "수정" : "상담 추가"}</button> : <form onSubmit={submit} aria-label={record ? "상담 기록 수정" : "상담 기록 등록"}>
+    }}>{record ? "수정" : <><span aria-hidden="true">＋</span> 상담 추가</>}</button> : <form onSubmit={submit} aria-label={record ? "상담 기록 수정" : "상담 기록 등록"}>
       <h3>{record ? "상담 기록 수정" : "상담 기록 등록"}</h3>
       <fieldset disabled={saving} className={styles.formFields}>
         <label>상담 유형<select aria-label="상담 유형" autoFocus required value={draft.consultType}

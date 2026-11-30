@@ -113,7 +113,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
       {!admin && <div className={theme.headerActions}><Link className={theme.primaryAction} href="/consultant/dashboard">대시보드로</Link></div>}</header>
     <div className={styles.panel}><form className={styles.filters} aria-label="고객 검색 조건" onSubmit={search}>
       <fieldset disabled={busy !== null || loading}>
-        <label className={styles.keyword}><span className={theme.filterTitle}>이름·연락처</span><input aria-label="이름·연락처 검색" placeholder="고객명 또는 연락처" maxLength={100} value={filters.keyword} onChange={event => setFilters({ ...filters, keyword: event.target.value })} /></label>
+        <label className={styles.keyword}><span className={`${theme.filterTitle} ${theme.sectionIcon} ${theme.iconSearch}`}>이름·연락처</span><input aria-label="이름·연락처 검색" placeholder="고객명 또는 연락처" maxLength={100} value={filters.keyword} onChange={event => setFilters({ ...filters, keyword: event.target.value })} /></label>
         <label><span className={theme.filterTitle}>상태</span><select aria-label="상태 필터" value={filters.status} onChange={event => setFilters({ ...filters, status: event.target.value })}><option value="">전체 상태</option>
           {filters.status && !options("CUSTOMER_STATUS").some(code => code.code === filters.status) && <option value={filters.status}>{filters.status}</option>}
           {options("CUSTOMER_STATUS").map(code => <option key={code.code} value={code.code}>{code.name}</option>)}</select></label>

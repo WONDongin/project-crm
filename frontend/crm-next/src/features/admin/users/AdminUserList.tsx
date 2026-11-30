@@ -184,7 +184,7 @@ export default function AdminUserList({
             </legend>
 
             <label className={styles.keyword}>
-              <span className={theme.filterTitle}>이름·이메일</span>
+              <span className={`${theme.filterTitle} ${theme.sectionIcon} ${theme.iconSearch}`}>이름·이메일</span>
 
               <input
                 aria-label="이름·이메일 검색"

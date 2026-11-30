@@ -63,8 +63,8 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
   }
   return <div className={styles.attachments}>
     <button type="button" className={styles.attachmentButton} aria-expanded={open}
-      onClick={() => setOpen(!open)}>첨부파일 {open ? "접기" : "보기"}</button>
-    {open && <div aria-busy={busy}>
+      onClick={() => setOpen(!open)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9"/></svg>첨부파일 {open ? "접기" : "보기"} <span aria-hidden="true">{open ? "⌃" : "⌄"}</span></button>
+    {open && <div className={styles.attachmentPanel} aria-busy={busy}>
       <p className={styles.contentTitle}>PNG·JPG·GIF·WEBP·PDF·TXT·DOCX·XLSX·PPTX · 파일당 10MB · 기록당 최대 10개</p>
       {(error || loadError) && <div role="alert"><p>{error || loadError}</p><button type="button" disabled={busy}
         onClick={() => { setError(""); setLoadError(""); setFiles(null); setAttempt(v => v + 1); }}>다시 조회</button></div>}
@@ -88,7 +88,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
             </> : <button type="button" disabled={busy} aria-label={`${file.originalName} 삭제`} onClick={() => setDeleting(file.fileId)}>삭제</button>)}
           </div>
         </li>)}</ul>}
-      {editable && <form aria-label="첨부파일 업로드" onSubmit={event => {
+      {editable && <form className={styles.uploadForm} aria-label="첨부파일 업로드" onSubmit={event => {
         event.preventDefault(); if (!selected) return;
         if (!selected.size || selected.size > 10 * 1024 * 1024) { setError("빈 파일은 제외하고 파일당 10MB까지 첨부할 수 있습니다."); return; }
         action(async () => {
