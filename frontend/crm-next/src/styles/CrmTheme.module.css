@@ -1,3 +1,4 @@
+/* CRM 공통 테마 스타일 */
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFLight.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFMedium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFBold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }

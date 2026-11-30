@@ -1,3 +1,4 @@
+// 스프링 시큐리티 인증 및 접근 정책 설정
 package com.project.crm.config.security;
 
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ public class SecurityConfig {
     private final JwtUtil jwtUtil;
     private final com.project.crm.domain.user.UserRepository users;
 
+    // 보안 필터 체인 및 접근 정책 구성
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
@@ -47,6 +49,7 @@ public class SecurityConfig {
         return http.build();
     }
 
+    // 비밀번호 암호화 객체 등록
     @Bean
     public BCryptPasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();

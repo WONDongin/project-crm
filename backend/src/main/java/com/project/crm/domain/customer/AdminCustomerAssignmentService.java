@@ -1,3 +1,4 @@
+// 관리자 고객 담당 상담사 배정 서비스
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.activity.ActivityLog;
@@ -83,6 +84,7 @@ public class AdminCustomerAssignmentService {
         }
     }
 
+    // 고객 담당 상담사 배정 해제
     @Transactional
     public void unassignCounselor(Long customerId, String actorEmail) {
         requireAdmin(userRepository.findAllForAdministration(), actorEmail);
@@ -91,6 +93,7 @@ public class AdminCustomerAssignmentService {
         customer.setCounselor(null);
         // 상태·최근 상담일·과거 상담 기록은 유지한다.
     }
+    // 활성 관리자 권한 확인
     private void requireAdmin(List<User> users, String email) {
         if (users.stream().noneMatch(u -> u.getEmail().equals(email) && "ROLE_ADMIN".equals(u.getRoles()) && "ACTIVE".equals(u.getStatus())))
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "활성 관리자만 담당자를 변경할 수 있습니다.");

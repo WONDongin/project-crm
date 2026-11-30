@@ -1,3 +1,4 @@
+// 공통 고객 목록 데이터 타입 정의
 export type CustomerEntry = {
   customerId: number; name: string; phone: string; status: string; interestCourse: string;
   customerTag: string | null; counselorId: number | null; counselorName: string | null;

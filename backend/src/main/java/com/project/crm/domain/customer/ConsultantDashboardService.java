@@ -1,3 +1,4 @@
+// 상담사 대시보드 통계 조회 서비스
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.code.Code;
@@ -28,6 +29,7 @@ public class ConsultantDashboardService {
     public record Dashboard(long totalCustomers, List<Status> statusCounts,
                             List<CustomerPageResponseDto.Entry> recentCustomers) {}
 
+    // 담당 고객 상태 통계 및 최근 상담 고객 조회
     public Dashboard get(String email) {
         var actor = users.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));

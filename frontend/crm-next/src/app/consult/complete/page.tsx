@@ -1,6 +1,8 @@
+// 상담 신청 완료 안내 페이지
 import Link from "next/link";
 import styles from "../ConsultPage.module.css";
 
+// 상담 신청 완료 화면 렌더링
 export default function ConsultCompletePage() {
   return (
     <main className={styles.container}>

@@ -1,3 +1,4 @@
+// 관리자 전용 공통 레이아웃
 import { redirect } from "next/navigation";
 
 import LogoutButton from "@/components/auth/LogoutButton";
@@ -9,6 +10,7 @@ import Link from "next/link";
 import AdminNav from "@/components/admin/AdminNav";
 import theme from "@/styles/CrmTheme.module.css";
 
+// 관리자 접근 확인 및 공통 메뉴 렌더링
 export default async function layout({
   children,
 }: {

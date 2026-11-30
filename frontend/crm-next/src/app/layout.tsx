@@ -1,3 +1,4 @@
+// 애플리케이션 공통 루트 레이아웃
 // 전역 레이아웃 (global.css 적용)
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   description: "상담 신청부터 고객 관리와 상담 기록까지, DIHS CRM 서비스를 체험해 보세요.",
 };
 
+// 공통 폰트 및 전역 화면 레이아웃 적용
 export default function RootLayout({
   children,
 }: Readonly<{

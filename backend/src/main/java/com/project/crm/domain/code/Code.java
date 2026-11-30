@@ -1,3 +1,4 @@
+// 공통 코드 엔티티
 package com.project.crm.domain.code;
 // 코드 엔티티 (CODE_MNG)
 
@@ -41,6 +42,7 @@ public class Code {
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+    // 공통 코드 기본값 초기화
     @PrePersist
     void initializeDefaults() {
         if (depth == null) depth = 0;
@@ -49,6 +51,7 @@ public class Code {
         if (updatedAt == null) updatedAt = createdAt;
     }
 
+    // 공통 코드 수정 시각 갱신
     @PreUpdate
     void updateTimestamp() {
         updatedAt = LocalDateTime.now().withNano(0);

@@ -1,3 +1,4 @@
+// 첨부파일 저장 및 읽기 테스트
 package com.project.crm.domain.file;
 
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 class AttachmentStorageTest {
     @TempDir Path directory;
 
+    // 롤백 시 파일 삭제 및 커밋 시 보존 검증
     @Test void rollbackRemovesNewFileWhileCommitPreservesIt() throws Exception {
         var storage = new AttachmentStorage(directory.toString());
         for (int status : new int[]{TransactionSynchronization.STATUS_ROLLED_BACK, TransactionSynchronization.STATUS_COMMITTED}) {
@@ -28,12 +30,14 @@ class AttachmentStorageTest {
         }
     }
 
+    // 트랜잭션 없는 파일 저장 거부 검증
     @Test void requiresTransactionBeforeWriting() throws Exception {
         assertThatThrownBy(() -> new AttachmentStorage(directory.toString()).write(new byte[]{1}))
                 .isInstanceOf(IllegalStateException.class);
         try (var paths = Files.list(directory)) { assertThat(paths.count()).isZero(); }
     }
 
+    // 관리 대상 파일 읽기 및 비정상 경로 거부 검증
     @Test void readsManagedFileAndRejectsTraversal() throws Exception {
         var root = Files.createDirectory(directory.resolve("managed"));
         var storage = new AttachmentStorage(root.toString());
@@ -45,6 +49,7 @@ class AttachmentStorageTest {
         assertNotFound(storage, FileMeta.builder().filePath(".").savedName("../private").build());
     }
 
+    // 심볼릭 링크를 통한 외부 경로 접근 거부 검증
     @Test void rejectsSymlinkEscapeWhenEnvironmentAllowsLinks() throws Exception {
         var root = Files.createDirectory(directory.resolve("managed"));
         var storage = new AttachmentStorage(root.toString());
@@ -57,6 +62,7 @@ class AttachmentStorageTest {
         }
         assertNotFound(storage, FileMeta.builder().filePath(".").savedName("link").build());
     }
+    // 파일 조회 실패 확인
     private void assertNotFound(AttachmentStorage storage, FileMeta file) {
         assertThatThrownBy(() -> storage.read(file)).isInstanceOfSatisfying(ResponseStatusException.class,
                 e -> assertThat(e.getStatusCode().value()).isEqualTo(404));

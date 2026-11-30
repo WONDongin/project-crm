@@ -1,3 +1,4 @@
+// 애플리케이션 시작 시 초기 데이터 설정
 package com.project.crm.config;
 
 
@@ -22,6 +23,7 @@ public class InitDataConfig implements CommandLineRunner {
     @Value("${init.admin.password}")
     private String adminPassword;
 
+    // 시작 시 초기 데이터 확인 및 등록
     @Override
     public void run(String... args) throws Exception {
 

@@ -1,3 +1,4 @@
+// 상담 기록 등록 및 수정 요청 DTO
 package com.project.crm.domain.activity.dto;
 
 import jakarta.validation.constraints.NotBlank;

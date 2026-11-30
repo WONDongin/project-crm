@@ -1,3 +1,4 @@
+// 관리자 대시보드 통계 통합 테스트
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.activity.ActivityLog;
@@ -19,6 +20,7 @@ class AdminDashboardIntegrationTest {
     @Autowired TestEntityManager em;
     @Autowired AdminDashboardService dashboard;
 
+    // 전체 고객 및 활성 상담사와 당일 상담 통계 검증
     @Test void countsAllCustomersActiveConsultantsAndOnlyTodaysConsultations() {
         var admin = user("admin", "ROLE_ADMIN", "ACTIVE");
         var counselor = user("consultant", "ROLE_CONSULTANT", "ACTIVE");
@@ -44,6 +46,7 @@ class AdminDashboardIntegrationTest {
         assertThat(result.recentUnassignedCustomers()).hasSize(5).allMatch(c -> c.counselorId() == null && c.phone().contains("***"));
         assertThat(result.recentUnassignedCustomers()).extracting(c -> c.name()).containsExactly("고객7", "고객6", "고객5", "고객4", "고객3");
     }
+    // 빈 데이터와 재배정 후 통계 및 비활성 관리자 거부 검증
     @Test void emptyAndReassignmentReflectCurrentDatabaseAndInactiveAdminsAreDenied() {
         var admin = user("admin", "ROLE_ADMIN", "ACTIVE");
         var counselor = user("consultant", "ROLE_CONSULTANT", "ACTIVE");
@@ -58,15 +61,19 @@ class AdminDashboardIntegrationTest {
         admin.setStatus("INACTIVE"); em.flush(); denied(admin.getEmail(), 403);
         denied("missing@example.com", 401);
     }
+    // 테스트 사용자 생성
     private User user(String name, String role, String status) {
         return em.persistAndFlush(User.builder().email(name+"@example.com").password("hash").name(name).roles(role).specialty("BACKEND").status(status).build());
     }
+    // 테스트 고객 생성
     private Customer customer(int index) {
         return em.persistAndFlush(Customer.builder().name("고객"+index).phone("0101234000"+index).birthDate(LocalDate.of(1997,12,28)).interestCourse("JAVA").leadSource("WEB").build());
     }
+    // 테스트 상담 기록 생성
     private void activity(Customer customer, String creator, LocalDateTime date) {
         em.persist(ActivityLog.builder().customer(customer).createdBy(creator).createdAt(date).content("상담").activityResult("COMPLETED").build());
     }
+    // 대시보드 접근 거부 확인
     private void denied(String email, int status) {
         assertThatThrownBy(() -> dashboard.get(email)).isInstanceOfSatisfying(ResponseStatusException.class, e -> assertThat(e.getStatusCode().value()).isEqualTo(status));
     }

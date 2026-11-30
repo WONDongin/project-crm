@@ -1,3 +1,4 @@
+// 공통 코드 조회 서비스
 package com.project.crm.domain.code;
 // 코드 비즈니스 로직
 
@@ -15,6 +16,7 @@ public class CodeService {
 
     private final CodeRepository codeRepository;
 
+    // 활성 공통 코드를 그룹별로 조회
     public Map<String, List<CodeResponseDto>> getGroupedCodes() {
 
         List<Code> codes = codeRepository.findAll();

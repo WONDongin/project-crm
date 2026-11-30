@@ -1,3 +1,4 @@
+// 상담 신청 서비스 단위 테스트
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.activity.ActivityLogService;
@@ -21,6 +22,7 @@ class ConsultApplicationServiceTest {
     @Mock CodeRepository codes;
     @InjectMocks CustomerService service;
 
+    // 신규 고객 전화번호 정규화 및 최초 접수 기록 검증
     @Test void normalizesNewCustomerPhoneAndCreatesOriginalReceipt() {
         when(codes.existsByCodeGroupAndCodeValAndUseYn(anyString(),anyString(),eq("Y"))).thenReturn(true);
         when(customers.findIdentityMatches("01011111111", LocalDate.of(1997,12,28), -1L)).thenReturn(List.of());
@@ -32,6 +34,7 @@ class ConsultApplicationServiceTest {
         assertThat(captured.getValue().getBirthDate()).isEqualTo(LocalDate.of(1997,12,28));
         verify(activities).createReceivedLog(captured.getValue(),"PHONE","PM","상담 신청");
     }
+    // 기존 고객 정보 보존 및 접수 기록 추가 검증
     @Test void existingCustomerGetsAnotherReceiptWithoutReplacingProfile() {
         when(codes.existsByCodeGroupAndCodeValAndUseYn(anyString(),anyString(),eq("Y"))).thenReturn(true);
         var existing = Customer.builder().name("기존 이름").phone("01011111111").build();
@@ -41,6 +44,7 @@ class ConsultApplicationServiceTest {
         verify(activities).createReceivedLog(existing,"PHONE","PM","상담 신청");
         assertThat(existing.getName()).isEqualTo("기존 이름");
     }
+    // 잘못된 공통 코드의 고객 저장 거부 검증
     @Test void rejectsInactiveOrMissingApplicationCodesBeforeCustomerWrite() {
         for (String group : List.of("CONSULT_TYPE","INTEREST_COURSE","CONSULT_TIME","LEAD_SOURCE")) {
             reset(codes,customers,activities);
@@ -51,6 +55,7 @@ class ConsultApplicationServiceTest {
             verifyNoInteractions(customers,activities);
         }
     }
+    // 상담 신청 테스트 요청 생성
     private ConsultApplyRequestDto request() {
         var dto = new ConsultApplyRequestDto(); dto.setName("신청자");dto.setPhone("010-1111-1111");
         dto.setBirthDate(LocalDate.of(1997,12,28));dto.setInterestCourse("JAVA");dto.setConsultType("PHONE");

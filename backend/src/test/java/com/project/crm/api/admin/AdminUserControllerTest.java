@@ -1,3 +1,4 @@
+// 관리자 사용자 관리 API 테스트
 package com.project.crm.api.admin;
 
 import com.project.crm.config.security.*;
@@ -26,21 +27,25 @@ class AdminUserControllerTest {
     @MockitoBean AdminUserService service;
     @MockitoBean UserRepository users;
     @MockitoBean JwtUtil jwtUtil;
+    // 로그인 테스트 준비
     private UsernamePasswordAuthenticationToken login(String role) { return new UsernamePasswordAuthenticationToken("admin@example.com",null,List.of(new SimpleGrantedAuthority(role))); }
     private final String create="""
       {"name":"상담사","email":"new@example.com","password":"newpass123!","roles":"ROLE_CONSULTANT","specialty":"BACKEND","status":"ACTIVE"}
       """;
+    // 관리자 계정 생성 및 비밀번호 응답 제외 검증
     @Test void adminCreatesAccountWithoutReturningPassword() throws Exception {
         when(service.create(eq("admin@example.com"),any())).thenReturn(UserResponseDto.from(User.builder().userId(5L).name("상담사").email("new@example.com").roles("ROLE_CONSULTANT").specialty("BACKEND").status("ACTIVE").build()));
         mvc.perform(post("/admin/users").with(authentication(login("ROLE_ADMIN"))).contentType(MediaType.APPLICATION_JSON).content(create))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.data.email").value("new@example.com")).andExpect(jsonPath("$.data.password").doesNotExist()).andExpect(jsonPath("$.data.authVersion").doesNotExist());
     }
+    // 비회원 및 상담사 접근과 잘못된 비밀번호 검증
     @Test void rejectsAnonymousConsultantAndInvalidPassword() throws Exception {
         mvc.perform(get("/admin/users")).andExpect(status().isUnauthorized());
         mvc.perform(get("/admin/users").with(authentication(login("ROLE_CONSULTANT")))).andExpect(status().isForbidden());
         mvc.perform(post("/admin/users").with(authentication(login("ROLE_ADMIN"))).contentType(MediaType.APPLICATION_JSON).content(create.replace("newpass123!","short")))
                 .andExpect(status().isBadRequest());verifyNoInteractions(service);
     }
+    // 충돌 응답 및 인증 사용자 기준 초기화 검증
     @Test void returnsExplicitConflictAndUsesAuthenticatedActorForReset() throws Exception {
         when(service.create(anyString(),any())).thenThrow(new ResponseStatusException(HttpStatus.CONFLICT,"이미 사용 중인 이메일입니다."));
         mvc.perform(post("/admin/users").with(authentication(login("ROLE_ADMIN"))).contentType(MediaType.APPLICATION_JSON).content(create))
@@ -49,6 +54,7 @@ class AdminUserControllerTest {
                 .andExpect(status().isOk());verify(service).resetPassword(5L,"admin@example.com","resetpass123!");
     }
 
+    // 검색 조건 및 페이징 응답 검증
     @Test void bindsSearchParametersAndReturnsPagedSafeAccountData() throws Exception {
         var row = UserResponseDto.from(User.builder().userId(5L).name("김상담").email("kim@example.com")
                 .roles("ROLE_CONSULTANT").specialty("BACKEND").status("ACTIVE").build(), 3);
@@ -65,6 +71,7 @@ class AdminUserControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    // 폐기된 토큰 인증 거부 검증
     @Test void cookieAuthenticationRejectsRevokedVersionOnProtectedEndpoint() throws Exception {
         when(jwtUtil.validateToken("signed")).thenReturn(true);
         when(jwtUtil.getEmail("signed")).thenReturn("admin@example.com");

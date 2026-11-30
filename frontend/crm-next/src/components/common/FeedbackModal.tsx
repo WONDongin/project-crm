@@ -1,3 +1,4 @@
+// 사용자 안내 및 확인 팝업 컴포넌트
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -12,6 +13,7 @@ type FeedbackModalProps = {
   onClose: () => void;
 };
 
+// 안내 팝업 렌더링
 export default function FeedbackModal({
   type,
   title,
@@ -24,6 +26,7 @@ export default function FeedbackModal({
   useEffect(() => {
     closeButtonRef.current?.focus();
 
+    // 키보드 입력에 따른 팝업 처리
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();

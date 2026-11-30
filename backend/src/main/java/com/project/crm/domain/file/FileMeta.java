@@ -1,3 +1,4 @@
+// 첨부파일 메타데이터 엔티티
 package com.project.crm.domain.file;
 
 import jakarta.persistence.*;
@@ -21,11 +22,13 @@ public class FileMeta {
     @Column(name = "created_at", nullable = false, updatable = false) private LocalDateTime uploadedAt;
     @Column(name = "updated_at") private LocalDateTime updatedAt;
 
+    // 첨부파일 기본값 초기화
     @PrePersist
     void initializeDefaults() {
         if (uploadedAt == null) uploadedAt = LocalDateTime.now().withNano(0);
     }
 
+    // 첨부파일 논리 삭제 표시
     public void markDeleted() {
         delYn = "Y";
         updatedAt = LocalDateTime.now();

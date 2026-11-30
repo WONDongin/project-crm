@@ -1,3 +1,4 @@
+// 공통 코드 복합 식별자
 package com.project.crm.domain.code;
 
 import lombok.AllArgsConstructor;

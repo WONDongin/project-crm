@@ -1,3 +1,4 @@
+// 담당 상담사 배정 요청 DTO
 package com.project.crm.domain.customer.dto;
 
 import jakarta.validation.constraints.NotNull;

@@ -1,3 +1,4 @@
+// 로그인 및 로그아웃 API 연동
 // 로그인/로그아웃 등 인증관련 API 호출 (login(), logout())
 // src/lib/api/auth.api.js
 import api from "./axios";

@@ -1,3 +1,4 @@
+// 프론트엔드 ESLint 검사 규칙 설정
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";

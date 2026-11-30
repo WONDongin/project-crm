@@ -1,3 +1,4 @@
+// 상담사 담당 고객 목록 응답 DTO
 package com.project.crm.domain.customer.dto;
 
 import java.time.LocalDateTime;

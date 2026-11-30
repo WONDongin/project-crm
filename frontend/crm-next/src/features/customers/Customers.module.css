@@ -1,3 +1,4 @@
+/* 공통 고객 목록 스타일 */
 .page { background: #fff; padding: 24px; border-radius: 10px; color: #111827; min-width: 0; }
 .header { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
 .header h1 { font-size: 26px; margin: 0 0 8px; }

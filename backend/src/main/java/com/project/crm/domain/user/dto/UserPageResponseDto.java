@@ -1,3 +1,4 @@
+// 사용자 목록 페이징 응답 DTO
 package com.project.crm.domain.user.dto;
 
 import java.util.List;

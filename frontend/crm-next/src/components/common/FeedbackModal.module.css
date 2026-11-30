@@ -1,3 +1,4 @@
+/* 공통 안내 및 확인 팝업 스타일 */
 .backdrop {
   position: fixed;
   z-index: 1000;

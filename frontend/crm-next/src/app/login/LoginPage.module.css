@@ -1,3 +1,4 @@
+/* 로그인 페이지 스타일 */
 .loginPage { position: relative; min-height: 100dvh; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: white; }
 .intro { background: #edf4ff; padding: 48px 64px; display: flex; flex-direction: column; }
 .brand { color: var(--crm-ink); font-size: 28px; font-weight: 800; letter-spacing: -1px; text-decoration: none; align-self: flex-start; }

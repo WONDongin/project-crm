@@ -1,3 +1,4 @@
+// 체험 환경 계정 관리 제한 테스트
 package com.project.crm.domain.user;
 
 import com.project.crm.domain.user.dto.AdminUserRequestDto;
@@ -32,6 +33,7 @@ class AdminUserDemoProtectionTest {
     @TestConfiguration
     static class PasswordConfig {
 
+        // 테스트 비밀번호 인코더 설정
         @Bean
         BCryptPasswordEncoder passwords() {
             return new BCryptPasswordEncoder();

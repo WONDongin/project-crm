@@ -1,3 +1,4 @@
+// 관리자 담당 상담사 배정 API 테스트
 package com.project.crm.api.admin;
 
 import com.project.crm.config.security.*;
@@ -25,13 +26,16 @@ class AdminCustomerAssignmentControllerTest {
     @MockitoBean UserRepository users;
     @MockitoBean JwtUtil jwtUtil;
     @MockitoBean com.project.crm.domain.customer.CustomerBrowseService browse;
+    // 로그인 테스트 준비
     private UsernamePasswordAuthenticationToken login(String role) { return new UsernamePasswordAuthenticationToken("admin@example.com",null,List.of(new SimpleGrantedAuthority(role))); }
+    // 관리자 배정 해제 요청 및 인증 주체 검증
     @Test void explicitDeleteRequiresAdminAndUsesAuthenticatedActor() throws Exception {
         mvc.perform(delete("/admin/customers/10/counselor")).andExpect(status().isUnauthorized());
         mvc.perform(delete("/admin/customers/10/counselor").with(authentication(login("ROLE_CONSULTANT")))).andExpect(status().isForbidden());
         mvc.perform(delete("/admin/customers/10/counselor").with(authentication(login("ROLE_ADMIN")))).andExpect(status().isOk());
         verify(assignments).unassignCounselor(10L,"admin@example.com");
     }
+    // 빈 배정 요청의 자동 해제 방지 검증
     @Test void emptyAssignmentRequestDoesNotImplicitlyUnassignCustomer() throws Exception {
         mvc.perform(patch("/admin/customers/10/counselor").with(authentication(login("ROLE_ADMIN"))).contentType("application/json").content("{}"))
                 .andExpect(status().isBadRequest());verifyNoInteractions(assignments);

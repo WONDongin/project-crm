@@ -1,3 +1,4 @@
+// 사용자 로그인 인증 서비스
 package com.project.crm.domain.user;
 
 import com.project.crm.config.security.JwtUtil;
@@ -20,6 +21,7 @@ public class AuthService {
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
 
+    // 계정 및 비밀번호 확인 후 인증 토큰 발급
     @Transactional
     public LoginResponse login(LoginRequest request){
 

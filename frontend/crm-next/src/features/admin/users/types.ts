@@ -1,3 +1,4 @@
+// 관리자 계정 관리 데이터 타입 정의
 export type Account = {
   userId: number;
   name: string;

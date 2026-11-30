@@ -1,3 +1,4 @@
+/* 상담사 대시보드 스타일 */
 .dashboard { color: #111827; min-width: 0; }
 .header, .recentHeader { display: flex; gap: 20px; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
 .header h1 { font-size: 26px; margin: 0 0 8px; }

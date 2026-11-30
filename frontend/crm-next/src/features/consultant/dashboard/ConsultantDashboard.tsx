@@ -1,3 +1,4 @@
+// 상담사 대시보드 화면 및 통계 조회
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import type { CustomerEntry } from "@/features/customers/types";
 import styles from "./Dashboard.module.css";
 
 type Dashboard = { totalCustomers: number; statusCounts: { code: string; name: string; count: number }[]; recentCustomers: CustomerEntry[] };
+// 상담사 대시보드 렌더링
 export default function ConsultantDashboard() {
   const [data, setData] = useState<Dashboard | null>(null);
   const [loading, setLoading] = useState(true);
@@ -25,7 +27,9 @@ export default function ConsultantDashboard() {
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [attempt]);
+  // 상담사 통계 새로고침
   const refresh = () => { setLoading(true); setError(false); setAttempt(value => value + 1); };
+  // 공통 코드 표시명 조회
   const name = (group: string, value: string) => getCodeName(codes, group, value) || value;
   return <div className={styles.dashboard} aria-busy={loading}>
     <header className={styles.header}><div><h1>상담사 대시보드</h1><p>본인 담당 고객의 상태와 최근 상담을 확인합니다.</p></div><div className={styles.actions}><button type="button" disabled={loading} onClick={refresh}>새로고침</button><Link className={styles.primary} href="/consultant/customers">고객 목록 이동</Link></div></header>

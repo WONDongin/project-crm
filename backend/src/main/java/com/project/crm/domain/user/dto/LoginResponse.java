@@ -1,3 +1,4 @@
+// 로그인 응답 DTO
 package com.project.crm.domain.user.dto;
 
 import lombok.AllArgsConstructor;

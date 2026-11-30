@@ -1,3 +1,4 @@
+// 로그인 사용자 조회 API
 package com.project.crm.api.user;
 
 import com.project.crm.domain.user.User;
@@ -14,6 +15,7 @@ public class UserController {
 
     private final UserRepository userRepository;
 
+    // 현재 로그인 사용자 정보 조회
     @GetMapping("/me")
     public UserResponse me(Authentication authentication) {
 

@@ -1,3 +1,4 @@
+// 공통 코드 조회 API
 package com.project.crm.api.common;
 
 import com.project.crm.common.response.ApiResponse;
@@ -16,6 +17,7 @@ public class CommonCodeController {
 
     private final CodeService codeService;
 
+    // 활성 공통 코드 그룹 조회
     @GetMapping
     public ApiResponse<Map<String, List<CodeResponseDto>>> getCodes() {
 

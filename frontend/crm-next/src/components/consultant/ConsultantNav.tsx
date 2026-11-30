@@ -1,7 +1,9 @@
+// 상담사 메뉴 공통 컴포넌트
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "@/app/consultant/ConsultantLayout.module.css";
+// 상담사 메뉴 및 현재 경로 표시
 export default function ConsultantNav() {
   const pathname = usePathname();
   return <nav className={styles.nav} aria-label="상담사 메뉴">{[

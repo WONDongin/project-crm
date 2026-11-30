@@ -1,3 +1,4 @@
+/* 관리자 대시보드 스타일 */
 .dashboard { color: var(--crm-ink); min-width: 0; }
 .header,.actions,.sectionHeader { display:flex; justify-content:space-between; align-items:center; gap:16px; }
 .header { margin-bottom:28px; }

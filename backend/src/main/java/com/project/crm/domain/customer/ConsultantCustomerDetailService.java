@@ -1,3 +1,4 @@
+// 상담사 담당 고객 상세 및 이력 조회 서비스
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.activity.ActivityLogRepository;
@@ -18,6 +19,7 @@ public class ConsultantCustomerDetailService {
     private final CustomerRepository customerRepository;
     private final ActivityLogRepository activityLogRepository;
 
+    // 담당 고객 상담 이력 페이징 조회
     @Transactional(readOnly = true)
     public ActivityLogPageResponseDto getHistory(Long customerId, Long counselorId, int page) {
         if (page < 0) {
@@ -33,6 +35,7 @@ public class ConsultantCustomerDetailService {
                 activityLogRepository.findByCustomer_CustomerId(customerId, pageable), counselorId);
     }
 
+    // 담당 고객 기본 정보 및 접수 원본 조회
     @Transactional(readOnly = true)
     public ConsultantCustomerDetailResponseDto getDetail(Long customerId, Long counselorId) {
         // 존재 여부를 따로 공개하지 않고 담당 고객만 조회한다.

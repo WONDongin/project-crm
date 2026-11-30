@@ -1,3 +1,4 @@
+// 상담 신청 입력값 검증 테스트
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.customer.dto.ConsultApplyRequestDto;
@@ -7,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.*;
 
 class ConsultApplicationValidationTest {
+    // DB 컬럼 길이 초과 입력값 거부 검증
     @Test void rejectsValuesLongerThanDatabaseColumns() {
         try (var factory = Validation.buildDefaultValidatorFactory()) {
             var validator = factory.getValidator();
@@ -19,6 +21,7 @@ class ConsultApplicationValidationTest {
             assertThat(validator.validateValue(ConsultApplyRequestDto.class,"content","가".repeat(10001))).isNotEmpty();
         }
     }
+    // 전화번호 정규화 및 잘못된 입력값 거부 검증
     @Test void normalizesSupportedPhoneFormatsAndRejectsInvalidCharactersAndLength() {
         assertThat(CustomerProfileService.normalizePhone("010-1111-1111")).isEqualTo("01011111111");
         assertThat(CustomerProfileService.normalizePhone("010 1111 1111")).isEqualTo("01011111111");

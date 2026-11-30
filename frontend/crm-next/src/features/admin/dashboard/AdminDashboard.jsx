@@ -1,3 +1,4 @@
+// 관리자 대시보드 화면 및 통계 조회
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import useCodeStore from "@/stores/codeStore";
 import { getCodeName } from "@/utils/codeUtil";
 import styles from "./Dashboard.module.css";
 
+// 관리자 대시보드 렌더링
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -27,7 +29,9 @@ export default function AdminDashboard() {
     }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [attempt]);
+  // 관리자 통계 새로고침
   const refresh = () => { setLoading(true); setError(""); setAttempt(value => value + 1); };
+  // 공통 코드 표시명 조회
   const name = (group, value) => getCodeName(codes, group, value) || value;
   const metrics = [
     ["전체 고객", data?.totalCustomers, "명", "등록된 전체 고객", "/admin/customers"],

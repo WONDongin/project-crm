@@ -1,3 +1,4 @@
+// 첨부파일 유효성 검증 테스트
 package com.project.crm.domain.file;
 
 import org.junit.jupiter.api.Test;
@@ -7,6 +8,7 @@ import java.util.zip.*;
 import static org.assertj.core.api.Assertions.*;
 
 class AttachmentValidatorTest {
+    // 파일 확장자 및 시그니처와 용량 검증
     @Test void checksExtensionSignatureAndSize() {
         assertThat(AttachmentValidator.type("사진.PNG", new byte[]{(byte)137,80,78,71,13,10,26,10})).isEqualTo("image/png");
         assertThat(AttachmentValidator.type("문서.pdf", "%PDF-1.7\n".getBytes())).isEqualTo("application/pdf");
@@ -19,6 +21,7 @@ class AttachmentValidatorTest {
                 .isInstanceOfSatisfying(ResponseStatusException.class, e -> assertThat(e.getStatusCode().value()).isEqualTo(413));
         assertThatThrownBy(() -> AttachmentValidator.type("binary.txt", new byte[]{0,1,2})).isInstanceOf(ResponseStatusException.class);
     }
+    // 오피스 문서 구조 및 파일명 정리 검증
     @Test void checksOfficeStructureAndSanitizesNames() throws Exception {
         var bytes = new ByteArrayOutputStream();
         try (var zip = new ZipOutputStream(bytes)) {

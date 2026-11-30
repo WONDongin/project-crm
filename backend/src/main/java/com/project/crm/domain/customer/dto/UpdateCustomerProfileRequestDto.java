@@ -1,3 +1,4 @@
+// 고객 기본 정보 수정 요청 DTO
 package com.project.crm.domain.customer.dto;
 
 import jakarta.validation.constraints.NotBlank;

@@ -1,3 +1,4 @@
+// 관리자 대시보드 통계 조회 서비스
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.activity.ActivityLogRepository;
@@ -30,6 +31,7 @@ public class AdminDashboardService {
                             long todayConsultations, LocalDate consultationDate, List<Status> statusCounts,
                             List<CustomerPageResponseDto.Entry> recentUnassignedCustomers) {}
 
+    // 전체 고객 및 상담 통계 집계
     public Dashboard get(String email) {
         var actor = users.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));

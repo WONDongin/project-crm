@@ -1,3 +1,4 @@
+/* 담당 고객 상세 및 상담 이력 스타일 */
 /* A안: 고객 정보와 신청 요약 2열, 상담 기록은 전체 폭을 사용한다. */
 .detail { --detail-ink: var(--crm-ink); --detail-muted: var(--crm-muted); --detail-line: var(--crm-line); --detail-surface: #fff; --detail-subtle: #f2f6fc; color: var(--detail-ink); min-width: 0; font-size: 15px; line-height: 1.6; }
 .backLink { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--crm-action); text-decoration: none; font-size: 14px; }
