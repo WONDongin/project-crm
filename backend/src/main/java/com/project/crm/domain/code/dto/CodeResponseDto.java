@@ -1,3 +1,4 @@
+// 공통 코드 조회 응답 DTO
 package com.project.crm.domain.code.dto;
 
 import lombok.AllArgsConstructor;

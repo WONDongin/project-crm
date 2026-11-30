@@ -1,3 +1,4 @@
+// 공통 Axios 클라이언트 및 응답 오류 처리
 // axios 인스턴스 설정, 요청/응답 인터셉터 (토큰 자동첨부, 401처리, 공통 에러 메세지 변환)
 // src/lib/api/axios.js
 import axios from "axios";

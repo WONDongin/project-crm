@@ -1,3 +1,4 @@
+/* 상담사 공통 레이아웃 스타일 */
 .layout { min-height: 100dvh; }
 .topbar { background: #fff; }
 .topbarInner { max-width: 1600px; min-height: 76px; padding: 0 40px; margin: auto; display: flex; gap: 24px; align-items: center; }

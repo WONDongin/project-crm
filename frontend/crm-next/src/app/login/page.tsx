@@ -1,3 +1,4 @@
+// 관리자 및 상담사 로그인 페이지
 // 로그인 페이지
 // src/app/login/page.tsx
 
@@ -21,6 +22,7 @@ const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const PASSWORD_REGEX =
   /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
 
+// 로그인 폼 렌더링
 export default function LoginPage() {
   const router = useRouter();
 

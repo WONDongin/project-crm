@@ -1,3 +1,4 @@
+// JWT 인증 및 로그인 사용자 확인 필터
 package com.project.crm.config.security;
 
 import com.project.crm.domain.user.UserRepository;
@@ -21,6 +22,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private final JwtUtil jwtUtil;
     private final UserRepository users;
 
+    // 요청 토큰 검증 후 인증 정보 설정
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,

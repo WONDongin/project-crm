@@ -1,8 +1,10 @@
+// 관리자 계정 관리 요청 및 변경 결과 DTO
 package com.project.crm.domain.user.dto;
 
 import jakarta.validation.constraints.*;
 
 public final class AdminUserRequestDto {
+    // 유틸리티 인스턴스 생성 제한
     private AdminUserRequestDto() {}
     public record Create(
             @NotBlank @Email @Size(max=100) String email,

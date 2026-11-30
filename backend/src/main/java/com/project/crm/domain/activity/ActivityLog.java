@@ -1,3 +1,4 @@
+// 상담 신청 및 상담 기록 엔티티
 package com.project.crm.domain.activity;
 
 import com.project.crm.domain.customer.Customer;
@@ -65,6 +66,7 @@ public class ActivityLog {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // 상담 기록 생성 시각 초기화
     @PrePersist
     void initializeCreatedAt() {
         if (createdAt == null) createdAt = LocalDateTime.now();

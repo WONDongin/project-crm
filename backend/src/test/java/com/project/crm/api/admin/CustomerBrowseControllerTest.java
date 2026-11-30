@@ -1,3 +1,4 @@
+// 고객 검색 및 페이징 API 테스트
 package com.project.crm.api.admin;
 
 import com.project.crm.config.security.*;
@@ -25,6 +26,7 @@ class CustomerBrowseControllerTest {
     @MockitoBean AdminCustomerAssignmentService assignments;
     @MockitoBean UserRepository users;
     @MockitoBean JwtUtil jwtUtil;
+    // 검색 필터 전달 및 페이지 메타데이터 응답 검증
     @Test void bindsFiltersAndReturnsExplicitPageMetadata() throws Exception {
         when(browse.search("admin@example.com",true,"김","ACTIVE","JAVA",null,true,1,10))
                 .thenReturn(new CustomerPageResponseDto(List.of(),1,10,12,2));

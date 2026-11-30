@@ -1,3 +1,4 @@
+// 관리자 고객 조회 및 담당 상담사 배정 API
 package com.project.crm.api.admin;
 
 import java.util.List;
@@ -68,6 +69,7 @@ public class AdminCustomerController {
         );
     }
 
+    // 고객 담당 상담사 배정 해제
     @DeleteMapping("/{customerId}/counselor")
     public ApiResponse<Void> unassignCounselor(@PathVariable Long customerId, Authentication authentication) {
         assignmentService.unassignCounselor(customerId, authentication.getName());

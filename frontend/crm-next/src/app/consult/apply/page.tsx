@@ -1,3 +1,4 @@
+// 비회원 상담 신청 폼 페이지
 "use client";
 
 import Link from "next/link";
@@ -14,6 +15,7 @@ const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 const PHONE_REGEX = /^01([0|1|6|7|8|9])-?\d{3,4}-?\d{4}$/;
 
+// 상담 신청 폼 렌더링
 export default function ConsultApplyPage() {
   const { codes, hydrated } = useCodeStore();
 
@@ -32,6 +34,7 @@ export default function ConsultApplyPage() {
   const router = useRouter();
   const [errorMessage, setErrorMessage] = useState("");
 
+  // 상담 신청 입력값 갱신
   const handleChange = (
     e:
       | React.ChangeEvent<HTMLInputElement>
@@ -46,6 +49,7 @@ export default function ConsultApplyPage() {
     }));
   };
 
+  // 상담 신청 입력값 검증
   const validate = () => {
     if (!form.name.trim()) {
       return "이름을 입력하세요.";
@@ -90,6 +94,7 @@ export default function ConsultApplyPage() {
     return null;
   };
 
+  // 상담 신청 API 호출 및 결과 처리
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 

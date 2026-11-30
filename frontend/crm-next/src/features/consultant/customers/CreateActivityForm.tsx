@@ -1,3 +1,4 @@
+// 상담 기록 등록 및 수정 폼
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
@@ -9,6 +10,7 @@ import styles from "./CustomerDetail.module.css";
 
 type CodeOption = { code: string; name: string };
 
+// 상담 기록 작성 폼 렌더링
 export default function CreateActivityForm({ customerId, onCreated, onRestricted, record }: {
   record?: ActivityLogEntry;
   customerId: string; onCreated: () => void; onRestricted: () => void;
@@ -25,6 +27,7 @@ export default function CreateActivityForm({ customerId, onCreated, onRestricted
   const types: CodeOption[] = codes.CONSULT_TYPE || [];
   const results: CodeOption[] = (codes.ACTIVITY_RESULT || []).filter((code: CodeOption) => code.code !== "RECEIVED");
 
+  // 상담 기록 등록 또는 수정 요청
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy.current) return;

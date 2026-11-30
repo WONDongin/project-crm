@@ -1,3 +1,4 @@
+// 사용자 역할과 관련 표시 상수
 // src/constants/roles.js
 export const ROLES = {
   ADMIN: "ROLE_ADMIN",

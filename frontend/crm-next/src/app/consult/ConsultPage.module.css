@@ -1,3 +1,4 @@
+/* 상담 신청 및 완료 페이지 스타일 */
 .publicRoot { position: relative; min-height: 100dvh; }
 .applyPage { max-width: 1360px; margin: auto; padding: 72px 24px 48px; }
 .applyCard { width: 100%; background: #fff; border-radius: 16px; padding: 40px 48px; }

@@ -1,3 +1,4 @@
+// 사용자 계정 엔티티
 package com.project.crm.domain.user;
 // 사용자 엔티티 (ROLE/STATUS 등 포함)
 
@@ -44,6 +45,7 @@ public class User {
     @Builder.Default
     private long authVersion = 0;
 
+    // 기존 인증 토큰 폐기용 버전 갱신
     public void revokeTokens() { authVersion++; }
 
     @Column(name = "memo", columnDefinition = "TEXT")

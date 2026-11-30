@@ -1,3 +1,4 @@
+// 고객 목록 검색 및 페이징 서비스
 package com.project.crm.domain.customer;
 
 import com.project.crm.domain.customer.dto.CustomerPageResponseDto;
@@ -24,6 +25,7 @@ public class CustomerBrowseService {
     private final CustomerRepository customers;
     private final UserRepository users;
 
+    // 역할별 고객 검색 및 페이징 조회
     public CustomerPageResponseDto search(String email, boolean admin, String keyword, String status,
             String interestCourse, Long counselorId, boolean unassigned, int page, int size) {
         User actor = users.findByEmail(email)
@@ -50,6 +52,7 @@ public class CustomerBrowseService {
         return CustomerPageResponseDto.from(result);
     }
 
+    // 고객 검색 조건 구성
     private Specification<Customer> specification(String keyword, String status, String course,
             Long owner, boolean unassigned) {
         return (root, query, cb) -> {
@@ -77,16 +80,19 @@ public class CustomerBrowseService {
         };
     }
 
+    // 검색 특수 문자 이스케이프
     private String escape(String value) {
         return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
+    // 검색 입력값 정리 및 길이 검증
     private String clean(String value, int max) {
         if (value == null || value.isBlank()) return null;
         if (value.length() > max) throw bad("검색 조건의 길이를 확인해 주세요.");
         return value.strip();
     }
 
+    // 잘못된 검색 조건 예외 생성
     private ResponseStatusException bad(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }

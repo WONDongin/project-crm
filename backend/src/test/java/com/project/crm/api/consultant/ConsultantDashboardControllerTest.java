@@ -1,3 +1,4 @@
+// 상담사 대시보드 API 테스트
 package com.project.crm.api.consultant;
 
 import com.project.crm.config.security.*;
@@ -23,6 +24,7 @@ class ConsultantDashboardControllerTest {
     @MockitoBean ConsultantDashboardService dashboard;
     @MockitoBean UserRepository users;
     @MockitoBean JwtUtil jwtUtil;
+    // 로그인 상담사 기준 권한 및 대시보드 조회 검증
     @Test void authenticatesRoleAndDerivesIdentityFromLogin() throws Exception {
         mvc.perform(get("/consultant/dashboard")).andExpect(status().isUnauthorized());
         var admin=new UsernamePasswordAuthenticationToken("admin@example.com",null,List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));

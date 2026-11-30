@@ -1,3 +1,4 @@
+// JWT 생성 및 검증 유틸리티 테스트
 package com.project.crm.config.security;
 
 import org.junit.jupiter.api.Test;
@@ -5,6 +6,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 import static org.assertj.core.api.Assertions.*;
 
 class JwtUtilTest {
+    // 서명된 사용자 정보 및 인증 버전 발급과 조회 검증
     @Test void issuesAndReadsSignedUserIdentityAndRevocationVersion() {
         var jwt=new JwtUtil();
         ReflectionTestUtils.setField(jwt,"secret","test-only-signing-key-for-crm-jwt-32-bytes-minimum");

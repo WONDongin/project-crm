@@ -1,3 +1,4 @@
+// 상담사 첨부파일 API 테스트
 package com.project.crm.api.consultant;
 
 import com.project.crm.config.security.*;
@@ -26,9 +27,11 @@ class ConsultantAttachmentControllerTest {
     @MockitoBean FileService files;
     @MockitoBean JwtUtil jwtUtil;
     @MockitoBean com.project.crm.domain.user.UserRepository userRepository;
+    // 로그인 테스트 준비
     private UsernamePasswordAuthenticationToken login(String role) {
         return new UsernamePasswordAuthenticationToken("owner@example.com","unused",List.of(new SimpleGrantedAuthority(role)));
     }
+    // 첨부파일 인증 주체 및 다운로드 응답 검증
     @Test void multipartUsesAuthenticatedIdentityAndDownloadsAsAttachment() throws Exception {
         given(files.upload(eq(1L),eq(2L),eq("owner@example.com"),any())).willReturn(3L);
         mvc.perform(multipart("/consultant/customers/1/activities/2/attachments")
@@ -46,6 +49,7 @@ class ConsultantAttachmentControllerTest {
         mvc.perform(delete("/consultant/customers/1/activities/2/attachments/3").with(authentication(login("ROLE_CONSULTANT"))))
                 .andExpect(status().isOk());verify(files).delete(1L,2L,3L,"owner@example.com");
     }
+    // 비회원 및 관리자 접근과 누락 파일 거부 검증
     @Test void blocksAnonymousAdminAndMissingFile() throws Exception {
         mvc.perform(get("/consultant/customers/1/activities/2/attachments")).andExpect(status().isUnauthorized());
         mvc.perform(get("/consultant/customers/1/activities/2/attachments").with(authentication(login("ROLE_ADMIN"))))

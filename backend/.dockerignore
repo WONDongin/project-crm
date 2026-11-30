@@ -1,3 +1,4 @@
+# 백엔드 Docker 빌드 컨텍스트 제외 항목
 .gradle
 build
 .git

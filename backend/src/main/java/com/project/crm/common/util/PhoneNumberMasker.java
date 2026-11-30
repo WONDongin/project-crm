@@ -1,10 +1,13 @@
+// 전화번호 마스킹 유틸리티
 package com.project.crm.common.util;
 
 public final class PhoneNumberMasker {
 
+    // 유틸리티 인스턴스 생성 제한
     private PhoneNumberMasker() {
     }
 
+    // 전화번호 가운데 자리 마스킹
     public static String maskMiddle(String phoneNumber) {
         if (phoneNumber == null || phoneNumber.isBlank()) {
             return phoneNumber;

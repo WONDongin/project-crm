@@ -1,3 +1,4 @@
+// 담당 고객 기본 정보 및 상세 화면
 // 상담사 고객 상세 정보 화면
 "use client";
 
@@ -17,9 +18,11 @@ type DetailState =
   | { status: "ready"; customer: CustomerDetailData }
   | { status: "error"; message: string; canRetry: boolean };
 
+// 상담 일시 표시 형식 변환
 const dateTime = (value: string | null) =>
   value ? value.slice(0, 16).replace("T", " ") : "-";
 
+// 담당 고객 상세 화면 렌더링
 export default function CustomerDetail({ customerId }: { customerId: string }) {
   const [state, setState] = useState<DetailState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
@@ -31,6 +34,7 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
     if (!validId) return;
     const controller = new AbortController();
 
+    // 담당 고객 상세 정보 조회
     async function loadCustomer() {
       try {
         const response = await getConsCustomerDetail(customerId, controller.signal);
@@ -63,6 +67,7 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
       message: "조회할 수 없는 고객입니다. 담당 고객 목록을 확인해 주세요." });
   }, []);
 
+  // 공통 코드 표시명 조회
   const codeName = (group: string, value: string | null) =>
     value ? getCodeName(codes, group, value) : "-";
 

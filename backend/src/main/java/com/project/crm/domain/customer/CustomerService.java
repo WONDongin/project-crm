@@ -1,3 +1,4 @@
+// 상담 신청 및 고객 상태 관리 서비스
 package com.project.crm.domain.customer;
 // 고객 비즈니스 로직
 
@@ -249,12 +250,14 @@ public class CustomerService {
                         request.getContent()
                 );
         }
+        // 활성 상담사 여부 확인
         private void verifyConsultant(Long id) {
                 var user = userRepository.findByIdForWork(id)
                         .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN, "상담사 정보를 확인할 수 없습니다."));
                 if (!"ROLE_CONSULTANT".equals(user.getRoles()) || !"ACTIVE".equals(user.getStatus()))
                         throw new ResponseStatusException(HttpStatus.FORBIDDEN, "활성 상담사만 변경할 수 있습니다.");
         }
+        // 상담 신청 공통 코드 검증
         private void validateApplicationCode(String group, String value) {
                 if (!codeRepository.existsByCodeGroupAndCodeValAndUseYn(group, value, "Y")) {
                         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "사용 가능한 신청 항목을 선택해 주세요.");

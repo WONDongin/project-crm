@@ -1,3 +1,4 @@
+// 상담 첨부파일 저장소 관리
 package com.project.crm.domain.file;
 
 import org.slf4j.Logger;
@@ -18,12 +19,14 @@ public class AttachmentStorage {
     private static final Logger log = LoggerFactory.getLogger(AttachmentStorage.class);
     private final Path root;
 
+    // 첨부파일 저장 경로 설정
     public AttachmentStorage(@Value("${app.attachments.dir:./uploads/attachments}") String directory) {
         root = Path.of(directory).toAbsolutePath().normalize();
     }
 
     public record Stored(String directory, String name) {}
 
+    // 첨부파일 저장 및 트랜잭션 연동
     public Stored write(byte[] bytes) {
         if (!TransactionSynchronizationManager.isSynchronizationActive()) {
             throw new IllegalStateException("첨부파일 저장에는 트랜잭션이 필요합니다.");
@@ -43,6 +46,7 @@ public class AttachmentStorage {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "첨부파일을 저장할 수 없습니다.", e);
         }
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            // 트랜잭션 롤백 시 저장 파일 정리
             @Override public void afterCompletion(int status) {
                 if (status == STATUS_ROLLED_BACK) cleanup(target);
                 // 커밋 결과 불명인 경우 파일을 보존해 메타데이터의 유실을 방지한다.
@@ -51,6 +55,7 @@ public class AttachmentStorage {
         return new Stored(".", name);
     }
 
+    // 저장된 첨부파일 읽기
     public byte[] read(FileMeta file) {
         try {
             Path directory = Path.of(file.getFilePath());
@@ -70,6 +75,7 @@ public class AttachmentStorage {
         }
     }
 
+    // 저장 파일 정리
     private void cleanup(Path path) {
         try { Files.deleteIfExists(path); }
         catch (IOException e) { log.error("롤백 첨부파일 정리 실패: {}", path, e); }
