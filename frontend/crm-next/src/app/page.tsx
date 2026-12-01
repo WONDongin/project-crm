@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import CrmBrand from "@/components/common/CrmBrand";
 import api from "@/lib/api/axios";
 import useCodeStore from "@/stores/codeStore";
 import theme from "@/styles/CrmTheme.module.css";
@@ -162,15 +162,13 @@ export default function Home() {
   return (
     <div className={`${theme.theme} ${styles.page}`}>
       <header className={styles.header}>
-        <div className={styles.brand}>
-          <Image src="/crm-icon.png" alt="" width={32} height={32} /> DIHS CRM
-        </div>
+        <CrmBrand />
         <a
           href="https://github.com/WONDongin/project-crm"
           target="_blank"
           rel="noreferrer"
         >
-          GitHub <span aria-hidden="true">↗</span>
+          <span className={theme.controlText}>GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
         </a>
       </header>
       <main className={styles.main}>
@@ -214,7 +212,7 @@ export default function Home() {
                                 <circle cx="12" cy="8" r="3.5" />
                                 <path d="M5 20v-2a7 7 0 0 1 14 0v2Z" />
                               </svg>
-                              ID
+                              <span className={theme.controlText}>ID</span>
                             </dt>
                             <dd>{step.email || "체험 계정 설정 필요"}</dd>
                           </div>
@@ -224,7 +222,7 @@ export default function Home() {
                                 <rect x="5" y="10" width="14" height="11" rx="2" />
                                 <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
                               </svg>
-                              PW
+                              <span className={theme.controlText}>PW</span>
                             </dt>
                             <dd>{step.password || "비밀번호 설정 필요"}</dd>
                           </div>
@@ -235,8 +233,8 @@ export default function Home() {
                         onClick={() => void connect(step.href)}
                         className={styles.action}
                       >
-                        {step.label}
-                        <span aria-hidden="true">→</span>
+                        <span className={theme.controlText}>{step.label}</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
                       </button>
                     </div>
                   </div>

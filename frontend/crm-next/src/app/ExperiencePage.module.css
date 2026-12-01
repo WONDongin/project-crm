@@ -13,14 +13,6 @@
   background: #fff;
   border-bottom: 1px solid #e4e8f1;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.06em;
-}
 .header a {
   display: flex;
   align-items: center;
@@ -73,7 +65,7 @@
 .eyebrow {
   display: inline-block;
   background: #ffffff30;
-  padding: 5px 13px 3px;
+  padding: 6px 13px 4px;
   border-radius: 30px;
   font-size: 14px;
   font-weight: 700;
@@ -128,6 +120,7 @@
   font-weight: 500;
 }
 .previewNav strong {
+  font-weight: 500;
   font-size: 1.4em;
   letter-spacing: -0.06em;
 }
@@ -341,6 +334,7 @@
 }
 .accountRow dd {
   margin: 0;
+  transform: translateY(var(--crm-text-offset));
   color: #0755ff;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -354,7 +348,8 @@
   width: 177px;
   height: 48px;
   flex-shrink: 0;
-  padding: 0 15px;
+  --crm-control-padding-y: 2px;
+  padding-inline: 15px;
   border-radius: 9px;
   background: #0755ff;
   color: white;
@@ -367,8 +362,8 @@
 .action:hover {
   background: #0346db;
 }
-.action span {
-  font-size: 19px;
+.action svg {
+  flex-shrink: 0;
 }
 .note {
   display: flex;
@@ -446,7 +441,8 @@
   min-width: 120px;
 }
 .cancel {
-  padding: 0 24px;
+  --crm-control-padding-y: 2px;
+  padding-inline: 24px;
   min-height: 48px;
   border-radius: 9px;
   font-weight: 700;
@@ -496,9 +492,6 @@
 @media (max-width: 520px) {
   .header {
     padding: 0 5%;
-  }
-  .brand {
-    font-size: 19px;
   }
   .hero {
     padding: 38px 6%;

@@ -13,6 +13,7 @@ import { ROLES } from "@/constants/roles";
 
 import Link from "next/link";
 import BackToHomeLink from "@/components/common/BackToHomeLink";
+import CrmBrand from "@/components/common/CrmBrand";
 import theme from "@/styles/CrmTheme.module.css";
 
 import styles from "./LoginPage.module.css";
@@ -105,7 +106,7 @@ export default function LoginPage() {
     <main className={`${theme.theme} ${styles.loginPage}`}>
       <BackToHomeLink />
       <section className={styles.intro} aria-label="DIHS CRM 소개">
-        <Link href="/" className={styles.brand} aria-label="DIHS CRM 홈">DIHS<span>CRM</span></Link>
+        <div className={styles.brandRow}><CrmBrand href="/" light /></div>
         <div className={styles.introContent}>
           <h2>상담의 시작부터,<br />다음 단계까지.</h2>
           <p>고객과의 대화에 집중하세요.<br />상담 관리는 DIHS CRM이 함께합니다.</p>

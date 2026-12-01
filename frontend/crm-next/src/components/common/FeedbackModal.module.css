@@ -106,6 +106,9 @@
 }
 
 .confirmButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 48px;
   border: 1px solid #111;

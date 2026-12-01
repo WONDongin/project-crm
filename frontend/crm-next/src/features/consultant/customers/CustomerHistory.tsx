@@ -10,6 +10,8 @@ import type { ActivityLogPage } from "@/types/activityLog";
 import ActivityAttachments from "./ActivityAttachments";
 import CreateActivityForm from "./CreateActivityForm";
 import styles from "./CustomerDetail.module.css";
+import Pagination from "@/components/common/Pagination";
+import theme from "@/styles/CrmTheme.module.css";
 
 type HistoryState =
   | { status: "loading" }
@@ -67,8 +69,10 @@ export default function CustomerHistory({ customerId, onRestricted, onCreated }:
     <section className={`${styles.section} ${styles.history}`} aria-labelledby="consultation-history"
       aria-busy={state.status === "loading"}>
       <div className={styles.historyHeading}>
-        <h2 id="consultation-history">상담 기록</h2>
-        <span>{data ? `전체 ${data.totalElements}건 · 최신순` : "최신순 · 5건씩 조회"}</span>
+        <div>
+          <h2 id="consultation-history" className={`${theme.sectionIcon} ${theme.iconHistory}`}>상담 기록</h2>
+          <p className={styles.historySummary}>{data ? `전체 ${data.totalElements}건 · 최신순` : "최신순 · 5건씩 조회"}</p>
+        </div>
       </div>
       <CreateActivityForm customerId={customerId} onRestricted={onRestricted} onCreated={() => {
         setPage(0); setAttempt((value) => value + 1); onCreated();
@@ -98,39 +102,48 @@ export default function CustomerHistory({ customerId, onRestricted, onCreated }:
                 const receipt = record.createdBy === "SYSTEM" && record.activityResult === "RECEIVED";
                 return (
                   <li key={record.activityId} className={styles.historyEntry}>
-                    <div className={styles.historyHeading}>
-                      <h3>{receipt ? "신청 접수" : "상담 이력"}</h3>
-                      <time dateTime={record.createdAt || undefined}>{dateTime(record.createdAt)}</time>
+                    <div className={styles.entryHeader}>
+                      <div className={styles.entryTitle}>
+                        <h3 className={receipt ? styles.receiptBadge : styles.recordBadge}>
+                          {receipt ? "신청 접수" : "상담 이력"}
+                        </h3>
+                        <time dateTime={record.createdAt || undefined}>{dateTime(record.createdAt)}</time>
+                      </div>
+                      {record.updatedAt && <span className={styles.updated}>최근 갱신 {dateTime(record.updatedAt)}</span>}
                     </div>
                     <dl className={styles.historyFields}>
                       <div className={styles.field}><dt>작성자</dt><dd>{record.createdBy === "SYSTEM"
                         ? "시스템" : record.counselorName || "-"}</dd></div>
                       <div className={styles.field}><dt>상담 유형</dt><dd>{codeName("CONSULT_TYPE", record.consultType)}</dd></div>
-                      <div className={styles.field}><dt>상담 결과</dt><dd>{codeName("ACTIVITY_RESULT", record.activityResult)}</dd></div>
+                      <div className={styles.field}><dt>상담 결과</dt><dd><span className={styles.resultBadge}>{codeName("ACTIVITY_RESULT", record.activityResult)}</span></dd></div>
                       {receipt && <div className={styles.field}><dt>희망 상담 시간</dt>
                         <dd>{codeName("CONSULT_TIME", record.preferredTime)}</dd></div>}
                     </dl>
-                    <h4 className={styles.contentTitle}>{receipt ? "신청 내용" : "상담 내용"}</h4>
-                    <p className={styles.content}>{record.content || "입력된 내용이 없습니다."}</p>
-                    {record.updatedAt && <p className={styles.contentTitle}>최근 갱신 {dateTime(record.updatedAt)}</p>}
-                    {record.editable && <CreateActivityForm key={`${record.activityId}-${attempt}`}
-                      customerId={customerId} record={record} onRestricted={onRestricted} onCreated={() => {
-                        setAttempt((value) => value + 1);
-                      }} />}
-                    {record.nextAction && <><h4 className={styles.contentTitle}>다음 액션</h4>
-                      <p className={styles.content}>{record.nextAction}</p></>}
-                    <ActivityAttachments customerId={customerId} activityId={record.activityId}
-                      editable={record.editable} onRestricted={onRestricted} />
+                    <div className={styles.recordContent}>
+                      <div className={styles.recordNote}>
+                        <h4 className={styles.contentTitle}>{receipt ? "신청 내용" : "상담 내용"}</h4>
+                        <p className={styles.content}>{record.content || "입력된 내용이 없습니다."}</p>
+                      </div>
+                      {record.nextAction && <aside className={styles.nextAction}>
+                        <h4 className={styles.contentTitle}>다음 액션</h4>
+                        <p className={styles.content}>{record.nextAction}</p>
+                      </aside>}
+                    </div>
+                    <div className={styles.recordActions}>
+                      {record.editable && <CreateActivityForm key={`${record.activityId}-${attempt}`}
+                        customerId={customerId} record={record} onRestricted={onRestricted} onCreated={() => {
+                          setAttempt((value) => value + 1);
+                        }} />}
+                      <ActivityAttachments customerId={customerId} activityId={record.activityId}
+                        editable={record.editable} onRestricted={onRestricted} />
+                    </div>
                   </li>
                 );
               })}
             </ol>
           )}
-          {data.totalElements > 0 && <nav className={styles.historyPagination} aria-label="상담 기록 페이지">
-            <button type="button" disabled={page === 0} onClick={() => movePage(page - 1)}>이전</button>
-            <span aria-live="polite">{data.number + 1} / {data.totalPages} 페이지</span>
-            <button type="button" disabled={page + 1 >= data.totalPages} onClick={() => movePage(page + 1)}>다음</button>
-          </nav>}
+          <Pagination page={data.number} totalPages={data.totalPages} label="상담 기록 페이지"
+            onPageChange={movePage} />
           {page > 0 && data.content.length === 0 && <button type="button" className={styles.retryButton}
             onClick={() => movePage(0)}>첫 페이지로</button>}
         </>

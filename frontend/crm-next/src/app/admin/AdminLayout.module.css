@@ -2,22 +2,21 @@
 .layout { min-height: 100dvh; }
 .topbar { background: #fff; }
 .topbarInner { max-width: 1600px; min-height: 76px; padding: 0 40px; margin: auto; display: flex; gap: 24px; align-items: center; }
-.brand { font-size: 26px; font-weight: 800; letter-spacing: -1px; text-decoration: none; white-space: nowrap; }
-.brand span { color: var(--crm-blue); margin-left: 3px; }
-.product { color: var(--crm-muted); border-left: 1px solid var(--crm-line); padding-left: 20px; white-space: nowrap; }
+.product { color: var(--crm-muted); border-left: 1px solid var(--crm-line); padding-left: 20px; padding-block-start: calc(2 * var(--crm-text-offset)); white-space: nowrap; }
 .nav { display: flex; align-self: stretch; gap: 24px; margin-left: 28px; }
-.nav a { position: relative; display: flex; align-items: center; padding: 0 12px; font-weight: 600; text-decoration: none; color: var(--crm-muted); }
+.nav a { position: relative; display: flex; align-items: center; padding: calc(2 * var(--crm-text-offset)) 12px 0; font-weight: 500; text-decoration: none; color: var(--crm-muted); }
 .nav a[aria-current] { color: var(--crm-ink); }
 .nav a[aria-current]::after { content: ''; position: absolute; height: 4px; background: var(--crm-blue); bottom: 0; left: 4px; right: 4px; border-radius: 4px 4px 0 0; }
 .nav a:hover { color: var(--crm-action); }
 .account { display: flex; align-items: center; gap: 24px; margin-left: auto; white-space: nowrap; }
-.account button { background: none; border: 0; border-left: 1px solid var(--crm-line); padding: 0 0 0 24px; min-height: 44px; cursor: pointer; color: var(--crm-muted); }
+.account button { background: none; border: 0; border-left: 1px solid var(--crm-line); --crm-control-padding-y: 2px; padding-inline: 24px 0; min-height: 44px; cursor: pointer; color: var(--crm-muted); }
+.account > span { transform: translateY(var(--crm-text-offset)); }
 .account button:hover { color: var(--crm-action); }
 .main { max-width: 1600px; margin: auto; padding: 40px; min-width: 0; }
 .skipLink { position: absolute; top: -100px; left: 20px; z-index: 10; padding: 12px; background: white; color: var(--crm-action); }
 .skipLink:focus { top: 12px; }
 @media (max-width: 1100px) { .product { display: none; } .nav { margin-left: 0; } .topbarInner { padding: 0 24px; } .main { padding: 32px 24px; } }
-@media (max-width: 640px) { .topbarInner { padding: 16px 20px 0; gap: 12px; flex-wrap: wrap; } .brand { font-size: 23px; } .account { gap: 12px; font-size: 13px; } .account button { padding-left: 12px; } .nav { order: 3; width: 100%; height: 48px; gap: 24px; } .nav a { padding: 0; } .nav a[aria-current]::after { left: 0; right: 0; } .main { padding: 28px 16px; } }
+@media (max-width: 640px) { .topbarInner { padding: 16px 20px 0; gap: 12px; flex-wrap: wrap; } .account { gap: 12px; font-size: 13px; } .account button { padding-left: 12px; } .nav { order: 3; width: 100%; height: 48px; gap: 24px; } .nav a { padding-inline: 0; } .nav a[aria-current]::after { left: 0; right: 0; } .main { padding: 28px 16px; } }
 
 /* Preserve existing administrator dashboard styles. */
 .dashboardHeader {
@@ -135,6 +134,6 @@
 @media (max-width: 1000px) {
   .topbarInner { flex-wrap: wrap; padding-top: 16px; gap: 12px; }
   .nav { order: 3; width: 100%; height: 48px; gap: 24px; }
-  .nav a { padding: 0; }
+  .nav a { padding-inline: 0; }
   .nav a[aria-current]::after { left: 0; right: 0; }
 }

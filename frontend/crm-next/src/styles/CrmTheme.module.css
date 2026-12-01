@@ -2,7 +2,244 @@
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFLight.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFMedium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Gmarket Sans"; src: url("/fonts/GmarketSansTTFBold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
-.theme { --crm-blue: #3182f6; --crm-action: #1b64da; --crm-ink: #191f28; --crm-muted: #596579; --crm-ground: #f2f4f6; --crm-line: #e5e8eb; font-family: "Gmarket Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--crm-ink); background: var(--crm-ground); color-scheme: light; font-size: 15px; line-height: 1.5; }
+.theme { --crm-text-offset: .12em; --crm-blue: #3182f6; --crm-action: #1b64da; --crm-ink: #191f28; --crm-muted: #596579; --crm-ground: #f2f4f6; --crm-line: #e5e8eb; font-family: "Gmarket Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--crm-ink); background: var(--crm-ground); color-scheme: light; font-size: 15px; line-height: 1.5; }
 .theme *, .theme *::before, .theme *::after { box-sizing: border-box; }
-.theme button, .theme input, .theme select { font: inherit; }
+:where(.theme) :where(button, input, select, textarea) { font: inherit; }
+
+/* Gmarket Sans의 글자 기준선을 보정하고 입력창·버튼 높이를 유지한다. */
+:where(.theme) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+:where(.theme) :is(button, select, input:where(:not([type="radio"], [type="checkbox"], [type="file"], [type="hidden"], [type="range"], [type="color"]))) {
+  padding-block: calc(var(--crm-control-padding-y, 2px) + var(--crm-text-offset))
+    max(0px, calc(var(--crm-control-padding-y, 2px) - var(--crm-text-offset)));
+}
+
+:where(.theme) textarea {
+  padding-block: var(--crm-control-padding-y, 10px);
+}
+
+:where(.theme) button:has(.controlText) {
+  padding-block: var(--crm-control-padding-y, 2px);
+}
+
+.controlText {
+  display: inline-block;
+  transform: translateY(var(--crm-text-offset));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: var(--crm-ink);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  display: block;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brandAccent { color: var(--crm-blue); }
+.brandLight { color: #fff; }
+.brandLight .brandAccent { color: #d8eaff; }
+
+@media (max-width: 640px) {
+  .brand { font-size: 19px; }
+  .brand img { width: 28px; height: 28px; }
+}
 .theme :focus-visible { outline: 3px solid var(--crm-action); outline-offset: 3px; }
+
+/* 관리자·상담사 페이지 헤더와 목록 페이지 이동 */
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.headerActions > span {
+  color: var(--crm-muted);
+  font-size: 12px;
+}
+
+.theme .headerActions > :is(button, a),
+.theme .pagination > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  --crm-control-padding-y: 10px;
+  padding-block: calc(10px + var(--crm-text-offset)) calc(10px - var(--crm-text-offset));
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9edf2;
+  color: var(--crm-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.theme .headerActions > :is(button, a),
+.theme .pagination > button {
+  cursor: pointer;
+}
+
+.theme .headerActions > :is(button, a):hover:not(:disabled),
+.theme .pagination > button:hover:not(:disabled) {
+  background: #dfe4eb;
+  text-decoration: none;
+}
+
+.theme .headerActions > .primaryAction {
+  background: var(--crm-action);
+  color: #fff;
+}
+
+.theme .headerActions > .primaryAction:hover:not(:disabled) {
+  background: #1454bc;
+}
+
+.theme .headerActions > button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme .pagination > button {
+  min-width: 40px;
+  padding-block: calc(8px + var(--crm-text-offset)) calc(8px - var(--crm-text-offset));
+  padding-inline: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme .pagination > button:disabled {
+  background: #f2f4f6;
+  color: #929ba8;
+  opacity: 1;
+  cursor: default;
+}
+
+.theme .pagination > button[aria-current="page"],
+.theme .pagination > button[aria-current="page"]:hover:not(:disabled) {
+  background: #edf4ff;
+  color: var(--crm-action);
+}
+
+.pageGap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  color: var(--crm-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerActions > span {
+    flex-basis: 100%;
+    text-align: right;
+  }
+
+  .pagination {
+    gap: 6px;
+  }
+
+  .theme .pagination > button {
+    min-width: 36px;
+    padding-inline: 8px;
+  }
+}
+
+/* 관리 화면의 페이지 제목, 섹션 제목, 검색 필드 제목 */
+.theme .workspace :is(h1, h2, h3, h4, h5, h6, th),
+.theme .workspace .filterTitle {
+  font-weight: 500;
+}
+
+.sectionIcon::before {
+  content: "";
+  display: inline-block;
+  width: .95em;
+  height: .95em;
+  margin-inline-end: .45em;
+  vertical-align: -.04em;
+  background-color: var(--crm-action);
+  mask: var(--heading-icon) center / contain no-repeat;
+}
+
+.iconUser { --heading-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'8'%20r%3D'3.5'%2F%3E%3Cpath%20d%3D'M5%2021v-2a7%207%200%200%201%2014%200v2'%2F%3E%3C%2Fsvg%3E"); }
+.iconUsers { --heading-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'9'%20cy%3D'8'%20r%3D'3'%2F%3E%3Cpath%20d%3D'M3%2020v-2a6%206%200%200%201%2012%200v2M16%205a3%203%200%200%201%200%206M17%2014a5%205%200%200%201%204%205v1'%2F%3E%3C%2Fsvg%3E"); }
+.iconCalendar { --heading-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'3'%20y%3D'5'%20width%3D'18'%20height%3D'16'%20rx%3D'3'%2F%3E%3Cpath%20d%3D'M7%203v4M17%203v4M3%2010h18M8%2015h2M14%2015h2'%2F%3E%3C%2Fsvg%3E"); }
+.iconHistory { --heading-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M12%207v5l3%202'%2F%3E%3C%2Fsvg%3E"); }
+.iconChart { --heading-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M4%2020h16M6%2016v-5M12%2016V6M18%2016v-8'%2F%3E%3C%2Fsvg%3E"); }
+.iconSearch { --heading-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'10.5'%20cy%3D'10.5'%20r%3D'6.5'%2F%3E%3Cpath%20d%3D'm16%2016%204%204'%2F%3E%3C%2Fsvg%3E"); }
+
+/* 상담사 고객 목록과 최근 상담 고객의 상담 기록 이동 버튼 */
+.theme .recordLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: calc(8px + var(--crm-text-offset)) 14px calc(8px - var(--crm-text-offset));
+  border-radius: 8px;
+  background: var(--crm-action);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.theme .recordLink:hover {
+  background: #1454bc;
+  color: #fff;
+  text-decoration: none;
+}

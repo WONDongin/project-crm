@@ -12,6 +12,7 @@ import type { CustomerDetail as CustomerDetailData } from "@/types/customerDetai
 import CustomerProfileForm from "./CustomerProfileForm";
 import CustomerHistory from "./CustomerHistory";
 import styles from "./CustomerDetail.module.css";
+import theme from "@/styles/CrmTheme.module.css";
 
 type DetailState =
   | { status: "loading" }
@@ -77,18 +78,25 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
   return (
     <div className={styles.detail}>
       <Link href="/consultant/customers" className={styles.backLink}>
-        고객 목록으로
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12H5m6-6-6 6 6 6" /></svg> <span className={theme.controlText}>고객 목록으로</span>
       </Link>
       <header className={styles.header}>
-        <div>
-          <h1>{customer ? `${customer.name} 고객` : "고객 상세"}</h1>
-          <p>고객 기본 정보와 상담 신청·이력</p>
-        </div>
-        {customer && (
-          <span className={styles.status}>
-            {codeName("CUSTOMER_STATUS", customer.status)}
+        <div className={styles.identity}>
+          <span className={styles.avatar} aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+            </svg>
           </span>
-        )}
+          <div>
+            <div className={styles.nameRow}>
+              <h1>{customer ? `${customer.name} 고객` : "고객 상세"}</h1>
+              {customer && <span className={styles.status}>{codeName("CUSTOMER_STATUS", customer.status)}</span>}
+            </div>
+            <p>고객 기본 정보와 상담 신청·이력</p>
+          </div>
+        </div>
+        {customer && <a className={styles.historyLink} href="#consultation-history"><span className={theme.controlText}>상담 기록 보기</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v15m-6-6 6 6 6-6" /></svg></a>}
       </header>
 
       {!validId ? (
@@ -110,8 +118,8 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
           {state.status === "loading" && (
             <p role="status" className={styles.loading}>고객 정보를 불러오는 중입니다.</p>
           )}
-          <section className={styles.section} aria-labelledby="customer-information">
-            <h2 id="customer-information">기본 정보</h2>
+          <section className={`${styles.section} ${styles.profileSection}`} aria-labelledby="customer-information">
+            <h2 id="customer-information" className={`${theme.sectionIcon} ${theme.iconUser}`}>기본 정보</h2>
             <dl className={styles.fields}>
               {[
                 ["연락처", customer?.phone],
@@ -136,8 +144,8 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
               onSaved={() => setAttempt(value => value + 1)} />}
           </section>
 
-          <section className={styles.section} aria-labelledby="application-information">
-            <h2 id="application-information">최근 상담 신청</h2>
+          <section className={`${styles.section} ${styles.applicationSection}`} aria-labelledby="application-information">
+            <h2 id="application-information" className={`${theme.sectionIcon} ${theme.iconCalendar}`}>최근 상담 신청</h2>
             {state.status === "loading" ? (
               <div className={styles.applicationLoading} aria-hidden="true">
                 <span className={styles.skeleton} />
@@ -155,8 +163,10 @@ export default function CustomerDetail({ customerId }: { customerId: string }) {
                     <dd>{codeName("CONSULT_TIME", application.preferredTime)}</dd>
                   </div>
                 </dl>
-                <h3 className={styles.contentTitle}>신청 내용</h3>
-                <p className={styles.content}>{application.content || "입력된 신청 내용이 없습니다."}</p>
+                <div className={styles.applicationNote}>
+                  <h3 className={styles.contentTitle}>신청 내용</h3>
+                  <p className={styles.content}>{application.content || "입력된 신청 내용이 없습니다."}</p>
+                </div>
               </>
             ) : (
               <p className={styles.empty}>등록된 상담 신청 정보가 없습니다.</p>
