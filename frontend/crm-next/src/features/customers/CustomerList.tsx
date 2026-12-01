@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useFeedback } from "@/components/common/FeedbackProvider";
 import { isAxiosError, isCancel } from "axios";
 import { getCustomers, getAssignableCounselors, assignCustomerCounselor, unassignCustomerCounselor, bulkAssignCustomerCounselor } from "@/lib/api/admin.api";
 import { getConscustomers, updateConsCustomer } from "@/lib/api/consultant.api";
@@ -37,7 +38,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
   const [busy, setBusy] = useState<number | "bulk" | null>(null);
   const running = useRef(false);
   const [releaseId, setReleaseId] = useState<number | null>(null);
-  const [notice, setNotice] = useState<{ error: boolean; text: string } | null>(null);
+  const showFeedback = useFeedback();
   const [selected, setSelected] = useState<number[]>([]);
   const [bulkCounselor, setBulkCounselor] = useState("");
   const eligibleIds = data.content.filter(row => row.counselorId === null).map(row => row.customerId);
@@ -75,7 +76,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
     if (Object.keys(drafts).length && !window.confirm("저장하지 않은 변경사항이 사라집니다. 계속할까요?")) return;
     if (resetFilters) setFilters(next);
     setSelected([]); setBulkCounselor("");
-    setDrafts({}); setReleaseId(null); setNotice(null); setError(""); setLoading(true); setQuery(next);
+    setDrafts({}); setReleaseId(null); setError(""); setLoading(true); setQuery(next);
     // 같은 조건으로도 다시 검색할 수 있도록 갱신한다.
     setReload(value => value + 1);
   }
@@ -96,7 +97,7 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
     if (running.current || loading) return;
     const draft = drafts[row.customerId];
     if (!release && !draft) return;
-    running.current = true; setBusy(row.customerId); setNotice(null);
+    running.current = true; setBusy(row.customerId);
     try {
       const response = admin ? release ? await unassignCustomerCounselor(row.customerId)
         : await assignCustomerCounselor(row.customerId, Number(draft!.counselorId))
@@ -104,10 +105,10 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
       if (!response.success) throw new Error("저장 실패");
       setDrafts(previous => { const next = { ...previous }; delete next[row.customerId]; return next; });
       setSelected([]); setBulkCounselor("");
-      setReleaseId(null); setNotice({ error: false, text: release ? "담당자 배정을 해제했습니다. 고객 상태와 상담 기록은 유지합니다." : "변경사항이 저장되었습니다." });
+      setReleaseId(null); showFeedback("success", release ? "담당자 배정을 해제했습니다. 고객 상태와 상담 기록은 유지합니다." : "변경사항이 저장되었습니다.");
       setLoading(true); setReload(value => value + 1);
     } catch (cause) {
-      setNotice({ error: true, text: errorMessage(cause) });
+      showFeedback("error", errorMessage(cause));
       if (isAxiosError(cause) && [403, 404].includes(cause.response?.status || 0)) {
         setDrafts(previous => { const next = { ...previous }; delete next[row.customerId]; return next; });
         setReleaseId(null); setLoading(true); setReload(value => value + 1);
@@ -123,20 +124,20 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
   async function bulkAssign() {
     if (!admin || running.current || loading || !selected.length || !bulkCounselor) return;
     if (Object.keys(drafts).length) {
-      setNotice({ error: true, text: "단건 변경사항을 저장하거나 초기화한 후 일괄 배정해 주세요." });
+      showFeedback("error", "단건 변경사항을 저장하거나 초기화한 후 일괄 배정해 주세요.");
       return;
     }
     if (!window.confirm(`선택한 고객 ${selected.length}명을 일괄 배정할까요?`)) return;
     running.current = true;
-    setBusy("bulk"); setNotice(null);
+    setBusy("bulk");
     try {
       const response = await bulkAssignCustomerCounselor(selected, Number(bulkCounselor));
       if (!response.success) throw new Error("일괄 배정 실패");
-      setNotice({ error: false, text: `${response.data}명의 담당 상담사를 배정했습니다.` });
+      showFeedback("success", `${response.data}명의 담당 상담사를 배정했습니다.`);
       setSelected([]); setBulkCounselor("");
       setLoading(true); setReload(value => value + 1);
     } catch (cause) {
-      setNotice({ error: true, text: errorMessage(cause) });
+      showFeedback("error", errorMessage(cause));
       if (isAxiosError(cause) && [400, 403, 404, 409].includes(cause.response?.status || 0)) {
         setSelected([]); setBulkCounselor("");
         setLoading(true); setReload(value => value + 1);
@@ -161,7 +162,6 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
         <div className={styles.actions}><button className={styles.primary} type="submit">검색</button><button type="button" onClick={() => changeQuery({ ...initial, status: "", counselor: "" }, true)}>초기화</button></div>
       </fieldset>
     </form>
-    {notice && <p className={styles.notice} role={notice.error ? "alert" : "status"}>{notice.text}</p>}
     {Object.keys(drafts).length > 0 && <p className={styles.muted}>저장하지 않은 변경사항이 있습니다.</p>}
     {loading ? <p role="status">고객 목록을 불러오는 중입니다.</p> : error ? <div role="alert" className={styles.notice}><p>{error}</p><button type="button" onClick={() => { setError(""); setLoading(true); setReload(value => value + 1); }}>다시 조회</button></div>
       : <><p className={styles.summary}>전체 {data.totalElements}명{data.totalPages > 0 && ` · ${data.number + 1} / ${data.totalPages} 페이지`} · 페이지당 10명</p>
