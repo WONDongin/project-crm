@@ -3,8 +3,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useFeedback } from "@/components/common/FeedbackProvider";
 import { isAxiosError, isCancel } from "axios";
-import { getCustomers, getAssignableCounselors, assignCustomerCounselor, unassignCustomerCounselor } from "@/lib/api/admin.api";
+import { getCustomers, getAssignableCounselors, assignCustomerCounselor, unassignCustomerCounselor, bulkAssignCustomerCounselor } from "@/lib/api/admin.api";
 import { getConscustomers, updateConsCustomer } from "@/lib/api/consultant.api";
 import useCodeStore from "@/stores/codeStore";
 import { getCodeName } from "@/utils/codeUtil";
@@ -34,10 +35,14 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
   const [drafts, setDrafts] = useState<Record<number, Draft>>({});
-  const [busy, setBusy] = useState<number | null>(null);
+  const [busy, setBusy] = useState<number | "bulk" | null>(null);
   const running = useRef(false);
   const [releaseId, setReleaseId] = useState<number | null>(null);
-  const [notice, setNotice] = useState<{ error: boolean; text: string } | null>(null);
+  const showFeedback = useFeedback();
+  const [selected, setSelected] = useState<number[]>([]);
+  const [bulkCounselor, setBulkCounselor] = useState("");
+  const eligibleIds = data.content.filter(row => row.counselorId === null).map(row => row.customerId);
+  const allSelected = eligibleIds.length > 0 && eligibleIds.every(id => selected.includes(id));
   const { codes, hydrated } = useCodeStore();
   // 공통 코드 표시명 조회
   const name = (group: string, value: string | null) => value ? getCodeName(codes, group, value) || value : "-";
@@ -70,7 +75,8 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
     if (running.current) return;
     if (Object.keys(drafts).length && !window.confirm("저장하지 않은 변경사항이 사라집니다. 계속할까요?")) return;
     if (resetFilters) setFilters(next);
-    setDrafts({}); setReleaseId(null); setNotice(null); setError(""); setLoading(true); setQuery(next);
+    setSelected([]); setBulkCounselor("");
+    setDrafts({}); setReleaseId(null); setError(""); setLoading(true); setQuery(next);
     // 같은 조건으로도 다시 검색할 수 있도록 갱신한다.
     setReload(value => value + 1);
   }
@@ -88,26 +94,59 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
   }
   // 고객 정보 및 배정 변경 저장
   async function save(row: CustomerEntry, release = false) {
-    if (running.current) return;
+    if (running.current || loading) return;
     const draft = drafts[row.customerId];
     if (!release && !draft) return;
-    running.current = true; setBusy(row.customerId); setNotice(null);
+    running.current = true; setBusy(row.customerId);
     try {
       const response = admin ? release ? await unassignCustomerCounselor(row.customerId)
         : await assignCustomerCounselor(row.customerId, Number(draft!.counselorId))
         : await updateConsCustomer(row.customerId, draft!);
       if (!response.success) throw new Error("저장 실패");
       setDrafts(previous => { const next = { ...previous }; delete next[row.customerId]; return next; });
-      setReleaseId(null); setNotice({ error: false, text: release ? "담당자 배정을 해제했습니다. 고객 상태와 상담 기록은 유지합니다." : "변경사항이 저장되었습니다." });
+      setSelected([]); setBulkCounselor("");
+      setReleaseId(null); showFeedback("success", release ? "담당자 배정을 해제했습니다. 고객 상태와 상담 기록은 유지합니다." : "변경사항이 저장되었습니다.");
       setLoading(true); setReload(value => value + 1);
     } catch (cause) {
-      setNotice({ error: true, text: errorMessage(cause) });
+      showFeedback("error", errorMessage(cause));
       if (isAxiosError(cause) && [403, 404].includes(cause.response?.status || 0)) {
         setDrafts(previous => { const next = { ...previous }; delete next[row.customerId]; return next; });
         setReleaseId(null); setLoading(true); setReload(value => value + 1);
       }
     } finally { running.current = false; setBusy(null); }
   }
+  // 현재 페이지의 미배정 고객만 선택 및 전체 선택
+  function toggleCustomer(id: number) {
+    setSelected(previous => previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]);
+  }
+
+  // 선택 고객 일괄 배정 및 충돌 시 최신 목록 재조회
+  async function bulkAssign() {
+    if (!admin || running.current || loading || !selected.length || !bulkCounselor) return;
+    if (Object.keys(drafts).length) {
+      showFeedback("error", "단건 변경사항을 저장하거나 초기화한 후 일괄 배정해 주세요.");
+      return;
+    }
+    if (!window.confirm(`선택한 고객 ${selected.length}명을 일괄 배정할까요?`)) return;
+    running.current = true;
+    setBusy("bulk");
+    try {
+      const response = await bulkAssignCustomerCounselor(selected, Number(bulkCounselor));
+      if (!response.success) throw new Error("일괄 배정 실패");
+      showFeedback("success", `${response.data}명의 담당 상담사를 배정했습니다.`);
+      setSelected([]); setBulkCounselor("");
+      setLoading(true); setReload(value => value + 1);
+    } catch (cause) {
+      showFeedback("error", errorMessage(cause));
+      if (isAxiosError(cause) && [400, 403, 404, 409].includes(cause.response?.status || 0)) {
+        setSelected([]); setBulkCounselor("");
+        setLoading(true); setReload(value => value + 1);
+      }
+    } finally {
+      running.current = false; setBusy(null);
+    }
+  }
+
   return <section className={styles.page} aria-busy={loading}>
     <header className={styles.header}><div><h1>고객 관리</h1><p>{admin ? "전체 고객을 조회하고 담당 상담사를 배정합니다." : "본인 담당 고객을 검색하고 상태와 상담 기록을 관리합니다."}</p></div>
     </header>
@@ -123,12 +162,30 @@ export default function CustomerList({ admin, initialStatus = "", initialCounsel
         <div className={styles.actions}><button className={styles.primary} type="submit">검색</button><button type="button" onClick={() => changeQuery({ ...initial, status: "", counselor: "" }, true)}>초기화</button></div>
       </fieldset>
     </form>
-    {notice && <p className={styles.notice} role={notice.error ? "alert" : "status"}>{notice.text}</p>}
     {Object.keys(drafts).length > 0 && <p className={styles.muted}>저장하지 않은 변경사항이 있습니다.</p>}
     {loading ? <p role="status">고객 목록을 불러오는 중입니다.</p> : error ? <div role="alert" className={styles.notice}><p>{error}</p><button type="button" onClick={() => { setError(""); setLoading(true); setReload(value => value + 1); }}>다시 조회</button></div>
       : <><p className={styles.summary}>전체 {data.totalElements}명{data.totalPages > 0 && ` · ${data.number + 1} / ${data.totalPages} 페이지`} · 페이지당 10명</p>
-        <div className={styles.scroll} role="region" aria-label="고객 목록 표" tabIndex={0}><table className={styles.table}><thead><tr><th>고객명</th><th>연락처</th><th>관심 과정</th><th>상태</th>{!admin && <th>태그</th>}<th>{admin ? "현재 담당자" : "최근 상담일"}</th>{admin && <th>담당자 선택</th>}<th>관리</th></tr></thead>
-          <tbody>{data.content.length === 0 ? <tr><td colSpan={7} className={styles.empty}>조건에 맞는 고객이 없습니다.</td></tr> : data.content.map(row => <tr key={row.customerId}>
+        {admin && <div className={adminStyles.bulkToolbar} role="group" aria-label="고객 일괄 배정">
+          <span><strong>{selected.length}명</strong> 선택</span>
+          <select aria-label="일괄 배정 상담사" value={bulkCounselor}
+            disabled={busy !== null || !selected.length || !counselors.length}
+            onChange={event => setBulkCounselor(event.target.value)}>
+            <option value="">담당 상담사 선택</option>
+            {counselors.map(staff => <option key={staff.userId} value={staff.userId}>{staff.name} ({staff.email})</option>)}
+          </select>
+          <button type="button" className={styles.primary}
+            disabled={busy !== null || !selected.length || !bulkCounselor}
+            onClick={() => void bulkAssign()}>{busy === "bulk" ? "배정 중…" : "일괄 배정"}</button>
+        </div>}
+        <div className={styles.scroll} role="region" aria-label="고객 목록 표" tabIndex={0}><table className={styles.table}><thead><tr>{admin && <th className={adminStyles.selectionCell}><input type="checkbox"
+          aria-label="현재 페이지 미배정 고객 전체 선택" checked={allSelected}
+          disabled={busy !== null || !eligibleIds.length}
+          onChange={() => setSelected(allSelected ? [] : eligibleIds)} /></th>}<th>고객명</th><th>연락처</th><th>관심 과정</th><th>상태</th>{!admin && <th>태그</th>}<th>{admin ? "현재 담당자" : "최근 상담일"}</th>{admin && <th>담당자 선택</th>}<th>관리</th></tr></thead>
+          <tbody>{data.content.length === 0 ? <tr><td colSpan={admin ? 8 : 7} className={styles.empty}>조건에 맞는 고객이 없습니다.</td></tr> : data.content.map(row => <tr key={row.customerId}>
+            {admin && <td className={adminStyles.selectionCell}><input type="checkbox"
+              aria-label={`${row.name} 일괄 배정 선택`} checked={selected.includes(row.customerId)}
+              disabled={busy !== null || row.counselorId !== null}
+              onChange={() => toggleCustomer(row.customerId)} /></td>}
             <td><strong>{row.name}</strong></td><td>{row.phone}</td><td>{name("INTEREST_COURSE", row.interestCourse)}</td>
             <td>{admin ? name("CUSTOMER_STATUS", row.status) : <select aria-label={`${row.name} 상태`} disabled={!hydrated || busy !== null} value={drafts[row.customerId]?.status ?? row.status} onChange={event => field(row,"status",event.target.value)}>
               {!options("CUSTOMER_STATUS").some(code => code.code === row.status) && <option disabled value={row.status}>{row.status}</option>}{options("CUSTOMER_STATUS").map(code => <option key={code.code} value={code.code}>{code.name}</option>)}</select>}</td>

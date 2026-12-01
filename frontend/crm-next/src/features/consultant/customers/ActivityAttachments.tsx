@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useFeedback } from "@/components/common/FeedbackProvider";
 import { isAxiosError } from "axios";
 import { getConsAttachments, uploadConsAttachment, downloadConsAttachment, deleteConsAttachment } from "@/lib/api/consultant.api";
 import styles from "./CustomerDetail.module.css";
@@ -23,7 +24,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
   const [deleting, setDeleting] = useState<number | null>(null);
   const [selected, setSelected] = useState<File | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const [message, setMessage] = useState("");
+  const showFeedback = useFeedback();
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
@@ -45,7 +46,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
   // 첨부파일 작업 및 결과 처리
   async function action(operation: () => Promise<void>) {
     if (running.current) return;
-    running.current = true; setBusy(true); setError(""); setMessage("");
+    running.current = true; setBusy(true); setError("");
     try { await operation(); }
     catch (cause) {
       const status = isAxiosError(cause) ? cause.response?.status : undefined;
@@ -69,7 +70,6 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
       <p className={styles.contentTitle}>PNG·JPG·GIF·WEBP·PDF·TXT·DOCX·XLSX·PPTX · 파일당 10MB · 기록당 최대 10개</p>
       {(error || loadError) && <div role="alert"><p>{error || loadError}</p><button type="button" disabled={busy}
         onClick={() => { setError(""); setLoadError(""); setFiles(null); setAttempt(v => v + 1); }}>다시 조회</button></div>}
-      {message && <p role="status">{message}</p>}
       {files === null ? (!(error || loadError) && <p role="status">첨부파일을 불러오는 중입니다.</p>) : files.length === 0 ? <p>첨부파일이 없습니다.</p> :
         <ul className={styles.attachmentList}>{files.map(file => <li key={file.fileId}>
           <span className={styles.fileName}>{file.originalName} <small>({(file.sizeBytes / 1024).toFixed(1)} KB)</small></span>
@@ -84,7 +84,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
               <span>삭제할까요?</span><button type="button" disabled={busy} onClick={() => action(async () => {
                 const response = await deleteConsAttachment(customerId, activityId, file.fileId);
                 if (!response.success) throw new Error("삭제 실패");
-                setDeleting(null); setMessage("첨부파일이 삭제되었습니다."); setAttempt(v => v + 1);
+                setDeleting(null); showFeedback("success", "첨부파일이 삭제되었습니다."); setAttempt(v => v + 1);
               })}>삭제 확인</button><button type="button" disabled={busy} onClick={() => setDeleting(null)}>취소</button>
             </> : <button type="button" disabled={busy} aria-label={`${file.originalName} 삭제`} onClick={() => setDeleting(file.fileId)}>삭제</button>)}
           </div>
@@ -96,7 +96,7 @@ export default function ActivityAttachments({ customerId, activityId, editable, 
           const response = await uploadConsAttachment(customerId, activityId, selected);
           if (!response.success) throw new Error("업로드 실패");
           setSelected(null); if (input.current) input.current.value = "";
-          setMessage("첨부파일이 등록되었습니다."); setAttempt(v => v + 1);
+          showFeedback("success", "첨부파일이 등록되었습니다."); setAttempt(v => v + 1);
         });
       }}>
         <label className={styles.uploadLabel}>첨부할 파일<input aria-label="첨부할 파일" ref={input} type="file" accept={accept}

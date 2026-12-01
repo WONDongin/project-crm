@@ -19,6 +19,7 @@ import com.project.crm.common.response.ApiResponse;
 import com.project.crm.domain.customer.AdminCustomerAssignmentService;
 import com.project.crm.domain.customer.CustomerBrowseService;
 import com.project.crm.domain.customer.dto.AssignCounselorRequestDto;
+import com.project.crm.domain.customer.dto.BulkAssignCounselorRequestDto;
 import com.project.crm.domain.customer.dto.CustomerPageResponseDto;
 import com.project.crm.domain.user.dto.UserResponseDto;
 
@@ -67,6 +68,16 @@ public class AdminCustomerController {
                 null,
                 "담당 상담사가 저장되었습니다."
         );
+    }
+
+    // 선택한 미배정 고객을 한 상담사에게 일괄 배정
+    @PatchMapping("/bulk/counselor")
+    public ApiResponse<Integer> bulkAssign(
+            @Valid @RequestBody BulkAssignCounselorRequestDto request, Authentication authentication
+    ) {
+        int count = assignmentService.bulkAssignCounselor(
+                request.customerIds(), request.counselorId(), authentication.getName());
+        return ApiResponse.success(count, "담당 상담사 일괄 배정이 완료되었습니다.");
     }
 
     // 고객 담당 상담사 배정 해제

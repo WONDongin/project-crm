@@ -1,18 +1,17 @@
 /* 공통 안내 및 확인 팝업 스타일 */
-.backdrop {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
+.dialog::backdrop {
   background: rgba(15, 15, 15, 0.38);
   animation: fadeIn 160ms ease-out;
 }
 
 .dialog {
-  position: relative;
-  width: min(100%, 420px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(calc(100% - 48px), 420px);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  color: #191f28;
   padding: 58px 32px 28px;
   border: 1px solid #ededed;
   border-radius: 24px;
@@ -71,7 +70,7 @@
 }
 
 .successIcon {
-  background: #111;
+  background: #1b64da;
   color: #fff;
 }
 
@@ -111,9 +110,9 @@
   justify-content: center;
   width: 100%;
   min-height: 48px;
-  border: 1px solid #111;
+  border: 1px solid #1b64da;
   border-radius: 10px;
-  background: #111;
+  background: #1b64da;
   color: #fff;
   font-size: 15px;
   font-weight: 650;
@@ -124,8 +123,8 @@
 }
 
 .confirmButton:hover {
-  background: #fff;
-  color: #111;
+  background: #1454bc;
+  color: #fff;
 }
 
 @keyframes fadeIn {
@@ -151,11 +150,9 @@
 }
 
 @media (max-width: 480px) {
-  .backdrop {
-    padding: 18px;
-  }
-
   .dialog {
+    width: calc(100% - 36px);
+    max-height: calc(100dvh - 36px);
     padding: 54px 22px 22px;
     border-radius: 20px;
   }
@@ -171,7 +168,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop,
+  .dialog::backdrop,
   .dialog {
     animation: none;
   }

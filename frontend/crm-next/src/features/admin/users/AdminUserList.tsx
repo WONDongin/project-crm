@@ -7,6 +7,7 @@ import { getUsers } from "@/lib/api/admin.api";
 import useCodeStore from "@/stores/codeStore";
 import { getCodeName } from "@/utils/codeUtil";
 import UserEditModal from "./UserEditModal";
+import { useFeedback } from "@/components/common/FeedbackProvider";
 import type { Account, AccountPage, AccountQuery } from "./types";
 import styles from "./Users.module.css";
 import theme from "@/styles/CrmTheme.module.css";
@@ -40,7 +41,7 @@ export default function AdminUserList({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const [message, setMessage] = useState("");
+  const showFeedback = useFeedback();
 
   const [dialog, setDialog] = useState<{
     mode: "create" | "edit" | "password";
@@ -94,7 +95,6 @@ export default function AdminUserList({
 
   // 검색 및 페이징 조건 변경
   function changeQuery(next: AccountQuery) {
-    setMessage("");
     setError("");
     setLoading(true);
     setQuery(next);
@@ -263,12 +263,6 @@ export default function AdminUserList({
           </fieldset>
         </form>
 
-        {message && (
-          <p role="status" className={styles.notice}>
-            {message}
-          </p>
-        )}
-
         {error ? (
           <div role="alert" className={styles.notice}>
             <p>{error}</p>
@@ -434,7 +428,7 @@ export default function AdminUserList({
             const created = dialog.mode === "create";
 
             setDialog(null);
-            setMessage(text);
+            showFeedback("success", text);
 
             if (created) {
               setQuery((previous) => ({

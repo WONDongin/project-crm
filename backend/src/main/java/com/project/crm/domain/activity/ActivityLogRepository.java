@@ -36,6 +36,10 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
             String activityResult
     );
 
+    // 선택 고객의 미배정 신청 접수 기록을 한 번에 조회
+    List<ActivityLog> findByCustomer_CustomerIdInAndCreatedByAndActivityResultAndCounselorIsNull(
+            List<Long> customerIds, String createdBy, String activityResult);
+
     // 담당 상담사가 없는 신청 접수 기록 조회
     List<ActivityLog> findByCustomer_CustomerIdAndCreatedByAndActivityResultAndCounselorIsNull(
             Long customerId,
