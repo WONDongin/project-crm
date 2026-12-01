@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import LogoutButton from "@/components/auth/LogoutButton";
 import NotificationMenu from "@/components/common/NotificationMenu";
+import FeedbackProvider from "@/components/common/FeedbackProvider";
 import { getCurrentUser } from "@/lib/server/auth";
 
 import CodeInitializer from "@/components/common/CodeInitializer";
@@ -42,7 +43,10 @@ export default async function layout({
         </div>
       </header>
 
-      <main id="main-content" className={`${styles.main} ${theme.workspace}`}>{children}</main>
+      {/* 고객 및 계정 작업 결과 공통 팝업 */}
+      <FeedbackProvider>
+        <main id="main-content" className={`${styles.main} ${theme.workspace}`}>{children}</main>
+      </FeedbackProvider>
     </div>
   );
 }

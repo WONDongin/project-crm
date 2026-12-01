@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { useFeedback } from "@/components/common/FeedbackProvider";
 import { isAxiosError } from "axios";
 import { updateConsCustomerProfile } from "@/lib/api/consultant.api";
 import type { CustomerDetail } from "@/types/customerDetail";
@@ -20,7 +21,7 @@ export default function CustomerProfileForm({ customer, onSaved, onRestricted }:
   const [saving, setSaving] = useState(false);
   const busy = useRef(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const showFeedback = useFeedback();
   // 고객 정보 수정 요청
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy.current) return;
@@ -31,7 +32,7 @@ export default function CustomerProfileForm({ customer, onSaved, onRestricted }:
     try {
       const response = await updateConsCustomerProfile(customer.customerId, draft);
       if (!response.success) throw new Error("저장 실패");
-      setOpen(false); setMessage("고객 정보가 수정되었습니다."); onSaved();
+      setOpen(false); showFeedback("success", "고객 정보가 수정되었습니다."); onSaved();
     } catch (cause) {
       const status = isAxiosError(cause) ? cause.response?.status : undefined;
       if (status === 403 || status === 404) { onRestricted(); return; }
@@ -41,9 +42,8 @@ export default function CustomerProfileForm({ customer, onSaved, onRestricted }:
     } finally { busy.current = false; setSaving(false); }
   }
   return <div className={styles.composer}>
-    {message && <p role="status">{message}</p>}
     {!open ? <button type="button" className={styles.retryButton} onClick={() => {
-      setDraft(initial); setMessage(""); setError(""); setOpen(true);
+      setDraft(initial); setError(""); setOpen(true);
     }}>고객 정보 수정</button> : <form aria-label="고객 기본 정보 수정" onSubmit={submit}>
       <h3>고객 기본 정보 수정</h3>
       <fieldset className={styles.formFields} disabled={saving}>

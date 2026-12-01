@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { useFeedback } from "@/components/common/FeedbackProvider";
 import { isAxiosError } from "axios";
 import { createConsCustomerActivity, updateConsCustomerActivity } from "@/lib/api/consultant.api";
 import type { ActivityLogEntry } from "@/types/activityLog";
@@ -20,7 +21,7 @@ export default function CreateActivityForm({ customerId, onCreated, onRestricted
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const busy = useRef(false);
-  const [message, setMessage] = useState("");
+  const showFeedback = useFeedback();
   const [error, setError] = useState("");
   const initial = { consultType: record?.consultType || "", activityResult: record?.activityResult || "",
     content: record?.content || "", nextAction: record?.nextAction || "" };
@@ -33,14 +34,14 @@ export default function CreateActivityForm({ customerId, onCreated, onRestricted
     event.preventDefault();
     if (busy.current) return;
     if (!draft.content.trim()) { setError("상담 내용을 입력해 주세요."); return; }
-    busy.current = true; setSaving(true); setError(""); setMessage("");
+    busy.current = true; setSaving(true); setError("");
     try {
       const response = record
         ? await updateConsCustomerActivity(customerId, record.activityId, draft)
         : await createConsCustomerActivity(customerId, draft);
       if (!response.success) throw new Error("등록 실패");
       setDraft({ consultType: "", activityResult: "", content: "", nextAction: "" });
-      setOpen(false); setMessage(record ? "상담 기록이 수정되었습니다." : "상담 기록이 등록되었습니다.");
+      setOpen(false); showFeedback("success", record ? "상담 기록이 수정되었습니다." : "상담 기록이 등록되었습니다.");
       onCreated();
     } catch (cause) {
       const status = isAxiosError(cause) ? cause.response?.status : undefined;
@@ -51,9 +52,8 @@ export default function CreateActivityForm({ customerId, onCreated, onRestricted
   }
 
   return <div className={record ? styles.composer : `${styles.composer} ${styles.addComposer}`}>
-    {message && <p role="status">{message}</p>}
     {!open ? <button className={record ? styles.editButton : styles.retryButton} type="button" onClick={() => {
-      setDraft(initial); setOpen(true); setMessage("");
+      setDraft(initial); setOpen(true);
     }}>{record ? "수정" : <><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg><span className={theme.controlText}>상담 추가</span></>}</button> : <form onSubmit={submit} aria-label={record ? "상담 기록 수정" : "상담 기록 등록"}>
       <h3>{record ? "상담 기록 수정" : "상담 기록 등록"}</h3>
       <fieldset disabled={saving} className={styles.formFields}>
