@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 
 import LogoutButton from "@/components/auth/LogoutButton";
+import NotificationMenu from "@/components/common/NotificationMenu";
 import { getCurrentUser } from "@/lib/server/auth";
 
 import CodeInitializer from "@/components/common/CodeInitializer";
@@ -32,7 +33,12 @@ export default async function layout({
           <CrmBrand href="/admin/dashboard" label="DIHS CRM 관리자 메인" />
           <span className={styles.product}>관리자</span>
           <AdminNav />
-          <div className={styles.account}><span>{user.name} · 관리자</span><LogoutButton /></div>
+          <div className={styles.account}>
+            <span>{user.name} · 관리자</span>
+            <LogoutButton />
+            {/* 사용자별 공통 알림 메뉴 */}
+            <NotificationMenu role="admin" />
+          </div>
         </div>
       </header>
 
