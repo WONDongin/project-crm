@@ -3,7 +3,7 @@
 .applyPage { max-width: 1360px; margin: auto; padding: 72px 24px 48px; }
 .applyCard { width: 100%; background: #fff; border-radius: 16px; padding: 40px 48px; }
 .logoBox { margin-bottom: 30px; }
-.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 700; letter-spacing: -1px; color: var(--crm-ink); text-decoration: none; margin-bottom: 16px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; font-weight: 500; letter-spacing: -1px; color: var(--crm-ink); text-decoration: none; margin-bottom: 16px; }
 .brand span { color: var(--crm-blue); margin-left: 3px; }
 .title { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.035em; color: var(--crm-ink); }
 .desc { margin: 12px 0 0; color: var(--crm-muted); font-size: 15px; line-height: 1.8; }
@@ -46,7 +46,7 @@
 }
 .inputGroup { display: flex; flex-direction: column; min-width: 0; gap: 8px; }
 .inputGroup label { font-size: 14px; font-weight: 500; color: var(--crm-ink); }
-.input, .select, .textarea { width: 100%; min-width: 0; min-height: 48px; padding: 12px; border: 1px solid #c7cdd4; border-radius: 8px; background: #fff; color: var(--crm-ink); font: inherit; font-size: 15px; }
+.input, .select, .textarea { width: 100%; min-width: 0; min-height: 48px; --crm-control-padding-y: 12px; padding-inline: 12px; border: 1px solid #c7cdd4; border-radius: 8px; background: #fff; color: var(--crm-ink); font: inherit; font-size: 15px; }
 .input::placeholder, .textarea::placeholder { color: #697586; }
 .input:hover, .select:hover, .textarea:hover { border-color: #9ca6b3; }
 .input:focus, .select:focus, .textarea:focus { border-color: var(--crm-action); }
@@ -67,7 +67,7 @@
 .completeIcon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%; background: #edf4ff; color: var(--crm-action); font-size: 30px; }
 .completeTitle { margin: 0 0 16px; font-size: 26px; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
 .completeDescription { margin: 0 0 32px; line-height: 1.8; color: var(--crm-muted); }
-.completeButton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 8px; background: var(--crm-action); color: #fff; text-decoration: none; font-size: 14px; }
+.completeButton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: calc(12px + var(--crm-text-offset)) 20px calc(12px - var(--crm-text-offset)); border-radius: 8px; background: var(--crm-action); color: #fff; text-decoration: none; font-size: 14px; }
 .completeButton:hover { background: #1454bc; }
 @media (max-width: 960px) {
   .form {

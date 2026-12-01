@@ -1,0 +1,308 @@
+/* 상담 신청 페이지 전용 스타일 */
+.applyPage {
+  min-height: 100dvh;
+  color: #101a36;
+  background: #f5f6fa;
+  color-scheme: light;
+}
+
+.header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.5%;
+  background: #fff;
+  border-bottom: 1px solid #e4e8f1;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: #101a36;
+  font-weight: 500;
+}
+
+.homeLink {
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.homeLink:hover { color: #0755ff; }
+.homeLink svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+.main {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  min-height: calc(100dvh - 64px);
+}
+
+/* 메인 소개 화면과 동일한 블루 그라데이션 및 곡선 패턴 */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 64px 13%;
+  background: linear-gradient(150deg, #0961ff 0%, #0845e8 45%, #1233af 100%);
+  color: #fff;
+}
+
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 125%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #72adff35, #72adff00 75%);
+}
+
+.hero::before { left: 49%; top: 6%; }
+.hero::after { left: 42%; bottom: -70%; }
+
+.pattern {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  height: 35%;
+  background-image: radial-gradient(#fff 0.75px, transparent 0.75px);
+  background-size: 15px 15px;
+  opacity: 0.2;
+  mask-image: linear-gradient(135deg, transparent 5%, #000 100%);
+  pointer-events: none;
+}
+
+.heroContent { width: 100%; max-width: 550px; margin: 0 auto; }
+
+.heroContent h1 {
+  margin: 0;
+  font-size: clamp(35px, 3.3vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+}
+
+.accent {
+  width: 52px;
+  height: 6px;
+  margin: 22px 0;
+  border-radius: 6px;
+  background: #dbeaff;
+}
+
+.description {
+  margin: 0;
+  font-size: clamp(14px, 1.12vw, 20px);
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  color: #eaf2ff;
+}
+
+.steps { list-style: none; margin: 44px 0 0; padding: 0; }
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 62px;
+}
+
+.step + .step { margin-top: 36px; }
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: calc(100% + 7px);
+  width: 1px;
+  height: 22px;
+  background: #ffffff80;
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 57px;
+  height: 57px;
+  border-radius: 15px;
+  background: #ffffff25;
+}
+
+.stepIcon svg { width: 27px; height: 27px; }
+.stepContent { min-width: 0; }
+.stepContent h2 { margin: 0 0 6px; font-size: clamp(19px, 1.35vw, 25px); font-weight: 700; letter-spacing: -0.035em; }
+.stepContent p { margin: 0; color: #eaf2ff; font-size: clamp(13px, 1vw, 17px); line-height: 1.6; word-break: keep-all; }
+
+/* 입력 양식 */
+.formPanel {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(32px, 3.5vw, 64px) clamp(30px, 4vw, 80px);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.basicSection, .consultSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-width: 0;
+}
+
+.sectionTitle {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #d9e0ed;
+  margin-top: 30px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+}
+
+.sectionTitle svg { width: 24px; height: 24px; color: #0755ff; flex-shrink: 0; }
+.inputGroup { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.inputGroup label, .sourceTitle { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 500; color: #17213b; }
+
+.input, .select, .textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  --crm-control-padding-y: 10px;
+  padding-inline: 13px;
+  border: 1px solid #ccd5e3;
+  border-radius: 8px;
+  color: #101a36;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input::placeholder, .textarea::placeholder { color: #69778e; }
+.input:hover, .select:hover, .textarea:hover { border-color: #a5b4ca; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: #0755ff; box-shadow: 0 0 0 3px #0755ff19; }
+.textarea { min-height: 98px; resize: vertical; }
+.full { grid-column: 1 / -1; }
+
+.sourceSection { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.sourceTitle { white-space: nowrap; flex-shrink: 0; transform: translateY(var(--crm-text-offset)); }
+.radioGroup { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; min-width: 0; }
+
+.radioItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #eaeef5;
+  color: #24314b;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.radioItem:hover { background: #e2e8f4; }
+.radioItem:has(input:checked) { color: #0755ff; background: #e3edff; border-color: #9dbdff; }
+.radioItem input { flex-shrink: 0; width: 16px; height: 16px; margin: 0; accent-color: #0755ff; cursor: pointer; }
+
+.formActions { display: flex; justify-content: flex-end; }
+
+.applyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 360px);
+  min-height: 52px;
+  --crm-control-padding-y: 12px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #0755ff;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.applyButton:hover { background: #0346db; }
+.applyButton svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.applyButton:focus-visible, .homeLink:focus-visible { outline: 3px solid #7faaff; outline-offset: 3px; }
+.errorBox { border-radius: 8px; background: #fff0ee; color: #b42318; padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+.loading { width: 100%; text-align: center; color: #4c5b73; font-size: 15px; }
+
+@media (max-width: 1100px) {
+  .main { grid-template-columns: 34% minmax(0, 1fr); }
+  .hero { padding: 48px 9%; }
+  .formPanel { padding: 36px 30px; }
+  .sourceSection { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .desktopBreak { display: none; }
+  .step { gap: 12px; }
+  .stepIcon { flex-basis: 52px; height: 52px; }
+  .step:not(:last-child)::after { left: 25px; }
+}
+
+@media (max-width: 800px) {
+  .main { grid-template-columns: 1fr; }
+  .hero { padding: 38px 6%; }
+  .heroContent { max-width: 680px; }
+  .heroContent h1 { font-size: 33px; }
+  .accent { margin: 15px 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .step { align-items: flex-start; gap: 9px; min-height: 0; }
+  .step + .step { margin-top: 0; }
+  .step:not(:last-child)::after { display: none; }
+  .stepIcon { flex-basis: 36px; height: 36px; border-radius: 9px; }
+  .stepIcon svg { width: 20px; height: 20px; }
+  .stepContent h2 { font-size: 15px; }
+  .stepContent p { font-size: 12px; }
+  .formPanel { padding: 36px 6% 46px; }
+  .form { gap: 22px; max-width: 680px; }
+}
+
+@media (max-width: 520px) {
+  .header { height: 58px; padding: 0 5%; }
+  .homeLink { font-size: 13px; }
+  .hero { padding: 30px 5%; }
+  .heroContent h1 { font-size: 29px; }
+  .steps { gap: 10px; }
+  .step { flex-direction: column; }
+  .stepIcon { width: 36px; flex-basis: auto; }
+  .stepContent h2 { font-size: 14px; }
+  .stepContent p { font-size: 12px; }
+  .formPanel { padding: 28px 5% 36px; }
+  .basicSection, .consultSection { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sectionTitle { font-size: 20px; }
+  .radioItem { padding: 9px 11px; }
+  .applyButton { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input, .select, .textarea, .applyButton { transition: none; }
+}

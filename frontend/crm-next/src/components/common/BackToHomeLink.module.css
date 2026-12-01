@@ -1,10 +1,12 @@
 /* 홈 이동 링크 스타일 */
 .link {
   position: absolute;
+  z-index: 2;
   top: 20px;
   right: clamp(16px, 3vw, 48px);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 44px;
   padding: 0 14px;
@@ -13,7 +15,7 @@
   background: white;
   color: var(--crm-muted);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
 }
 
