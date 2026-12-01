@@ -2,6 +2,7 @@
 // 상담사 화면 공통 레이아웃
 import { redirect } from "next/navigation";
 import LogoutButton from "@/components/auth/LogoutButton";
+import NotificationMenu from "@/components/common/NotificationMenu";
 import { getCurrentUser } from "@/lib/server/auth";
 import CodeInitializer from "@/components/common/CodeInitializer";
 import CrmBrand from "@/components/common/CrmBrand";
@@ -35,7 +36,12 @@ export default async function layout({
           <CrmBrand href="/consultant/dashboard" label="DIHS CRM 상담사 메인" />
           <span className={styles.product}>교육 상담 관리</span>
           <ConsultantNav />
-          <div className={styles.account}><span>{user.name} · 상담사</span><LogoutButton /></div>
+          <div className={styles.account}>
+            <span>{user.name} · 상담사</span>
+            <LogoutButton />
+            {/* 사용자별 공통 알림 메뉴 */}
+            <NotificationMenu role="consultant" />
+          </div>
         </div>
       </header>
 
