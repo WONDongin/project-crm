@@ -30,6 +30,10 @@ export const assignCustomerCounselor = async (customerId, counselorId) => {
 
   return response.data;
 };
+// 미배정 고객 일괄 배정 요청
+export const bulkAssignCustomerCounselor = async (customerIds, counselorId) =>
+  (await api.patch("/admin/customers/bulk/counselor", { customerIds, counselorId })).data;
+
 // 사용자 계정 생성 요청
 export const createAdminUser = async (draft) => (await api.post('/admin/users', draft)).data;
 // 사용자 계정 수정 요청

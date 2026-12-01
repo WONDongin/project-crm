@@ -35,6 +35,23 @@ class AdminCustomerAssignmentControllerTest {
         mvc.perform(delete("/admin/customers/10/counselor").with(authentication(login("ROLE_ADMIN")))).andExpect(status().isOk());
         verify(assignments).unassignCounselor(10L,"admin@example.com");
     }
+    // 일괄 배정 요청 권한·DTO 검증 및 관리자 인증 주체 전달
+    @Test void bulkAssignmentChecksRoleAndRequestBeforeServiceCall() throws Exception {
+        String path = "/admin/customers/bulk/counselor";
+        String body = "{\"customerIds\":[10,11],\"counselorId\":20}";
+        mvc.perform(patch(path).contentType("application/json").content(body)).andExpect(status().isUnauthorized());
+        mvc.perform(patch(path).with(authentication(login("ROLE_CONSULTANT"))).contentType("application/json").content(body))
+                .andExpect(status().isForbidden());
+        mvc.perform(patch(path).with(authentication(login("ROLE_ADMIN"))).contentType("application/json")
+                .content("{\"customerIds\":[],\"counselorId\":20}")).andExpect(status().isBadRequest());
+        verifyNoInteractions(assignments);
+
+        when(assignments.bulkAssignCounselor(List.of(10L, 11L), 20L, "admin@example.com")).thenReturn(2);
+        mvc.perform(patch(path).with(authentication(login("ROLE_ADMIN"))).contentType("application/json").content(body))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data").value(2));
+        verify(assignments).bulkAssignCounselor(List.of(10L, 11L), 20L, "admin@example.com");
+    }
+
     // 빈 배정 요청의 자동 해제 방지 검증
     @Test void emptyAssignmentRequestDoesNotImplicitlyUnassignCustomer() throws Exception {
         mvc.perform(patch("/admin/customers/10/counselor").with(authentication(login("ROLE_ADMIN"))).contentType("application/json").content("{}"))

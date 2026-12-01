@@ -68,3 +68,37 @@
 .actions p { max-width: 280px; }
 
 .table th, .table td:not(:has(button, input, select, a)) { padding-block: calc(16px + var(--crm-text-offset)) calc(16px - var(--crm-text-offset)); }
+
+
+/* 미배정 고객 일괄 선택 및 배정 도구 */
+.bulkToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #f2f6fc;
+}
+.bulkToolbar > span { margin-right: auto; color: var(--crm-muted); }
+.bulkToolbar > span strong { color: var(--crm-action); }
+.bulkToolbar select { width: min(100%, 260px); }
+.table .selectionCell { min-width: 48px; width: 48px; padding-inline: 8px; }
+.table .selectionCell input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--crm-action);
+  cursor: pointer;
+}
+.table .selectionCell input:disabled { opacity: .4; cursor: default; }
+@media (max-width: 640px) {
+  .bulkToolbar { justify-content: flex-start; }
+  .bulkToolbar > span { width: 100%; }
+  .bulkToolbar select { flex: 1; min-width: 140px; width: auto; }
+}

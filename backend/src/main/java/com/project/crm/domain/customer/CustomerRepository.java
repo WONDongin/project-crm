@@ -82,6 +82,11 @@ public interface CustomerRepository extends JpaRepository<Customer, Long>, JpaSp
     @Query("select customer from Customer customer where customer.customerId = :customerId")
     Optional<Customer> findByIdForUpdate(@Param("customerId") Long customerId);
 
+    // 일괄 배정 대상 고객을 ID 오름차순으로 잠금 조회
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select c from Customer c where c.customerId in :ids order by c.customerId")
+    List<Customer> findAllForAssignment(@Param("ids") List<Long> ids);
+
     // 담당 상담사의 변경 가능한 고객 조회
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
