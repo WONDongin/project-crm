@@ -25,6 +25,17 @@ public interface CustomerRepository extends JpaRepository<Customer, Long>, JpaSp
             Specification<Customer> specification,
             Pageable pageable);
 
+    // 24시간 미배정·3일 미상담 가능 고객 ID 선별
+    @Query("""
+        select c.customerId from Customer c
+        where (c.counselor is null and c.createdAt <= :unassignedCutoff)
+           or (c.counselor is not null and coalesce(c.lastActivityAt, c.createdAt) <= :overdueCutoff)
+        order by c.customerId
+        """)
+    List<Long> findNotificationCandidateIds(
+            @Param("unassignedCutoff") java.time.LocalDateTime unassignedCutoff,
+            @Param("overdueCutoff") java.time.LocalDateTime overdueCutoff);
+
     // 미배정 고객 수 조회
     long countByCounselorIsNull();
 
