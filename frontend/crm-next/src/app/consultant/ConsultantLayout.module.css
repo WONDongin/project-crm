@@ -9,11 +9,11 @@
 .nav a[aria-current]::after { content: ''; position: absolute; height: 4px; background: var(--crm-blue); bottom: 0; left: 4px; right: 4px; border-radius: 4px 4px 0 0; }
 .nav a:hover { color: var(--crm-action); }
 .account { display: flex; align-items: center; gap: 24px; margin-left: auto; white-space: nowrap; }
-.account button { background: none; border: 0; border-left: 1px solid var(--crm-line); --crm-control-padding-y: 2px; padding-inline: 24px 0; min-height: 44px; cursor: pointer; color: var(--crm-muted); }
+.account > button { background: none; border: 0; border-left: 1px solid var(--crm-line); --crm-control-padding-y: 2px; padding-inline: 24px 0; min-height: 44px; cursor: pointer; color: var(--crm-muted); }
 .account > span { transform: translateY(var(--crm-text-offset)); }
-.account button:hover { color: var(--crm-action); }
+.account > button:hover { color: var(--crm-action); }
 .main { max-width: 1600px; margin: auto; padding: 40px; min-width: 0; }
 .skipLink { position: absolute; top: -100px; left: 20px; z-index: 10; padding: 12px; background: white; color: var(--crm-action); }
 .skipLink:focus { top: 12px; }
 @media (max-width: 1100px) { .product { display: none; } .nav { margin-left: 0; } .topbarInner { padding: 0 24px; } .main { padding: 32px 24px; } }
-@media (max-width: 640px) { .topbarInner { padding: 16px 20px 0; gap: 12px; flex-wrap: wrap; } .account { gap: 12px; font-size: 13px; } .account button { padding-left: 12px; } .nav { order: 3; width: 100%; height: 48px; gap: 24px; } .nav a { padding-inline: 0; } .nav a[aria-current]::after { left: 0; right: 0; } .main { padding: 28px 16px; } }
+@media (max-width: 640px) { .topbarInner { padding: 16px 20px 0; gap: 12px; flex-wrap: wrap; } .account { gap: 12px; font-size: 13px; } .account > button { padding-left: 12px; } .nav { order: 3; width: 100%; height: 48px; gap: 24px; } .nav a { padding-inline: 0; } .nav a[aria-current]::after { left: 0; right: 0; } .main { padding: 28px 16px; } }

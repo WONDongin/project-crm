@@ -4,6 +4,7 @@ package com.project.crm.domain.user;
 import com.project.crm.domain.activity.*;
 import com.project.crm.domain.code.Code;
 import com.project.crm.domain.customer.*;
+import com.project.crm.domain.notification.NotificationService;
 import com.project.crm.domain.user.dto.AdminUserRequestDto;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,7 @@ import static org.assertj.core.api.Assertions.*;
 
 @DataJpaTest(properties={"spring.jpa.hibernate.ddl-auto=create-drop","spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect"})
 @AutoConfigureTestDatabase(replace=AutoConfigureTestDatabase.Replace.ANY)
-@Import({AdminUserService.class,AdminCustomerAssignmentService.class,AdminUserManagementIntegrationTest.Passwords.class})
+@Import({AdminUserService.class,AdminCustomerAssignmentService.class,NotificationService.class,AdminUserManagementIntegrationTest.Passwords.class})
 class AdminUserManagementIntegrationTest {
     @TestConfiguration static class Passwords { @Bean BCryptPasswordEncoder passwords() { return new BCryptPasswordEncoder(); } }
     @Autowired TestEntityManager em;

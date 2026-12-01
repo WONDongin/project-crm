@@ -4,6 +4,7 @@ package com.project.crm.domain.customer;
 import com.project.crm.domain.activity.ActivityLog;
 import com.project.crm.domain.activity.ActivityLogRepository;
 import com.project.crm.domain.user.User;
+import com.project.crm.domain.notification.NotificationService;
 import com.project.crm.domain.user.UserRepository;
 import com.project.crm.domain.user.dto.UserResponseDto;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class AdminCustomerAssignmentService {
     private final CustomerRepository customerRepository;
     private final UserRepository userRepository;
     private final ActivityLogRepository activityLogRepository;
+    private final NotificationService notificationService;
 
     // 배정 가능한 활성 상담사 목록 조회
     public List<UserResponseDto> getCounselors() {
@@ -64,7 +66,13 @@ public class AdminCustomerAssignmentService {
             );
         }
 
+        // 기존 담당자와 비교해 실제 배정 변경 건만 알림 발행
+        boolean changed = customer.getCounselor() == null
+                || !counselorId.equals(customer.getCounselor().getUserId());
         customer.setCounselor(counselor);
+        if (changed) {
+            notificationService.notifyAssigned(customer, counselor);
+        }
 
         // 담당 상담사가 없는 신청 접수 기록에 배정한 상담사 연결
         List<ActivityLog> unassignedLogs = activityLogRepository

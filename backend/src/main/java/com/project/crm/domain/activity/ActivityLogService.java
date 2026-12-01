@@ -5,6 +5,7 @@ package com.project.crm.domain.activity;
 import org.springframework.stereotype.Service;
 
 import com.project.crm.domain.customer.Customer;
+import com.project.crm.domain.notification.NotificationService;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,8 @@ public class ActivityLogService {
     private final ActivityLogRepository activityLogRepository;
     private final com.project.crm.domain.user.UserRepository userRepository;
 
+    private final NotificationService notificationService;
+
     // 상담 신청시  ACTIVITY_LOG 자동 생성
     public void createReceivedLog(
             Customer customer,
@@ -24,10 +27,8 @@ public class ActivityLogService {
             String content
     ) {
 
-        // 계정 변경과 FK 검사 사이의 잠금 역전을 피하도록 사용자 -> 고객 순서를 유지한다.
-        if (customer.getCounselor() != null) {
-            userRepository.findByIdForWork(customer.getCounselor().getUserId());
-        }
+        // 관리자 알림 수신자 확정 및 사용자 → 고객 순서 잠금 유지
+        var lockedUsers = userRepository.findAllForAdministration();
         ActivityLog activityLog = ActivityLog.builder()
                 .customer(customer)
                 .counselor(customer.getCounselor())
@@ -38,6 +39,8 @@ public class ActivityLogService {
                 .content(content)
                 .build();
 
+        // 접수 기록과 신규 신청 알림을 동일 트랜잭션으로 저장
         activityLogRepository.save(activityLog);
+        notificationService.notifyNewApplication(activityLog, lockedUsers);
     }
 }
