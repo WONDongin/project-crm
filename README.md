@@ -6,7 +6,7 @@
 
 비회원 상담 신청과 관리자·상담사 체험 계정을 지원합니다. 가상 데이터로 체험해 주세요. 서버 절전 모드 해제 시 최초 연결에 시간이 걸릴 수 있습니다.
 
-## 상담 처리 흐름
+### 📌 상담 처리 흐름
 
 ```mermaid
 flowchart TD
@@ -19,7 +19,7 @@ flowchart TD
     Assignment --> Consult["상담 이력 기록 · 고객 상태 관리"]
 ```
 
-## 주요 기능
+### 📌 주요 기능
 
 <table>
   <thead>
@@ -47,11 +47,11 @@ flowchart TD
 - 관리자와 상담사 화면에서 읽지 않은 알림을 표시하고 개별·전체 삭제할 수 있습니다. 배정, 기록 저장 등 작업 결과는 공통 팝업으로 안내합니다.
 - 공개 체험 환경에서는 계정 생성·수정·비밀번호 초기화를 제한합니다.
 
-## 제가 담당한 백엔드 개발
+### 📌 담당 핵심 파트
 
 > 고객 접수와 담당자 배정, 상담 지연 알림을 구현하고 역할별 접근 권한과 고객 목록 조회를 개선했습니다.
 
-### 고객 일괄 배정과 동시성 제어
+#### 1) 고객 일괄 배정과 동시성 제어
 
 여러 관리자가 같은 미배정 고객을 선택해도 한 요청만 먼저 배정하도록 구현했습니다.
 
@@ -61,7 +61,7 @@ flowchart TD
 
 [배정 서비스](backend/src/main/java/com/project/crm/domain/customer/AdminCustomerAssignmentService.java) · [동시 요청 통합 테스트](backend/src/test/java/com/project/crm/domain/customer/BulkCustomerAssignmentIntegrationTest.java)
 
-### 미배정·미상담 고객 자동 알림
+#### 2) 미배정·미상담 고객 자동 알림
 
 `@Scheduled`로 **24시간 이상 미배정된 고객**은 관리자에게, **배정 또는 최근 상담 이후 3일 이상 새 상담 기록이 없는 고객**은 담당 상담사와 관리자에게 알리도록 구현했습니다.
 
@@ -70,16 +70,7 @@ flowchart TD
 
 [알림 서비스](backend/src/main/java/com/project/crm/domain/notification/NotificationService.java) · [스케줄러](backend/src/main/java/com/project/crm/scheduler/NotificationScheduler.java)
 
-### 고객 정보와 상담 이력 분리
-
-`Customer`에는 현재 고객 정보·상태·담당자를, `ActivityLog`에는 신청과 상담 이력을 저장하도록 구성했습니다.
-
-- **기존 고객 식별** — 정규화한 전화번호와 생년월일로 기존 고객을 찾습니다.
-- **재신청 처리** — 기존 고객에 새 신청 이력을 추가합니다. 신규 고객 생성과 신청 이력 저장은 한 트랜잭션으로 처리합니다.
-
-[상담 신청 코드](backend/src/main/java/com/project/crm/domain/customer/CustomerService.java)
-
-### 인증과 담당 고객 접근 제어
+#### 3) 인증과 담당 고객 접근 제어
 
 JWT를 **HttpOnly 쿠키**로 전달하고, 서버에서 역할과 담당 고객을 확인하도록 구현했습니다.
 
@@ -88,7 +79,7 @@ JWT를 **HttpOnly 쿠키**로 전달하고, 서버에서 역할과 담당 고객
 
 [JWT 검증](backend/src/main/java/com/project/crm/config/security/JwtFilter.java) · [상담 기록 권한](backend/src/main/java/com/project/crm/domain/activity/ConsultantActivityLogService.java)
 
-### 고객 목록 조회와 일괄 배정 쿼리 개선
+#### 4) 고객 목록 조회와 일괄 배정 쿼리 개선
 
 - **서버 페이징** — 고객 목록과 상담 이력을 요청한 페이지 단위로 조회합니다.
 - **N+1 방지** — 고객 목록을 조회할 때 `@EntityGraph`로 담당 상담사를 함께 불러옵니다.
@@ -96,7 +87,16 @@ JWT를 **HttpOnly 쿠키**로 전달하고, 서버에서 역할과 담당 고객
 
 [고객 저장소](backend/src/main/java/com/project/crm/domain/customer/CustomerRepository.java)
 
-## 기술 스택 및 배포
+#### 5) 고객 정보와 상담 이력 분리
+
+`Customer`에는 현재 고객 정보·상태·담당자를, `ActivityLog`에는 신청과 상담 이력을 저장하도록 구성했습니다.
+
+- **기존 고객 식별** — 정규화한 전화번호와 생년월일로 기존 고객을 찾습니다.
+- **재신청 처리** — 기존 고객에 새 신청 이력을 추가합니다. 신규 고객 생성과 신청 이력 저장은 한 트랜잭션으로 처리합니다.
+
+[상담 신청 코드](backend/src/main/java/com/project/crm/domain/customer/CustomerService.java)
+
+### 📌 기술 스택 및 배포
 
 <table>
   <thead>
@@ -130,9 +130,24 @@ JWT를 **HttpOnly 쿠키**로 전달하고, 서버에서 역할과 담당 고객
   </tbody>
 </table>
 
-브라우저 요청은 Next.js API 프록시를 거쳐 Render 백엔드에 전달되며, 고객·상담 데이터는 Neon PostgreSQL에 저장됩니다. Vercel은 `main`을 Production으로, `dev`를 Preview로 배포합니다.
+#### 서비스 아키텍처
 
-## 테스트 및 CI
+```mermaid
+flowchart TD
+    Browser["사용자 브라우저"]
+    Front["Vercel · Next.js · API 프록시"]
+    Back["Render · Spring Boot · Docker"]
+    DB[("Neon · PostgreSQL")]
+
+    Browser -->|"화면·API 요청"| Front
+    Front -->|"API 요청 전달"| Back
+    Back -->|"고객·상담 데이터 조회·저장"| DB
+
+    Main["GitHub main 브랜치"] -.->|"Production 배포"| Front
+    Dev["GitHub dev 브랜치"] -.->|"Preview 배포"| Front
+```
+
+### 📌 테스트 및 CI
 
 - GitHub Actions에서 백엔드 테스트·빌드와 프론트엔드 린트·타입 검사·빌드를 실행합니다. [CI 워크플로](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml)
 - 겹치는 일괄 배정 요청 중 한 건만 성공하고 충돌한 요청에는 부분 배정이 생기지 않는지 확인합니다. [일괄 배정 통합 테스트](backend/src/test/java/com/project/crm/domain/customer/BulkCustomerAssignmentIntegrationTest.java)
