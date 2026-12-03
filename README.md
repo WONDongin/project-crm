@@ -1,120 +1,174 @@
-# Education Consulting CRM (교육 상담 고객 관리 시스템) [![CRM CI](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml/badge.svg)](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml)
+# 🖥️ DIHS CRM [![CRM CI](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml/badge.svg)](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml)
 
-교육 상담 신청부터 담당자 배정, 상담 이력과 수강 전환 상태까지 관리하는 웹 애플리케이션입니다.  
-**고객 정보와 상담 이력을 분리하고, 관리자·상담사의 역할 및 담당 고객 기준으로 접근을 제어했습니다.**
+교육 상담 신청부터 담당 상담사 배정, 상담 이력 관리와 수강 전환까지 지원하는 **2인 협업 CRM 프로젝트**입니다.
 
-[🚀 DIHS CRM 서비스 체험하기](https://dihs-crm.vercel.app/)
+**비회원 상담 신청과 관리자·상담사 체험 계정**을 지원합니다. <Br>
+가상 데이터로 체험해 주세요. 서버 절전 모드 해제 시 최초 연결에 시간이 걸릴 수 있습니다.
 
-- 비회원 상담 신청, 관리자·상담사 체험 계정으로 주요 기능을 확인할 수 있습니다.
-- 체험 환경에는 가상 데이터를 사용해 주세요. 무료 서버 절전 모드 해제 시 최초 연결에 시간이 소요될 수 있습니다.
-
-<br>
-
-### 📌 서비스 구조
-
-```mermaid
-flowchart TD
-    UI["Next.js 화면"] -->|"상담 신청"| Public["공개 상담 API"]
-    UI -->|"HttpOnly Cookie"| Auth["JWT 인증 · 역할 검증"]
-    Auth --> Admin["관리자 API"]
-    Auth --> Consultant["상담사 API"]
-    Public --> Service["서비스 · 트랜잭션"]
-    Admin --> Service
-    Consultant --> Service
-    Service --> JPA["Spring Data JPA"]
-    JPA --> DB[("PostgreSQL")]
-```
-
-<br>
-
-### 📌 주요 기능
-- 상담 기록은 최신순으로 5건씩 조회하며, **본인이 작성한 기록만 수정**할 수 있습니다.
-- 첨부파일은 접근 권한과 확장자·파일 내용·용량을 검증합니다.
-
-| 사용자 | 기능 |
-| --- | --- |
-| 비회원 | 상담 신청, 전화번호·생년월일 기준 기존 고객 식별, 신청 이력 누적 |
-| 상담사 | 담당 고객 검색·필터·페이징, 고객 정보·상태·태그 수정, 상담 기록 등록·수정, 첨부파일 관리 |
-| 관리자 | 담당 상담사 배정·변경·해제, 계정 생성·수정·비밀번호 초기화, 고객 현황 대시보드 |
+[DIHS CRM 서비스 체험하기](https://dihs-crm.vercel.app/)
 
 <br>
 
 ### 📌 상담 처리 흐름
-신규 고객은 담당자 배정 시 `IN_PROGRESS`로 전환하고, 기존 고객의 상태는 유지합니다.
 
 ```mermaid
 flowchart TD
-    Apply["상담 신청"] --> Check{"기존 고객인가?"}
-    Check -->|"신규"| New["고객 생성 · NEW"]
-    Check -->|"기존"| Existing["기존 고객 연결"]
-    New --> Log["신청 이력 저장"]
-    Existing --> Log
-    Log --> Assign["관리자 담당자 배정"]
-    Assign --> Consult["상담사 상담 기록 누적"]
-    Consult --> Status["고객 상태 관리 · 수강 전환"]
+    Apply["비회원 상담 신청"] --> Identity{"전화번호·생년월일로 고객 확인"}
+    Identity -->|신규| New["고객 생성 · NEW"]
+    Identity -->|기존| Existing["기존 고객 연결"]
+    New --> Receipt["신청 이력 저장 · 관리자에게 알림"]
+    Existing --> Receipt
+    Receipt --> Assignment["관리자 담당자 배정 · 상담사에게 알림"]
+    Assignment --> Consult["상담 이력 기록 · 고객 상태 관리"]
 ```
 
+### 📌 주요 기능
+
+<table>
+  <thead>
+    <tr>
+      <th width="145" align="center">사용자</th>
+      <th width="654" align="left">주요 기능</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><strong>비회원</strong></td>
+      <td>상담 신청</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>관리자</strong></td>
+      <td>고객 현황 대시보드, 담당 상담사 배정·변경·해제, 미배정 고객 일괄 배정<br>상담사 계정 관리, 신청·미배정·미상담 알림</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>상담사</strong></td>
+      <td>담당 고객 검색·필터·페이징, 고객 정보·상태·태그 수정<br>상담 기록 등록·수정, 첨부파일 관리, 배정·미상담 알림</td>
+    </tr>
+  </tbody>
+</table>
+
+- 관리자와 상담사 화면에서 읽지 않은 알림을 표시하고 개별·전체 삭제할 수 있습니다.<Br> 배정, 기록 저장 등 작업 결과는 공통 팝업으로 안내합니다.
+- 공개 체험 환경에서는 계정 생성·수정·비밀번호 초기화를 제한합니다.
+
+<Br>
+
+### 📌 담당 핵심 파트
+
+> 고객 접수와 담당자 배정, 상담 지연 알림을 구현하고 역할별 접근 권한과 고객 목록 조회를 개선했습니다.
+
+#### 1) 고객 일괄 배정과 동시성 제어
+
+여러 관리자가 같은 미배정 고객을 선택해도 한 요청만 먼저 배정하도록 구현했습니다.
+
+- **잠금 순서 통일** — `PESSIMISTIC_WRITE`로 사용자 행을 먼저 잠그고, 고객 행은 ID 오름차순으로 잠급니다.
+- **충돌 처리** — 잠금 획득 후 배정 상태를 다시 확인합니다. 이미 배정된 고객이 하나라도 있으면 <br> `409 Conflict`를 반환해 요청 전체를 취소
+- **트랜잭션 처리** — 고객 배정, 신청 이력 연결, 배정 알림 생성을 한 트랜잭션에서 처리
+
+[배정 서비스](backend/src/main/java/com/project/crm/domain/customer/AdminCustomerAssignmentService.java) · [동시 요청 통합 테스트](backend/src/test/java/com/project/crm/domain/customer/BulkCustomerAssignmentIntegrationTest.java)
+
+<Br>
+
+#### 2) 미배정·미상담 고객 자동 알림
+
+`@Scheduled`로 **24시간 이상 미배정된 고객**은 관리자에게, **배정 또는  <br>
+최근 상담 이후 3일 이상 새 상담 기록이 없는 고객**은 담당 상담사와 관리자에게 알리도록 구현했습니다.
+
+- **중복 생성 방지** — 최근 배정 알림 ID와 상담 기준 시각으로 미상담 이벤트 키를 생성합니다. 수신자·고객·알림 유형·이벤트 키 조합으로 기존 알림을 확인하고, 엔티티에도 같은 조합으로 복합 `UNIQUE` 제약을 정의
+- **삭제 처리** — `deleted_at`을 기록해 목록에서 숨기고, 삭제 이력을 유지해 같은 기간에 알림이 다시 생성되는 것을 막습니다.
+
+[알림 서비스](backend/src/main/java/com/project/crm/domain/notification/NotificationService.java) · [스케줄러](backend/src/main/java/com/project/crm/scheduler/NotificationScheduler.java)
+
 <br>
 
-### 📌 핵심 설계
+#### 3) 인증과 담당 고객 접근 제어
 
-### 고객과 상담 이력 분리
+JWT를 **HttpOnly 쿠키**로 전달하고, 서버에서 역할과 담당 고객을 확인하도록 구현했습니다.
 
-`Customer`는 현재 고객 정보·상태·담당자를, `ActivityLog`는 신청 접수와 상담 이력을 관리합니다. <Br> 기존 고객이 다시 신청하면 고객을 새로 만들지 않고 이력을 추가하며, 고객 생성과 신청 이력 저장을 하나의 트랜잭션으로 처리합니다.
+- **고객·기록 접근 검증** — 상담사는 현재 담당 고객만 조회할 수 있고, 상담 기록을 수정할 때는 작성자도 검증
+- **기존 인증 무효화** — 요청마다 계정의 활성 상태·역할·인증 버전을 확인합니다. 비밀번호 초기화나 이메일·역할·상태 변경 시 인증 버전을 갱신
 
-<Br>
-
-### 담당자 변경을 고려한 권한 검증
-
-역할 확인에 더해 서버에서 현재 담당 고객인지 검증합니다. 상담 기록 수정 시 작성자도 확인하고, `SYSTEM` 신청 원본은 수정할 수 없도록 했습니다. <Br> 담당자 배정과 상담 기록 변경에는 고객 행의 **비관적 잠금**을 사용해 권한 확인과 저장 사이의 담당자 변경을 제어합니다.
-
-<Br>
-
-### 계정 변경 시 기존 인증 무효화
-
-JWT를 HttpOnly Cookie로 전달하고, 요청마다 계정 활성 상태·역할·인증 버전을 확인합니다. <Br> 비밀번호 초기화나 이메일·역할·상태 변경 시 인증 버전을 갱신해 기존 토큰을 거부합니다.
-
-<Br>
-
-### 서버 페이징과 연관 데이터 조회
-
-고객 목록과 상담 이력에 서버 페이징을 적용했습니다. <Br>  `@EntityGraph`로 담당 상담사 정보를 함께 조회해 행마다 상담사를 추가 조회하는 N+1 문제를 방지하고, 대시보드 현황은 집계 쿼리로 조회합니다.
-
-**구현 코드:** [상담 신청](backend/src/main/java/com/project/crm/domain/customer/CustomerService.java) · [상담 기록·권한 검증](backend/src/main/java/com/project/crm/domain/activity/ConsultantActivityLogService.java) · [JWT 검증](backend/src/main/java/com/project/crm/config/security/JwtFilter.java) · [고객 조회](backend/src/main/java/com/project/crm/domain/customer/CustomerRepository.java)
-
-<Br>
-
-### 📌 기술 스택
-
-| 구분 | 기술 |
-| --- | --- |
-| Backend | Java 17, Spring Boot 3, Spring Data JPA, Spring Security, JWT, Gradle |
-| Frontend | Next.js 16 (App Router), React, TypeScript, Axios, Zustand, CSS Modules |
-| Database | PostgreSQL / 테스트: H2 |
-| Test · CI | JUnit 5, MockMvc, Mockito, GitHub Actions |
-
-<Br>
-
-### 📌 배포 환경
-
-| 구분 | 배포 구성 |
-| --- | --- |
-| Frontend | Vercel · Next.js |
-| Backend | Render · Docker · Spring Boot |
-| Database | Neon · PostgreSQL |
-| CI/CD | GitHub Actions · Vercel 브랜치별 자동 배포 |
-
-- Next.js API 프록시를 통해 Render 백엔드와 연결하고, 고객 및 상담 데이터는 Neon PostgreSQL에 저장합니다.
-- `feature/*`·`dev`는 Preview 배포, `main`은 Production 배포로 운영합니다.
-- 백엔드의 local/prod 설정을 분리하고, DB 연결 정보와 JWT 서명 키 등 운영 설정은 환경변수로 관리합니다.
+[JWT 검증](backend/src/main/java/com/project/crm/config/security/JwtFilter.java) · [상담 기록 권한](backend/src/main/java/com/project/crm/domain/activity/ConsultantActivityLogService.java)
 
 <br>
+
+#### 4) 고객 목록 조회와 일괄 배정 쿼리 개선
+
+- **서버 페이징** — 고객 목록과 상담 이력을 요청한 페이지 단위로 조회
+- **N+1 방지** — 고객 목록을 조회할 때 `@EntityGraph`로 담당 상담사를 함께 불러옵니다.
+- **일괄 조회** — 배정 대상 고객과 미배정 신청 이력을 각각 `IN` 조건으로 한 번에 조회
+
+[고객 저장소](backend/src/main/java/com/project/crm/domain/customer/CustomerRepository.java)
+
+<Br>
+
+#### 5) 고객 정보와 상담 이력 분리
+
+`Customer`에는 현재 고객 정보·상태·담당자를, `ActivityLog`에는 신청과 상담 이력을 저장하도록 구성
+
+- **기존 고객 식별** : 정규화한 전화번호와 생년월일로 기존 고객을 찾습니다.
+- **재신청 처리** : 기존 고객에 새 신청 이력을 추가, 신규 고객 생성과 신청 이력 저장은 한 트랜잭션으로 처리
+
+[상담 신청 코드](backend/src/main/java/com/project/crm/domain/customer/CustomerService.java)
+
+<Br>
+
+### 📌 기술 스택 및 배포
+
+<table>
+  <thead>
+    <tr>
+      <th width="134" align="center">구분</th>
+      <th width="485" align="left">기술</th>
+      <th width="180" align="left">배포·실행 환경</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><strong>Frontend</strong></td>
+      <td>Next.js 16 (App Router), React 19, TypeScript, Axios, Zustand, CSS Modules</td>
+      <td>Vercel</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>Backend</strong></td>
+      <td>Java 17, Spring Boot 3.5.10, Spring Data JPA, Spring Security, Gradle</td>
+      <td>Render · Docker</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>Database</strong></td>
+      <td>PostgreSQL, 테스트용 H2</td>
+      <td>Neon</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>Test · CI</strong></td>
+      <td>JUnit 5, MockMvc, Mockito, GitHub Actions</td>
+      <td><code>dev</code>·<code>main</code> 대상 PR</td>
+    </tr>
+  </tbody>
+</table>
+
+#### 서비스 아키텍처
+
+```mermaid
+flowchart TD
+    Browser["사용자 브라우저"]
+    Front["Vercel · Next.js<br/>프론트엔드 및 API 프록시"]
+    Back["Render · Spring Boot<br/>백엔드 API · Docker"]
+    DB[("Neon · PostgreSQL<br/>고객·상담 데이터")]
+
+    Browser -->|"화면·API 요청"| Front
+    Front -->|"API 요청 전달"| Back
+    Back -->|"데이터 조회·저장"| DB
+
+    Main["GitHub main 브랜치"] -.->|"Production 배포"| Front
+    Dev["GitHub dev 브랜치"] -.->|"Preview 배포"| Front
+```
+
 
 ### 📌 테스트 및 CI
 
-- **백엔드 자동 테스트 104개 통과** — 상담 신청·중복 검증, 담당자 권한, 상담 기록 수정, 첨부파일, 계정 관리 등
-- `dev`·`main` 대상 PR에서 백엔드 테스트·빌드와 프론트 린트·타입 검사·빌드를 자동 실행
-- [테스트 코드](backend/src/test/java/com/project/crm) · [CI 실행 결과](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml)
+- GitHub Actions에서 백엔드 테스트·빌드와 프론트엔드 린트·타입 검사·빌드를 실행합니다. [CI 워크플로](https://github.com/WONDongin/project-crm/actions/workflows/ci.yml)
+- 겹치는 일괄 배정 요청 중 한 건만 성공하고 충돌한 요청에는 부분 배정이 생기지 않는지 확인합니다. [일괄 배정 통합 테스트](backend/src/test/java/com/project/crm/domain/customer/BulkCustomerAssignmentIntegrationTest.java)
+- 알림 유형별 수신자와 시간 조건, 삭제한 알림의 재생성 방지, 다른 수신자의 삭제 요청 차단을 확인합니다. [알림 통합 테스트](backend/src/test/java/com/project/crm/domain/notification/NotificationIntegrationTest.java)
 
 <details>
 <summary>로컬 검사 명령</summary>
@@ -137,6 +191,6 @@ npm run typecheck
 npm run build
 ```
 
-자동 테스트는 H2 환경에서 실행됩니다. PostgreSQL 환경에서의 실제 데이터베이스 동작은 별도로 확인해야 합니다. 프론트 빌드는 Google Fonts 다운로드를 위한 외부 연결이 필요합니다.
+자동 테스트는 H2에서 실행됩니다. 운영 PostgreSQL 동작은 별도 환경에서 확인합니다. 프론트엔드 빌드에는 Google Fonts를 다운로드할 수 있는 외부 연결이 필요합니다.
 
 </details>
